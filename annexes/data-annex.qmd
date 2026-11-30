@@ -1,0 +1,19 @@
+---
+title: "Data Annex"
+---
+
+::: {.course-placeholder}
+**In preparation.** This annex will contain: The round of the ESS used in the course, the files and variables used in each lab, the reference value for the replication in Lab M1L4, the handling of strata with a single primary sampling unit, and the catch-up notebooks.
+:::
+
+## Analysis weight `anweight` in the synthetic data
+
+In the synthetic data supplied with the course, `anweight` is computed as `pspwght * pweight`, as in the Stata example of the ESS weighting guide. The guide's example in R multiplies the same product by a further 10,000 (`pspwght * pweight * 10e3`). The constant follows from how `pweight` is scaled: its formula divides the population size by the net sample size times 10,000. Multiplying every weight by the same constant does not change weighted means, proportions, or regression coefficients, and it does not change design-based standard errors. It does change weighted totals, such as estimated population counts, and any statistic computed directly from weighted counts as if they were numbers of respondents. This is why Lab M1L4 rescales weighted counts to the number of valid cases before computing an association measure. The course uses the version without the additional constant; for the purposes of the course the two versions are equivalent.
+
+In real ESS files, `anweight` is supplied in the integrated file from round 9 onwards; for earlier rounds it is computed from `pspwght` and `pweight`. Check the scaling of the variable in the documentation of the round you use.
+
+## Change log
+
+| Date | Change | Verified by |
+|---|---|---|
+| 2026-11-22 | Note on the scaling of `anweight` in the synthetic data | course team |

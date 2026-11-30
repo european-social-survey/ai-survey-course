@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use these course materials, please cite them as below. A DOI is issued from release v1.0."
+type: software
+title: "Quantitative Analysis of Survey Data in Python: An Introduction with AI Assistance and European Social Survey Data"
+abstract: "An open, self-paced course on analysing European Social Survey data in Python and on the supervised use of AI in survey research."
+authors:
+  - name: "European Social Survey ERIC"
+version: "0.1.0"
+license: MIT
+keywords: [survey research, European Social Survey, Python, survey weights, measurement invariance, large language models]

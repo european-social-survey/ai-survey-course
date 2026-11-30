@@ -1,0 +1,228 @@
+---
+title: "Lesson 1.6 — Hypothesis Testing in Survey Research"
+module: 1
+lesson: "1.6"
+time-minutes: 102
+objectives:
+  - "Select and carry out a statistical test that accounts for the complex sample design, interpret the effect size, and evaluate the practical significance of the result"
+---
+
+::: {.callout-note appearance="simple"}
+## Learning objectives · Estimated time: 1 h 42 min
+
+- **Select** and **carry out** a statistical test that accounts for the complex sample design, **interpret** the effect size, and **evaluate** the practical significance of the result
+:::
+
+## Videos
+
+### Video 1.6.1 — Statistical versus Practical Significance (4 min)
+
+{{< lecture m1-1-6-1 >}}
+
+#### Check your understanding
+
+With n = 38,000, a comparison yields Cohen's d = 0.04 and p < 0.001. Which statement is supported?
+
+- **A.** The groups differ substantially.
+- **B.** A difference exists in the population, and it is very small.
+- **C.** The result is unreliable because the sample is too large.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. A d of 0.04 means the group means are four hundredths of a standard deviation apart.
+- **B.** Correct. Significance speaks to existence, the effect size to magnitude.
+- **C.** Incorrect. A large sample gives a precise estimate. The estimate here is precisely small.
+
+</details>
+
+### Video 1.6.2 — Choosing the Right Test (4 min)
+
+{{< lecture m1-1-6-2 >}}
+
+#### Check your understanding
+
+You compare satisfaction with democracy (0–10) across four education groups. Which test fits as a first step, setting the sample design aside?
+
+- **A.** Six separate t-tests, one for each pair of groups.
+- **B.** One-way ANOVA, or Kruskal–Wallis if you treat the scale as ordinal.
+- **C.** A chi-square test on the raw 0–10 values.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect as a first step. Six tests at the 5% level inflate the chance of a false positive; an omnibus test comes first, and pairwise tests need a correction.
+- **B.** Correct. One test of whether any group differs, followed by corrected pairwise comparisons if needed.
+- **C.** Incorrect. That would discard the ordering of the outcome and spread cases thinly across 44 cells.
+
+</details>
+
+### Video 1.6.3 — Design-Based Inference (5 min)
+
+{{< lecture m1-1-6-3 >}}
+
+#### Check your understanding
+
+A country sample has n = 2,000 and a design effect of 1.6 for the mean of a variable. What is the effective sample size?
+
+- **A.** 3,200
+- **B.** 1,250
+- **C.** 2,000
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. That multiplies; a design effect above 1 means less information, not more.
+- **B.** Correct. 2,000 / 1.6. The estimate is as precise as one from a simple random sample of 1,250.
+- **C.** Incorrect. That would hold only if the design effect were 1.
+
+</details>
+
+### Video 1.6.4 — Multiple Comparisons (4 min)
+
+{{< lecture m1-1-6-4 >}}
+
+#### Check your understanding
+
+You compare 15 trust and satisfaction items between two birth cohorts as an exploratory screen. Which correction matches that purpose?
+
+- **A.** None; each item is a separate question.
+- **B.** Benjamini–Hochberg control of the false discovery rate.
+- **C.** Bonferroni, because it is the most conservative.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. With 15 tests, about one false positive is expected in total if no difference exists, and it would be reported as a finding.
+- **B.** Correct. In a screen, a controlled share of false leads is acceptable in exchange for power.
+- **C.** Not the best match. It controls a stricter error rate than a screen needs and loses power; it suits a small set of confirmatory tests.
+
+</details>
+
+## Reading R1.6 — Design Effects in the ESS: Why Naive Standard Errors Mislead (15 min)
+
+**The problem in one paragraph**
+
+Textbook formulas for standard errors assume a simple random sample: every respondent drawn independently, with equal probability. No ESS country sample is exactly of this kind. Many are clustered, most are stratified, and all are weighted. A standard error that ignores these features is usually too small, sometimes by a wide margin. Confidence intervals come out too narrow and p-values too low.
+
+**1. Three sources of the design effect**
+
+| Feature | What happens | Effect on variance |
+|---|---|---|
+| Clustering | Respondents are selected within sampling points (`psu`). People in the same area resemble each other, so each additional respondent in a cluster adds less than one respondent's worth of new information. | Increases it. Approximately `1 + (b − 1)·ρ`, where `b` is the average number of respondents per cluster and `ρ` the intra-cluster correlation of the variable. |
+| Unequal weights | Respondents count unequally. | Increases it. Approximately `1 + CV²` of the weights (Kish's formula). |
+| Stratification | The sample is drawn separately within strata (`stratum`). | Usually decreases it slightly. |
+
+The design effect, DEFF, is the ratio of the variance of an estimate under the actual design to its variance under simple random sampling with the same number of respondents. The effective sample size is `n / DEFF`.
+
+Two properties are easy to forget. DEFF belongs to an estimate, not to a survey: in the same sample it is larger for variables that vary strongly between areas, such as attitudes linked to local conditions, than for variables that do not. And it differs between countries, because sample designs differ. A country that samples individuals directly from a register with no clustering can have a DEFF close to 1; a country with a multi-stage area design will have a larger one. Comparing countries with naive standard errors therefore understates uncertainty by different amounts in different countries.
+
+**2. Two ways to compute correct standard errors**
+
+**Taylor series linearisation** approximates the variance of a statistic from the variation between primary sampling units within strata. It needs three variables: the weight, `stratum`, and `psu`. This is the default method in most survey software and the one used in this course.
+
+**Replicate weights** re-estimate the statistic many times, each time with a set of weights that leaves out or resamples part of the sample (jackknife, balanced repeated replication, bootstrap). The variance is computed from the spread of the replicate estimates. The method is convenient for statistics with no simple linearisation, such as medians. It needs either supplied replicate weights or the design variables from which to construct them.
+
+Both methods rest on the same information. Without `psu` and `stratum`, neither is available, and the honest report is a weighted estimate with a statement that its standard error is understated.
+
+**3. Design-based estimation in Python with `samplics`**
+
+`samplics` plays the role in Python that the `survey` package plays in R. The design is declared by passing the weight, stratum, and PSU to each estimation call.
+
+```python
+from samplics.estimation import TaylorEstimator
+from samplics.utils.types import PopParam
+from samplics.categorical import Ttest
+
+# A design-based mean with its standard error and confidence interval
+est = TaylorEstimator(PopParam.mean)
+est.estimate(y=d['trstplt'], samp_weight=d['anweight'],
+             stratum=d['stratum'], psu=d['psu'], remove_nan=True)
+print(est.point_est, est.stderror, est.lower_ci, est.upper_ci)
+
+# The same by subgroup (domain estimation): do not filter the data first
+est_by = TaylorEstimator(PopParam.mean)
+est_by.estimate(y=d['trstplt'], samp_weight=d['anweight'], stratum=d['stratum'],
+                psu=d['psu'], domain=d['gndr'], remove_nan=True)
+
+# A design-based two-sample t-test (remove missing outcomes before the call)
+v = d.dropna(subset=['trstplt', 'gndr'])
+test = Ttest(samp_type='two-sample', paired=False)
+test.compare(y=v['trstplt'], group=v['gndr'], samp_weight=v['anweight'],
+             stratum=v['stratum'], psu=v['psu'])
+print(test)
+```
+
+Subgroup estimates use the `domain` argument. Filtering the data to the subgroup before estimation removes sampling units from the design and can distort the variance estimate.
+
+To obtain a design effect, compare the design-based variance with the variance that a simple random sample of the same size would give:
+
+```python
+import numpy as np
+ok = d['trstplt'].notna()
+se_srs = d.loc[ok, 'trstplt'].std(ddof=1) / np.sqrt(ok.sum())
+deff = (est.stderror / se_srs) ** 2
+n_eff = ok.sum() / deff
+```
+
+**Practical notes.** Remove cases with a missing outcome before calling `Ttest`; in the version tested for this course, the test returns empty results when the outcome contains missing values. Estimate one country at a time, or make stratum and PSU identifiers unique across countries, since codes may repeat between countries. A stratum that contains a single PSU prevents variance estimation within that stratum; `samplics` stops with an error, and the Data Annex describes the recommended handling for the course dataset. The exact names of the design variables in your round are given in the Data Annex.
+
+**4. From the naive test to its design-based counterpart**
+
+| Question | Naive (an error on ESS data) | Design-based |
+|---|---|---|
+| Mean and its confidence interval | `x.mean()`, `scipy.stats.sem` | `TaylorEstimator(PopParam.mean)` |
+| Proportion | `x.value_counts(normalize=True)` | `TaylorEstimator(PopParam.prop)` |
+| Difference between two means | `scipy.stats.ttest_ind` | `samplics.categorical.Ttest` with weight, stratum, PSU |
+| Means of several groups | `scipy.stats.f_oneway` | Domain estimates with intervals; or a weighted regression on group indicators with cluster-robust errors (Module 2) |
+| Association in a two-way table | `scipy.stats.chi2_contingency` | A design-adjusted (Rao–Scott) test; where the software does not provide one, report design-based proportions with intervals by row |
+| Regression | `statsmodels` OLS without weights | `statsmodels` WLS with `cov_type='cluster'` (partial: weights and clustering, not stratification) |
+
+**5. What `statsmodels` with weights does and does not do**
+
+Passing weights to a `statsmodels` model yields weighted point estimates. Adding `cov_type='cluster'` with the PSU as the grouping variable accounts for clustering. Stratification is not used, so standard errors are, if anything, slightly conservative. Passing ESS weights as frequency weights is an error: the software then behaves as if each respondent were several identical respondents, and standard errors shrink accordingly.
+
+**6. Reporting**
+
+State the weight, the design variables used, the method of variance estimation, and the design effect or effective sample size for the main estimates. If design variables were unavailable, say so and say in which direction the standard errors are likely to be wrong.
+
+**Source and limits.** This reading draws on the ESS sample design documentation and on standard survey sampling theory (Kish's design effect). It does not report design effects for specific countries, because they depend on the round and the variable; you will compute your own in the lab.
+
+## Practice (10 min)
+
+Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
+
+{{< practice m1-l1-6 >}}
+
+## Lab M1L6 — Naive and Design-Based Tests (60 min)
+
+{{< notebook notebooks/m1/M1L6.ipynb >}}
+
+**Research problem.** Two questions. First: do women report more worry about climate change than men, and how large is the difference? Second: do people born before 1989 and people born in or after 1989 differ in social trust in Poland? Each is answered twice, naively and correctly, so that you can see what the sample design changes.
+
+**Data.** `ess_clean.parquet` from Lab M1L4 (if you did not complete that lab, the catch-up notebook described in the Data Annex rebuilds this file from your own ESS download), including `psu` and `stratum` (see the Data Annex). Exercise 2 uses the Polish sample; if Poland is not in your extract, add it to your download or use the country named in the Data Annex. **Libraries:** `scipy`, `samplics`, `statsmodels`, `numpy`, `pandas`. **Runtime:** CPU.
+
+### Tasks
+
+1. Exercise 1, naive: compare `wrclmch` (1 "not at all worried" to 5 "extremely worried") between men and women in one country with `scipy.stats.ttest_ind`. Record the difference, standard error, and p-value.
+2. Exercise 1, design-based: repeat with `samplics`, using weight, stratum, and PSU.
+3. Compute a weighted Cohen's d and the design effect of the overall mean. State the effective sample size.
+4. Exercise 2: create the cohort variable from `yrbrn`. Run design-based tests for `ppltrust`, `pplfair`, and `pplhlp`.
+5. Apply the Benjamini–Hochberg and Holm corrections to the three p-values.
+6. Complete the summary table "naive versus design-based" and write three sentences of conclusion.
+
+**Limits to state in the notebook.** `wrclmch` has five ordered categories; treating it as interval for a t-test is an assumption, and a comparison of the weighted share "very or extremely worried" is a reasonable robustness check. The variable belongs to a rotating module and is not present in every round (see the Data Annex). The DEFF computed here refers to one variable in one country.
+
+**Completion check.** The summary table is filled in for both exercises, effect sizes are interpreted in words, the multiplicity correction is reported with the number of tests, and the notebook passes *Restart and run all*.
+
+<details class="answer-key">
+<summary>Answer key (open after you have tried the tasks)</summary>
+
+- Task 2: `samp_weight=d['anweight']`, `stratum=d['stratum']`, `psu=d['psu']`.
+- Task 3: `cohens_d = design_diff / pooled_sd`.
+- Task 5: `method='fdr_bh'`.
+- Expected pattern in Exercise 1: the design-based standard error exceeds the naive one, by an amount that depends on the country's sample design; the point estimate of the difference changes slightly because of weighting. In most ESS country samples women report somewhat more worry than men, with Cohen's d in the small range (roughly 0.1 to 0.3). An acceptable conclusion states the difference in scale points, the effect size, and that the difference is small on a five-point scale, whatever the p-value.
+- Expected pattern in Exercise 2: adjusted p-values are equal to or larger than the raw ones; Holm values are equal to or larger than Benjamini–Hochberg values. The conclusion names which items remain significant after correction and reports each difference in scale points.
+- Task 6, summary table columns: estimate of the difference, standard error, 95% confidence interval, p-value, for the naive and the design-based version; plus DEFF and effective n.
+
+</details>

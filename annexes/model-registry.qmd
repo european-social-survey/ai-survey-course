@@ -1,0 +1,13 @@
+---
+title: "Model Registry"
+---
+
+::: {.course-placeholder}
+**In preparation.** This annex will contain: Open-weights models recommended for Path A, with size, quantisation, and memory requirements; free hosted endpoints for Path B; the date on which each entry was verified at its source.
+:::
+
+## Change log
+
+| Date | Change | Verified by |
+|---|---|---|
+| — | — | — |

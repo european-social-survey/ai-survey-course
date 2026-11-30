@@ -1,0 +1,270 @@
+---
+title: "Lesson 2.1 — Linear and Logistic Regression for Attitudinal Data"
+module: 2
+lesson: "2.1"
+time-minutes: 119
+objectives:
+  - "Build and diagnose linear and logistic regression models on weighted data, with standard errors that account for the nesting of observations in countries"
+  - "Interpret coefficients, odds ratios, and marginal effects in substantive terms, and judge which form of reporting a given comparison requires"
+---
+
+::: {.callout-note appearance="simple"}
+## Learning objectives · Estimated time: 1 h 59 min
+
+- **Build** and **diagnose** linear and logistic regression models on weighted data, with standard errors that account for the nesting of observations in countries
+- **Interpret** coefficients, odds ratios, and marginal effects in substantive terms, and **judge** which form of reporting a given comparison requires
+:::
+
+## Videos
+
+### Video 2.1.1 — OLS as a Model of Social Relationships (5 min)
+
+{{< lecture m2-2-1-1 >}}
+
+#### Check your understanding
+
+Education enters a model as three categories with "lower" as the reference. The coefficient for "higher" is 0.31. You change the reference category to "medium". What changes?
+
+- **A.** The fit of the model.
+- **B.** The coefficients for education, because each now expresses a difference from "medium".
+- **C.** Nothing at all.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. The model and its predictions are identical.
+- **B.** Correct. Dummy coefficients are contrasts with the reference category. Changing the reference changes the contrasts shown.
+- **C.** Incorrect. The table changes even though the model does not.
+
+</details>
+
+### Video 2.1.2 — Logistic Regression, Odds Ratios, Marginal Effects (6 min)
+
+{{< lecture m2-2-1-2 >}}
+
+#### Check your understanding
+
+Baseline turnout in a group is 80%. A predictor has an odds ratio of 2.0. What is the predicted turnout when the predictor applies?
+
+- **A.** 160%, capped at 100%.
+- **B.** About 89%.
+- **C.** 90%, because half of the remaining 20% is closed.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. An odds ratio multiplies odds, not probabilities.
+- **B.** Correct. Odds of 0.8/0.2 = 4 become 8, and 8/(1+8) ≈ 0.89. An odds ratio of 2 is here a difference of nine percentage points.
+- **C.** Incorrect, though close. The correct route is through the odds.
+
+</details>
+
+### Video 2.1.3 — Regression Diagnostics (5 min)
+
+{{< lecture m2-2-1-3 >}}
+
+#### Check your understanding
+
+Two predictors, years of education and highest qualification, each have a VIF of about 9. What is the consequence?
+
+- **A.** Their coefficients are biased.
+- **B.** Their standard errors are inflated, so the model cannot separate their individual contributions well.
+- **C.** The model's predictions are invalid.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. Collinearity does not bias coefficients.
+- **B.** Correct. Consider keeping one of the two, or interpreting them jointly.
+- **C.** Incorrect. Predictions are largely unaffected by collinearity among predictors.
+
+</details>
+
+### Video 2.1.4 — `statsmodels` versus `scikit-learn` (4 min)
+
+{{< lecture m2-2-1-4 >}}
+
+#### Check your understanding
+
+You fit a logistic regression with default settings in `scikit-learn` and in `statsmodels`. The coefficients differ slightly. What is the most likely reason?
+
+- **A.** One of the libraries has a bug.
+- **B.** `scikit-learn` applies regularisation by default, which shrinks coefficients.
+- **C.** They use different definitions of the logit function.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. Both behave as documented.
+- **B.** Correct. For inference you want unpenalised estimates, another reason to prefer `statsmodels` here.
+- **C.** Incorrect. The model is the same; the estimation target differs because of the penalty.
+
+</details>
+
+### Video 2.1.5 — Nested Data and Clustered Standard Errors (4 min)
+
+{{< lecture m2-2-1-5 >}}
+
+#### Check your understanding
+
+You pool three countries and cluster standard errors by country. What is the problem?
+
+- **A.** None; clustering is always the safe choice.
+- **B.** With three clusters, cluster-robust standard errors are unreliable and typically too small.
+- **C.** Clustering cannot be combined with weights.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. The method's justification depends on having many clusters.
+- **B.** Correct. Estimate by country, or include country indicators and cluster by primary sampling unit.
+- **C.** Incorrect. Weighted models with cluster-robust errors are standard.
+
+</details>
+
+## Reading R2.1 — Reporting Regressions on Comparative Survey Data (15 min)
+
+**Purpose**
+
+This reading fixes how regression results are specified, checked, and reported in this course. It is the standard against which the capstone project is assessed.
+
+**1. Weighted models in `statsmodels`**
+
+Use the formula interface and pass the analysis weight.
+
+```python
+import numpy as np
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+
+d = df.dropna(subset=['stfdem', 'agea', 'gndr', 'edu3', 'ppltrust', 'cntry', 'psu']).copy()
+d['w'] = d['anweight'] / d['anweight'].mean()        # rescale to mean 1 within the analysis sample
+d['psu_id'] = d['cntry'] + '_' + d['psu'].astype(str)   # PSU codes can repeat between countries
+
+# Linear model: weighted least squares with cluster-robust standard errors
+ols = smf.wls('stfdem ~ agea + C(gndr) + C(edu3) + ppltrust + C(cntry)',
+              data=d, weights=d['w']).fit(cov_type='cluster', cov_kwds={'groups': d['psu_id']})
+
+# Logistic model: binomial GLM with weights and cluster-robust standard errors
+# (dv is prepared like d, for the cases with a valid answer on vote_bin)
+logit = smf.glm('vote_bin ~ agea + C(gndr) + C(edu3) + C(domicil)', data=dv,
+                family=sm.families.Binomial(), freq_weights=dv['w']
+                ).fit(cov_type='cluster', cov_kwds={'groups': dv['psu_id']})
+```
+
+Three points need care.
+
+- **The weights are sampling weights.** `statsmodels` has no dedicated argument for them. Point estimates are correct with either `weights=` (WLS) or `freq_weights=` (GLM). The default standard errors are not, because the software then reads the weights as precision or as counts. A robust (`HC1`) or cluster-robust covariance is what makes the standard errors appropriate for sampling weights. A weighted model with default standard errors is the error described in Module 1.
+- **Rescale the weights to mean 1** in the analysis sample. This leaves estimates unchanged and keeps the implied number of observations equal to the actual one.
+- **Make PSU identifiers unique across countries** before clustering on them, for example `d['psu_id'] = d['cntry'] + '_' + d['psu'].astype(str)`.
+
+This approach accounts for weights and clustering. It does not use stratification, so standard errors are slightly conservative. State this in your methods note.
+
+**2. Which standard errors for which data**
+
+| Situation | Specification | Why |
+|---|---|---|
+| One country | Weights; cluster by PSU | Respondents within a sampling point are correlated |
+| A few countries (fewer than about 30) | Country indicators `C(cntry)`; weights; cluster by PSU. Or separate models by country | Cluster-robust errors by country are unreliable with few clusters |
+| Many countries, question about individual-level relationships | Country indicators; weights; cluster by country | Errors may be correlated within countries in ways PSU clustering misses |
+| Many countries, question about a country-level predictor | Multilevel model, or cluster by country with caution | The effective sample size for the country-level predictor is the number of countries |
+
+**The few-clusters limit.** Cluster-robust standard errors are justified by an argument that requires the number of clusters to be large. There is no sharp threshold; common guidance places the zone of concern below roughly 30 to 40 clusters, and the problem is severe below 10. With few clusters the standard errors are biased downwards and tests reject too often. Three countries are three clusters. In that case clustering by country is not a cautious choice; it is an invalid one.
+
+**3. Odds ratios and average marginal effects**
+
+Report average marginal effects (AME) for every logistic model.
+
+```python
+ame = logit.get_margeff()               # average marginal effects
+print(ame.summary_frame().round(3))
+odds_ratios = np.exp(logit.params)      # may be shown in addition
+```
+
+| Quantity | Reads as | Comparable across models or groups? |
+|---|---|---|
+| Logit coefficient | Change in log-odds | No |
+| Odds ratio | Multiplicative change in odds | No. Its scale depends on the unexplained variation, which differs between models and groups |
+| Average marginal effect | Average change in predicted probability, in percentage points | Much more so, though it depends on the distribution of the other predictors in the sample |
+
+An AME of 0.07 for higher education reads: "on average, respondents with higher education have a predicted probability of voting seven percentage points higher than otherwise similar respondents with lower education."
+
+**4. Diagnostic checklist**
+
+- [ ] Residuals against fitted values inspected (linear models); no strong curvature.
+- [ ] VIF computed for all predictors; values above about 5 examined, above 10 addressed.
+- [ ] Distribution of weights inspected; the estimate checked for sensitivity to the largest weights.
+- [ ] Functional form tested (RESET); non-linear terms considered for age.
+- [ ] The number of cases lost to missing values reported, with the reason (see Lesson 2.4).
+- [ ] Results reported with the checks named, including when nothing was found.
+
+```python
+from statsmodels.stats.outliers_influence import variance_inflation_factor
+from statsmodels.stats.diagnostic import linear_reset
+
+X = ols.model.exog
+vif = {name: variance_inflation_factor(X, i) for i, name in enumerate(ols.model.exog_names) if name != 'Intercept'}
+reset = linear_reset(smf.ols('stfdem ~ agea + C(gndr) + C(edu3) + ppltrust', data=d).fit(), power=2, use_f=True)
+```
+
+The RESET test is run here on the unweighted model as a screening device; treat a rejection as a prompt to inspect the functional form, not as a formal design-based test.
+
+**5. The regression table**
+
+```python
+from statsmodels.iolib.summary2 import summary_col
+table = summary_col([m_default, m_cluster], stars=True, float_format='%.3f',
+                    model_names=['Default SE', 'Cluster-robust SE'],
+                    info_dict={'N': lambda m: f'{int(m.nobs)}'})
+```
+
+A table that meets the course standard states: the outcome and its scale; the weight; the type of standard error and the clustering variable; the number of observations and of clusters; the reference category of each categorical predictor; and, for logistic models, average marginal effects. Stars are optional. Confidence intervals or standard errors are not.
+
+**6. Notation for the methods note**
+
+> "Weighted least squares with analysis weights (`anweight`, rescaled to mean 1). Standard errors are cluster-robust at the level of the primary sampling unit; stratification is not taken into account, so they are slightly conservative. Country indicators are included. N = …; clusters = …."
+
+**7. When the question needs a multilevel model**
+
+If you ask whether a characteristic of countries is related to an individual outcome, the units that carry the information are countries. A multilevel model separates variation within countries from variation between them and estimates the country-level relationship against the right amount of information. It also needs a sufficient number of countries, and estimates of country-level variance from a small number of countries are imprecise. This course names the problem and points to the solution; the optional deep dive fits a random-intercept model with `MixedLM` as an illustration. The ESS documentation of national sample designs, linked in the Data Annex, is the reference for what clustering exists within each country.
+
+## Practice (10 min)
+
+Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
+
+{{< practice m2-l2-1 >}}
+
+## Lab M2L1 — Two Regression Models on Weighted Data (70 min)
+
+{{< notebook notebooks/m2/M2L1.ipynb >}}
+
+**Research problem.** Who votes, and what goes with satisfaction with democracy? You will fit one logistic and one linear model, and then find out how far your confidence in the second depends on what you assume about the independence of respondents.
+
+**Data.** `ess_clean.parquet` from Lab M1L4 for Model 1 (participants starting in this module build it with the catch-up notebook described in the Data Annex). Model 2 uses an all-country extract of the same round, which you download following the Data Annex and clean with the same `CODES` dictionary, so that clustering by country rests on an adequate number of clusters. **Libraries:** `statsmodels`, `pandas`, `numpy`. **Runtime:** CPU.
+
+### Tasks
+
+1. Model 1 (one country): logistic regression of `vote_bin` on age, gender, education, and place of residence, weighted, with standard errors clustered by PSU.
+2. Report odds ratios and average marginal effects for Model 1, and write one sentence for the AME of higher education.
+3. Model 2 (all countries): linear regression of `stfdem` on age, gender, education, `ppltrust`, and `polintr`, with country indicators, weighted. Fit it with heteroskedasticity-robust errors and with errors clustered by country.
+4. Put both versions of Model 2 in one table with `summary_col` and compare the widths of the confidence intervals.
+5. Run the diagnostic checklist for Model 2.
+6. Write a conclusion of four to five sentences on what neglecting the data structure would have led you to claim.
+
+**Limits to state in the notebook.** Self-reported turnout exceeds official turnout in most countries, so Model 1 describes reported voting. Model 2 pools countries with `anweight`; the pooled coefficients are dominated by the most populous countries. The model assumes that `stfdem` means the same in every country, an assumption that Lesson 2.2 teaches you to test for multi-item indices.
+
+**Completion check.** Both models reported with weights and the type of standard error named; AMEs shown for Model 1; the two-column table and the SE ratios shown for Model 2; a written conclusion; *Restart and run all* passes.
+
+**Optional deep dive (outside the core path and not assessed).** *A random-intercept model with `MixedLM`.* Reading plus an optional notebook section: `smf.mixedlm('stfdem ~ agea + C(gndr) + C(edu3)', data=a, groups=a['cntry'])`, reading the between-country variance and the intraclass correlation, and why the estimate of that variance is imprecise when the number of countries is small. `MixedLM` does not accept sampling weights, which is stated as a limitation of the illustration.
+
+<details class="answer-key">
+<summary>Answer key (open after you have tried the tasks)</summary>
+
+- Task 1: `sm.families.Binomial()`.
+- Task 2: an acceptable sentence gives the AME in percentage points with its reference group, for example "respondents with higher education are on average about N percentage points more likely to report voting than otherwise similar respondents with lower education". Odds ratios may be listed but are not used for the comparison.
+- Task 3: `cov_type='cluster'`, `groups=a['cntry']`. The printed number of clusters is the number of countries in the round; the lab is designed for a number large enough for the method, and the notebook stops with a message if fewer than 20 countries are present.
+- Task 4: coefficients are identical in the two columns; standard errors differ. Clustered standard errors are typically larger, often by a factor well above 1 for predictors whose association varies between countries. The exact names of the coefficient rows depend on how categorical variables are coded in your file; adjust `keep` to the names printed by `m2_robust.params.index`.
+- Task 5: age commonly shows a non-linear pattern; a rejection by RESET is a reason to add `I(agea**2)` and compare.
+- Task 6: the conclusion names at least one predictor whose interval widens enough to change what can be claimed, states that point estimates did not change, and notes that `polintr` is coded so that higher values mean less interest.
+
+</details>

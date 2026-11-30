@@ -1,0 +1,13 @@
+---
+title: "Setup: Google Colab"
+---
+
+Google Colab runs notebooks in the browser on Google's servers. It needs a free Google account. It is the reference environment of the course: videos are recorded in it and lab times are measured in it.
+
+**Opening a course notebook.** Each lab has an *Open in Google Colab* button. It opens a copy of the notebook that you can run. To keep your work, save a copy to your Google Drive.
+
+**Keeping files between sessions.** A Colab session is temporary: files saved only in the session are deleted when it ends. The course setup cell connects your Google Drive and creates the project folders there, so that downloaded data and intermediate files persist. Reading R1.1 explains the cell line by line.
+
+**Limits of the free runtime.** Sessions end after a period of inactivity and have a maximum length; memory is limited; a GPU is not always available. All notebooks in Modules 1 and 2 run on the CPU runtime.
+
+**If you cannot use Google services**, use [Binder](binder.qmd) or a [local installation](local.qmd).

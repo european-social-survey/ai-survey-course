@@ -1,0 +1,72 @@
+---
+title: "Capstone project — An Autonomous Social Observatory: from Raw ESS Data to an AI-Supported Narrative"
+module: 3
+time-minutes: 480
+---
+
+::: {.callout-note appearance="simple"}
+## Two ways to use this assignment
+
+**Open path.** Complete the work, then assess it yourself with the rubric below and the self-assessment checklist at the end of this page. Compare your work with the exemplar when it is published. Nothing is submitted or recorded.
+
+**Certified path.** If a certified version of the course is available, the same task and the same rubric are used there, with review by other participants. See *Get a certificate* on the About page.
+:::
+
+## Assignment prompt 
+
+Carry out a complete analysis of one substantive topic in the European Social Survey, in at least two countries (three are recommended), and add a critically documented AI layer. Choose one topic: institutional trust, attitudes towards immigration, attitudes towards climate change, satisfaction with democracy, or well-being.
+
+Prepare a notebook (Colab, Binder, or local installation) with the outputs of all cells visible, and a report of 2,500 to 3,500 words. The whole project can be completed on Path C, without a GPU and without an account with any AI service; reviewers assess your analysis of model output, not the fact that you generated it.
+
+**Stages**
+
+1. **Research question and hypotheses.** State one question and one to three hypotheses, with reference to the literature. If you use a language model in the literature search, verify every citation in its source. An unverified reference counts as an error of substance.
+2. **Data preparation.** Download and clean the ESS data. Document your decisions on weights and on missing data. Impute where justified.
+3. **Quantitative analysis.** Exploratory analysis and weighted descriptive statistics; a latent index **with an assessment of measurement invariance between the countries you compare**; at least one regression model with weights and standard errors appropriate to the data structure; and one advanced element from Module 2 (segmentation or multiple imputation).
+4. **AI layer: at least two of the following three.**
+   (a) *An agent that drafts a press release* from your result tables, with your critique: what the draft distorted, what it left out, and what it sharpened beyond what the data show.
+   (b) *Coding of an open-ended question* by embeddings or zero-shot classification, validated on a hand-coded subsample. Use the open-ended material supplied with the course or another set that you are permitted to process.
+   (c) *A synthetic persona* for a segment you identified, with a comparison of synthetic and real answer distributions and an assessment of where the simulation fails.
+5. **Methodological reflection (required).** Where AI helped, where it failed, which analytical decisions you made, and how you ensured reproducibility. Include a completed AI documentation card for each use of a model.
+6. **Communication.** One table or figure of publication quality, with a caption that stands alone and alternative text.
+
+**Rules.** ESS microdata are not sent to any external service. Do not include or link to ESS data files. The notebook must pass *Restart and run all*; on Paths A and B, save model outputs to files so that the notebook can be rerun without calling the model.
+
+**Optional, not graded.** A five-minute recording presenting your results.
+
+## Rubric 
+
+Each criterion is scored from 0 to 3. The final score is the weighted sum, expressed as a percentage. Reviewers assess what is visible in the notebook and the report; they do not run code.
+
+| Criterion (weight) | 3 points | 2 points | 1 point | 0 points |
+|---|---|---|---|---|
+| **Methodological correctness (30%)**: weights, standard errors, measurement invariance, missing data | Weights applied and justified; standard errors reflect the sample design or data structure; missing-data decisions described and justified; the invariance question is settled before any cross-country comparison of the index, and the comparison made matches the level established | Weights applied, but the choice not justified **or** standard errors not corrected **or** the invariance test is reported but the comparison goes beyond what it supports, with the limitation acknowledged | An unweighted analysis presented as a population estimate **or** index means compared between countries with no reference to invariance | Not enough information to assess how weights, missing data, or comparability were handled |
+| **Code quality and reproducibility (20%)** | Outputs of all cells visible; a configuration cell; functions in place of repeated code; seeds and library versions recorded; the number of cases lost at each step shown; a statement that the notebook passed *Restart and run all* | Outputs visible and structure clear, with one or two elements of the pipeline checklist missing | Some cells without visible output **or** results that cannot be traced to code shown in the notebook | Notebook unreadable, or results presented with no code |
+| **Substantive analysis (25%)** | Conclusions follow from the results and answer the research question; effect sizes are interpreted in the units of the variables; statistical and practical significance are distinguished; limitations are stated | Conclusions follow from the results; interpretation relies mainly on significance, or effect sizes are reported without being interpreted | Conclusions go beyond the results (causal claims from cross-sectional data, generalisation beyond the population studied) **or** are only loosely connected to the question | No interpretable conclusions |
+| **Critical and documented use of AI (15%)** | Two AI components completed; a full documentation card for each; the critique of model output points to specific passages or figures and names the type of error; the data rule is respected and stated | Two components completed and documented; the critique is general, without specific passages | One component only **or** model output used with no verification described **or** documentation incomplete | No AI component, or evidence that individual-level data were sent to an external service |
+| **Communication (10%)** | A table or figure of publication quality: appropriate type, uncertainty shown, accessibility checklist met, caption stands alone, alternative text provided | Appropriate table or figure with minor shortcomings (for example, no alternative text) | A figure without uncertainty for estimates **or** of a type unsuited to the data | No table or figure, or unreadable |
+
+**Notes for reviewers **
+
+- A project that finds no scalar invariance and therefore declines to compare index means has reached a correct result. It can receive full marks for methodological correctness.
+- Path C is a full path. Do not lower a score because the author analysed supplied model outputs.
+- A model output that is poor is not a weakness of the project. What is assessed is whether the author noticed, documented, and handled it.
+- For every score below 3, name the place in the notebook or report that led to your score.
+
+## Notebook skeleton `M3-capstone-skeleton` (specification)
+
+A notebook with headings and Markdown instructions and no solution code: (0) configuration cell (countries, topic variables, weight, round parameter, seeds, path); (1) research question and hypotheses; (2) data preparation, with a table of cases lost at each step; (3) analysis, with sub-sections for description, index and invariance (including the protocol note), regression, and the advanced element; (4) AI layer, with one sub-section per chosen component and a place for each documentation card; (5) methodological reflection; (6) the publication-quality table or figure with caption and alternative text; (7) reproducibility statement. The model example used for calibration of reviewers is prepared separately and is not circulated to participants before submission.
+
+## Self-assessment checklist
+
+Before you consider the work finished, check each item. Answer from what is visible in your notebook, without rerunning it.
+
+- [ ] For every rubric criterion, I can point to the place in my notebook that a reviewer would use to give 3 points.
+- [ ] Every population estimate is weighted, and the choice of weight is stated.
+- [ ] The notebook passes *Restart and run all*, and the outputs of all cells are visible.
+- [ ] No ESS data file is included or linked.
+- [ ] Where I scored myself below 3 on a criterion, I have written down what would raise the score.
+
+## Exemplar
+
+An exemplar, prepared on data not used elsewhere in the course, will be published here together with its scoring against the rubric.

@@ -1,0 +1,25 @@
+---
+title: "Setup: ESS data"
+---
+
+Downloading and preparing ESS data is one of the skills this course teaches, so the course does not supply ESS data files. You download them yourself, free of charge, from the **ESS Data Portal** (`ess.sikt.no`).
+
+## Steps
+
+1. **Register** on the ESS Data Portal. Registration is free. When you register you accept the ESS conditions of use.
+2. **Check the round** used by the course in the [Data Annex](../annexes/data-annex.qmd). The course always refers to "the latest available round"; the number is kept only in the annex.
+3. **Choose the file and format.** The Data Annex names the file and the variables each lab needs. Download the SPSS (`.sav`) version unless the lab says otherwise: it keeps the value labels and the missing-value codes that Lesson 1.2 teaches you to handle.
+4. **Store the file unchanged** in the `data/raw` folder of your project. Raw data are never edited; everything else is rebuilt from them by code.
+
+Lesson 1.2 and its lab walk through these steps in detail.
+
+## Conditions of use, in short
+
+- Cite the data in any output, as the ESS requires.
+- Do not redistribute the files. Do not share them with other participants or upload them to public places.
+- Do not attempt to identify respondents.
+- Course rule: individual-level ESS records are not sent to external AI services (see [Start here](../start-here.qmd)).
+
+## If you skipped a lab
+
+Several labs build on files produced in earlier labs. The catch-up notebooks rebuild these files from your own ESS download. They are described in the Data Annex.

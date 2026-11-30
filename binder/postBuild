@@ -1,0 +1,4 @@
+#!/bin/bash
+# Installs the course helper package from this repository.
+set -e
+pip install --no-deps -e .

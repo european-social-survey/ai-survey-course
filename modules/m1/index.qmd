@@ -1,0 +1,46 @@
+---
+title: "Module 1 — Survey Data and Quantitative Analysis in Python"
+module: 1
+time-minutes: 657
+---
+
+This module takes you from an empty notebook (in Google Colab, Binder, or a local installation) to a correctly weighted, statistically tested, publication-ready analysis of European Social Survey data. Part A (Lessons 1.1–1.3) builds the working environment: a reproducible notebook, an understanding of how the ESS is designed and documented, a first download of real data, a careful treatment of missing-value codes, and a systematic exploration of one country. Part B (Lessons 1.4–1.6) turns to analysis: data wrangling and weighted descriptive statistics in `pandas` and `numpy`, publication-quality charts, and hypothesis tests that respect the complex sample design.
+
+Two rules run through every lesson. Weights are not optional: every figure presented as a population estimate is weighted. And standard errors must reflect how the sample was drawn. You will see the consequences of ignoring each rule three times, at increasing difficulty: weighted and unweighted distributions side by side, a replication of a published ESS figure, and a naive test compared with a design-based test.
+
+No Python experience is assumed. Every line of code in Part A is explained. Statistical concepts such as the standard deviation or a p-value are assumed known.
+
+The module contains no AI content. Methodological competence comes first, because the AI tools in Module 3 need a supervisor who has it. One rule introduced here returns there: ESS microdata do not leave your working environment.
+
+## Learning objectives
+
+By the end of this module, you will be able to:
+
+| # | Learning objective | Lesson |
+|---|---|---|
+| LO1 | **Configure** a reproducible working environment (Google Colab, Binder, or a local installation) and **document** an analysis in a notebook that passes *Restart and run all* | 1.1 |
+| LO2 | **Retrieve** data from the ESS Data Portal, **interpret** the codebook, and **recode** technical missing-value codes to `NaN` while preserving the type of missingness | 1.2 |
+| LO3 | **Diagnose** a missing-data pattern (MCAR, MAR, MNAR) and **explain** its consequences for inference | 1.3 |
+| LO4 | **Compute** weighted descriptive statistics and cross-tabulations with measures of association, and **explain** how they differ from unweighted estimates | 1.4 |
+| LO5 | **Construct** a publication-quality chart that meets accessibility requirements and displays the uncertainty of estimates correctly | 1.5 |
+| LO6 | **Select** and **carry out** a statistical test that accounts for the complex sample design, **interpret** the effect size, and **evaluate** the practical significance of the result | 1.6 |
+
+## Lessons
+
+**Part A — Onboarding**
+
+- [Lesson 1.1 — Working Environment: Notebooks for Social Researchers](l1-1.qmd) · 1 h 21 min
+- [Lesson 1.2 — The European Social Survey as a Comparative Data Standard](l1-2.qmd) · 1 h 44 min
+- [Lesson 1.3 — Exploratory Data Analysis for Survey Data](l1-3.qmd) · 1 h 31 min
+
+**Part B — Analytical workshop**
+
+- [Lesson 1.4 — Pandas and NumPy: Data Wrangling and Descriptive Statistics](l1-4.qmd) · 2 h 1 min
+- [Lesson 1.5 — Visualising Survey Data](l1-5.qmd) · 1 h 38 min
+- [Lesson 1.6 — Hypothesis Testing in Survey Research](l1-6.qmd) · 1 h 42 min
+
+Then: [Module assignment](assignment.qmd).
+
+## Estimated workload
+
+About 10 h 57 min on the open path (lessons plus assignment). This is an estimate; the published figure will come from beta-test measurement.

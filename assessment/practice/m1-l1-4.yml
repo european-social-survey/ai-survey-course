@@ -1,0 +1,66 @@
+# Practice questions, Lesson 1.4 (ungraded, public). Scope: assessment/practice/specs/m1-l1-4.md
+# Format: stem, options (text, correct, feedback), objective. Strings are Markdown.
+lesson: "1.4"
+objective: "M1 LO4"
+status: "draft for review (stage D5)"
+questions:
+  - id: m1-l1-4-q1
+    stem: "`eisced` is the harmonised education level, coded 1 to 7 from lowest to highest, plus codes for other and missing. Which summary of its distribution needs no further assumptions?"
+    options:
+      - text: "The mean and standard deviation of the codes."
+        correct: false
+        feedback: "The codes are ordered, but the distances between levels are not equal units. A mean of the codes assumes they are."
+      - text: "The weighted percentage in each level, and the median level."
+        correct: true
+        feedback: "Both use only the order of the categories, which is what an ordinal variable provides."
+      - text: "The mode only."
+        correct: false
+        feedback: "The mode is permissible, but the variable is ordinal, so the median and percentiles are also available."
+  - id: m1-l1-4-q2
+    stem: "You add four immigration items into an index. On three items a higher value means a more open view; on the fourth a higher value means a more restrictive view, and you did not reverse it. What happens?"
+    options:
+      - text: "The index is computed without any error message, and agreement on the fourth item partly cancels agreement on the other three."
+        correct: true
+        feedback: "Nothing downstream signals the problem. Writing down the direction of every scale and checking each recode with a cross-tabulation prevents it."
+      - text: "The index has a smaller range, but the order of respondents is unchanged."
+        correct: false
+        feedback: "The order of respondents changes: a respondent who is consistently open scores lower than they should, because one item points the other way."
+      - text: "`pandas` raises an error because the scales have different directions."
+        correct: false
+        feedback: "Software has no information about the meaning of the codes. It sums whatever numbers it is given."
+  - id: m1-l1-4-q3
+    stem: "A weighted table has education (rows) by trust in the legal system (columns). You want to know whether more educated people report higher trust. Which percentages do you compare?"
+    options:
+      - text: "Column percentages, compared across the columns."
+        correct: false
+        feedback: "Column percentages give the education composition of each trust group. They answer a different question."
+      - text: "Row percentages (each education level sums to 100), compared down the rows within one trust category."
+        correct: true
+        feedback: "Percentages are computed within categories of the explanatory variable, here education, and compared across those categories."
+      - text: "Cell percentages of the total table."
+        correct: false
+        feedback: "Total percentages mix the size of each education group with the pattern of trust within it."
+  - id: m1-l1-4-q4
+    stem: "Which coefficient suits the association between political interest (`polintr`, four ordered categories) and trust in parliament (`trstprl`, 0 to 10), without assuming equal distances between the categories of `polintr`?"
+    options:
+      - text: "Pearson's r."
+        correct: false
+        feedback: "Pearson's r treats both variables as interval. For a four-category ordinal item that is an assumption to state, not a default."
+      - text: "Spearman's rho or Kendall's tau."
+        correct: true
+        feedback: "Both use ranks only. Kendall's tau handles the many ties of a four-category variable explicitly."
+      - text: "Cramér's V."
+        correct: false
+        feedback: "Cramér's V treats both variables as nominal and ignores their order, so it gives no direction."
+  - id: m1-l1-4-q5
+    stem: "Four respondents answer a yes/no question: yes, yes, no, no. Their weights are 0.5, 0.5, 1.5, 1.5. What are the unweighted and the weighted proportion answering yes?"
+    options:
+      - text: "50% unweighted, 50% weighted."
+        correct: false
+        feedback: "The weighted proportion is the weighted mean of the 0/1 indicator: (0.5 + 0.5) / (0.5 + 0.5 + 1.5 + 1.5) = 1 / 4."
+      - text: "50% unweighted, 25% weighted."
+        correct: true
+        feedback: "The respondents who answered yes represent fewer people in the population, so the weighted estimate is lower."
+      - text: "25% unweighted, 50% weighted."
+        correct: false
+        feedback: "Two of four respondents answered yes, so the unweighted proportion is 50%. The weighted proportion is 1 / 4."

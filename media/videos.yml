@@ -1,0 +1,431 @@
+# Video register: the only place where video identifiers live (CLAUDE.md 7.4).
+# youtube: video ID on the ESS channel; doi: Zenodo record; captions/transcript: files in media/.
+# Empty values render a 'video in production' placeholder on the lesson page.
+videos:
+  m1-1-1-1:
+    title: "1.1.1 — Why Notebooks, and Where to Run Them"
+    minutes: 4
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m1-1-1-1.vtt"
+    transcript: "media/transcripts/m1-1-1-1.md"
+  m1-1-1-2:
+    title: "1.1.2 — Anatomy of a Notebook"
+    minutes: 4
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m1-1-1-2.vtt"
+    transcript: "media/transcripts/m1-1-1-2.md"
+  m1-1-1-3:
+    title: "1.1.3 — The Setup Cell: Storage, Packages, Project Layout"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m1-1-1-3.vtt"
+    transcript: "media/transcripts/m1-1-1-3.md"
+  m1-1-1-4:
+    title: "1.1.4 — Sharing, Versioning, and Alternatives"
+    minutes: 3
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m1-1-1-4.vtt"
+    transcript: "media/transcripts/m1-1-1-4.md"
+  m1-1-2-1:
+    title: "1.2.1 — What Makes the ESS a Comparative Standard"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m1-1-2-1.vtt"
+    transcript: "media/transcripts/m1-1-2-1.md"
+  m1-1-2-2:
+    title: "1.2.2 — Navigating the ESS Data Portal"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m1-1-2-2.vtt"
+    transcript: "media/transcripts/m1-1-2-2.md"
+  m1-1-2-3:
+    title: "1.2.3 — Files, Weights, and Missing-Value Codes"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m1-1-2-3.vtt"
+    transcript: "media/transcripts/m1-1-2-3.md"
+  m1-1-2-4:
+    title: "1.2.4 — Licence, Ethics, and Rules of the Workshop"
+    minutes: 4
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m1-1-2-4.vtt"
+    transcript: "media/transcripts/m1-1-2-4.md"
+  m1-1-3-1:
+    title: "1.3.1 — EDA for Surveys Is Different"
+    minutes: 4
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m1-1-3-1.vtt"
+    transcript: "media/transcripts/m1-1-3-1.md"
+  m1-1-3-2:
+    title: "1.3.2 — Auditing Missing Data"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m1-1-3-2.vtt"
+    transcript: "media/transcripts/m1-1-3-2.md"
+  m1-1-3-3:
+    title: "1.3.3 — Weighted and Unweighted, Side by Side"
+    minutes: 3
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m1-1-3-3.vtt"
+    transcript: "media/transcripts/m1-1-3-3.md"
+  m1-1-3-4:
+    title: "1.3.4 — Survey-Specific Anomalies and Automated Reports"
+    minutes: 4
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m1-1-3-4.vtt"
+    transcript: "media/transcripts/m1-1-3-4.md"
+  m1-1-4-1:
+    title: "1.4.1 — Data Structures Meet Variable Types"
+    minutes: 4
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m1-1-4-1.vtt"
+    transcript: "media/transcripts/m1-1-4-1.md"
+  m1-1-4-2:
+    title: "1.4.2 — Filtering, Grouping, Aggregating"
+    minutes: 4
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m1-1-4-2.vtt"
+    transcript: "media/transcripts/m1-1-4-2.md"
+  m1-1-4-3:
+    title: "1.4.3 — Recoding and Derived Variables"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m1-1-4-3.vtt"
+    transcript: "media/transcripts/m1-1-4-3.md"
+  m1-1-4-4:
+    title: "1.4.4 — Weighted Descriptive Statistics"
+    minutes: 4
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m1-1-4-4.vtt"
+    transcript: "media/transcripts/m1-1-4-4.md"
+  m1-1-4-5:
+    title: "1.4.5 — Crosstabs and Measures of Association"
+    minutes: 4
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m1-1-4-5.vtt"
+    transcript: "media/transcripts/m1-1-4-5.md"
+  m1-1-5-1:
+    title: "1.5.1 — Principles before Packages"
+    minutes: 4
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m1-1-5-1.vtt"
+    transcript: "media/transcripts/m1-1-5-1.md"
+  m1-1-5-2:
+    title: "1.5.2 — Chart Types for Survey Research"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m1-1-5-2.vtt"
+    transcript: "media/transcripts/m1-1-5-2.md"
+  m1-1-5-3:
+    title: "1.5.3 — Uncertainty, Print, and Accessibility"
+    minutes: 4
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m1-1-5-3.vtt"
+    transcript: "media/transcripts/m1-1-5-3.md"
+  m1-1-6-1:
+    title: "1.6.1 — Statistical versus Practical Significance"
+    minutes: 4
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m1-1-6-1.vtt"
+    transcript: "media/transcripts/m1-1-6-1.md"
+  m1-1-6-2:
+    title: "1.6.2 — Choosing the Right Test"
+    minutes: 4
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m1-1-6-2.vtt"
+    transcript: "media/transcripts/m1-1-6-2.md"
+  m1-1-6-3:
+    title: "1.6.3 — Design-Based Inference"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m1-1-6-3.vtt"
+    transcript: "media/transcripts/m1-1-6-3.md"
+  m1-1-6-4:
+    title: "1.6.4 — Multiple Comparisons"
+    minutes: 4
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m1-1-6-4.vtt"
+    transcript: "media/transcripts/m1-1-6-4.md"
+  m2-2-1-1:
+    title: "2.1.1 — OLS as a Model of Social Relationships"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m2-2-1-1.vtt"
+    transcript: "media/transcripts/m2-2-1-1.md"
+  m2-2-1-2:
+    title: "2.1.2 — Logistic Regression, Odds Ratios, Marginal Effects"
+    minutes: 6
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m2-2-1-2.vtt"
+    transcript: "media/transcripts/m2-2-1-2.md"
+  m2-2-1-3:
+    title: "2.1.3 — Regression Diagnostics"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m2-2-1-3.vtt"
+    transcript: "media/transcripts/m2-2-1-3.md"
+  m2-2-1-4:
+    title: "2.1.4 — `statsmodels` versus `scikit-learn`"
+    minutes: 4
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m2-2-1-4.vtt"
+    transcript: "media/transcripts/m2-2-1-4.md"
+  m2-2-1-5:
+    title: "2.1.5 — Nested Data and Clustered Standard Errors"
+    minutes: 4
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m2-2-1-5.vtt"
+    transcript: "media/transcripts/m2-2-1-5.md"
+  m2-2-2-1:
+    title: "2.2.1 — Why Latent Constructs"
+    minutes: 4
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m2-2-2-1.vtt"
+    transcript: "media/transcripts/m2-2-2-1.md"
+  m2-2-2-2:
+    title: "2.2.2 — PCA versus Factor Analysis"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m2-2-2-2.vtt"
+    transcript: "media/transcripts/m2-2-2-2.md"
+  m2-2-2-3:
+    title: "2.2.3 — Scale Reliability"
+    minutes: 4
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m2-2-2-3.vtt"
+    transcript: "media/transcripts/m2-2-2-3.md"
+  m2-2-2-4:
+    title: "2.2.4 — Confirmatory Factor Analysis as a Bridge"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m2-2-2-4.vtt"
+    transcript: "media/transcripts/m2-2-2-4.md"
+  m2-2-2-5:
+    title: "2.2.5 — Measurement Invariance: the Licence to Compare"
+    minutes: 7
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m2-2-2-5.vtt"
+    transcript: "media/transcripts/m2-2-2-5.md"
+  m2-2-3-1:
+    title: "2.3.1 — Classical Clustering and Its Assumptions"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m2-2-3-1.vtt"
+    transcript: "media/transcripts/m2-2-3-1.md"
+  m2-2-3-2:
+    title: "2.3.2 — Categorical and Probabilistic Alternatives"
+    minutes: 4
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m2-2-3-2.vtt"
+    transcript: "media/transcripts/m2-2-3-2.md"
+  m2-2-3-3:
+    title: "2.3.3 — How Many Clusters? Weights and Populations"
+    minutes: 4
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m2-2-3-3.vtt"
+    transcript: "media/transcripts/m2-2-3-3.md"
+  m2-2-3-4:
+    title: "2.3.4 — Stability and the Epistemology of Typologies"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m2-2-3-4.vtt"
+    transcript: "media/transcripts/m2-2-3-4.md"
+  m2-2-4-1:
+    title: "2.4.1 — Complete-Case Analysis as a Hidden Assumption"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m2-2-4-1.vtt"
+    transcript: "media/transcripts/m2-2-4-1.md"
+  m2-2-4-2:
+    title: "2.4.2 — Single and Multiple Imputation"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m2-2-4-2.vtt"
+    transcript: "media/transcripts/m2-2-4-2.md"
+  m2-2-4-3:
+    title: "2.4.3 — Rubin's Rules and ESS Weights in Practice"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m2-2-4-3.vtt"
+    transcript: "media/transcripts/m2-2-4-3.md"
+  m2-2-4-4:
+    title: "2.4.4 — Designing the Reproducible Pipeline"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m2-2-4-4.vtt"
+    transcript: "media/transcripts/m2-2-4-4.md"
+  m3-3-1-1:
+    title: "3.1.1 — How Language Models Work: What a Researcher Needs"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m3-3-1-1.vtt"
+    transcript: "media/transcripts/m3-3-1-1.md"
+  m3-3-1-2:
+    title: "3.1.2 — A Taxonomy of Models for Research Use"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m3-3-1-2.vtt"
+    transcript: "media/transcripts/m3-3-1-2.md"
+  m3-3-1-3:
+    title: "3.1.3 — Computational Realism and the Three Paths"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m3-3-1-3.vtt"
+    transcript: "media/transcripts/m3-3-1-3.md"
+  m3-3-1-4:
+    title: "3.1.4 — Prompting as a Methodological Skill"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m3-3-1-4.vtt"
+    transcript: "media/transcripts/m3-3-1-4.md"
+  m3-3-1-5:
+    title: "3.1.5 — Data Protection and Documenting AI Use"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m3-3-1-5.vtt"
+    transcript: "media/transcripts/m3-3-1-5.md"
+  m3-3-2-1:
+    title: "3.2.1 — The Researcher-plus-Model Workflow"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m3-3-2-1.vtt"
+    transcript: "media/transcripts/m3-3-2-1.md"
+  m3-3-2-2:
+    title: "3.2.2 — Plausible Code versus Correct Code"
+    minutes: 6
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m3-3-2-2.vtt"
+    transcript: "media/transcripts/m3-3-2-2.md"
+  m3-3-2-3:
+    title: "3.2.3 — Interpretation, Model Size, and Reproducible Prompting"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m3-3-2-3.vtt"
+    transcript: "media/transcripts/m3-3-2-3.md"
+  m3-3-3-1:
+    title: "3.3.1 — Open-Ended Questions: Value and Cost"
+    minutes: 4
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m3-3-3-1.vtt"
+    transcript: "media/transcripts/m3-3-3-1.md"
+  m3-3-3-2:
+    title: "3.3.2 — From Word Counts to Topic Models"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m3-3-3-2.vtt"
+    transcript: "media/transcripts/m3-3-3-2.md"
+  m3-3-3-3:
+    title: "3.3.3 — Embeddings and Zero-Shot Coding"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m3-3-3-3.vtt"
+    transcript: "media/transcripts/m3-3-3-3.md"
+  m3-3-3-4:
+    title: "3.3.4 — Multilingual Pitfalls and Intercoder Validation"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m3-3-3-4.vtt"
+    transcript: "media/transcripts/m3-3-3-4.md"
+  m3-3-4-1:
+    title: "3.4.1 — What Is an Agent"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m3-3-4-1.vtt"
+    transcript: "media/transcripts/m3-3-4-1.md"
+  m3-3-4-2:
+    title: "3.4.2 — Frameworks that Run for Free"
+    minutes: 4
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m3-3-4-2.vtt"
+    transcript: "media/transcripts/m3-3-4-2.md"
+  m3-3-4-3:
+    title: "3.4.3 — Safety: Executing Generated Code"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m3-3-4-3.vtt"
+    transcript: "media/transcripts/m3-3-4-3.md"
+  m3-3-4-4:
+    title: "3.4.4 — What to Automate, and What Not"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m3-3-4-4.vtt"
+    transcript: "media/transcripts/m3-3-4-4.md"
+  m3-3-5-1:
+    title: "3.5.1 — Silicon Samples: the Idea and the Evidence"
+    minutes: 5
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m3-3-5-1.vtt"
+    transcript: "media/transcripts/m3-3-5-1.md"
+  m3-3-5-2:
+    title: "3.5.2 — Defensible Uses"
+    minutes: 4
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m3-3-5-2.vtt"
+    transcript: "media/transcripts/m3-3-5-2.md"
+  m3-3-5-3:
+    title: "3.5.3 — Where Simulation Ends"
+    minutes: 4
+    youtube: ""
+    doi: ""
+    captions: "media/captions/m3-3-5-3.vtt"
+    transcript: "media/transcripts/m3-3-5-3.md"

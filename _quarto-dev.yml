@@ -1,0 +1,11 @@
+# Working profile (default). Working GitHub organisation: european-social-survey
+# (created by the author; decision P-01, 2026-11-30). Before v1.0, links point to the main branch.
+book:
+  site-url: "https://european-social-survey.github.io/ai-survey-course"
+  repo-url: "https://github.com/european-social-survey/ai-survey-course"
+course:
+  gh-owner: "european-social-survey"
+  gh-repo: "ai-survey-course"
+  release: "main"
+  binder-host: "https://notebooks.gesis.org/binder"
+  status: "working version"

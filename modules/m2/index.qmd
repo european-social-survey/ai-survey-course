@@ -1,0 +1,39 @@
+---
+title: "Module 2 — Advanced Methods for Comparative Survey Data"
+module: 2
+time-minutes: 532
+---
+
+This module takes you from the analysis of single variables to models that can withstand a comparison between countries. The four lessons raise the requirements on a comparative claim step by step. You first build linear and logistic regressions on weighted data, with standard errors that respect the nesting of respondents in countries. You then construct a latent index from a battery of questions and ask whether it measures the same thing in the countries you want to compare. Next you segment respondents and test whether the typology you found is stable. Finally you treat missing data with multiple imputation and assemble the whole analysis into a pipeline that runs from the raw file to the regression table.
+
+The core of the module is **measurement invariance**. Comparing the mean of an index between countries without scalar invariance is an error of interpretation. You will finish the module able to recognise when a comparison is not warranted and to justify the decision not to make it.
+
+The rules from Module 1 continue to apply: every population estimate is weighted, and standard errors reflect how the data were collected. Code is now explained block by block; the line-by-line explanations ended with Part A of Module 1.
+
+**Prerequisite:** Module 1, or equivalent ability to work with weighted ESS data in `pandas`. Participants who start here run the catch-up notebook described in the Data Annex, which builds the cleaned dataset from their own ESS download.
+
+## Learning objectives
+
+By the end of this module, you will be able to:
+
+| # | Learning objective | Lesson |
+|---|---|---|
+| LO1 | **Build** and **diagnose** linear and logistic regression models on weighted data, with standard errors that account for the nesting of observations in countries | 2.1 |
+| LO2 | **Interpret** coefficients, odds ratios, and marginal effects in substantive terms, and **judge** which form of reporting a given comparison requires | 2.1 |
+| LO3 | **Construct** a latent index from a battery of items, **assess** its reliability (alpha, omega), and **compare** it with a simple sum index | 2.2 |
+| LO4 | **Test** measurement invariance across countries (configural, metric, scalar) and **decide**, with justification, which cross-country comparisons are legitimate | 2.2 |
+| LO5 | **Carry out** a segmentation of respondents, **assess** the stability of the typology under changes of random seed and subsample, and **validate** it externally | 2.3 |
+| LO6 | **Perform** multiple imputation, **pool** results with Rubin's rules, and **compare** them with complete-case analysis and mean imputation | 2.4 |
+
+## Lessons
+
+- [Lesson 2.1 — Linear and Logistic Regression for Attitudinal Data](l2-1.qmd) · 1 h 59 min
+- [Lesson 2.2 — Latent Indices and Measurement Invariance](l2-2.qmd) · 2 h 15 min
+- [Lesson 2.3 — Respondent Segmentation and Cluster Analysis](l2-3.qmd) · 1 h 43 min
+- [Lesson 2.4 — Missing Data, Weights, and Reproducible Pipelines](l2-4.qmd) · 1 h 55 min
+
+Then: [Module assignment](assignment.qmd).
+
+## Estimated workload
+
+About 8 h 52 min on the open path (lessons plus assignment). This is an estimate; the published figure will come from beta-test measurement.

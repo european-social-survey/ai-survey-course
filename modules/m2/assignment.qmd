@@ -1,0 +1,49 @@
+---
+title: "Module 2 assignment — Latent Index with Invariance Check"
+module: 2
+time-minutes: 60
+---
+
+::: {.callout-note appearance="simple"}
+## Two ways to use this assignment
+
+**Open path.** Complete the work, then assess it yourself with the rubric below and the self-assessment checklist at the end of this page. Compare your work with the exemplar when it is published. Nothing is submitted or recorded.
+
+**Certified path.** If a certified version of the course is available, the same task and the same rubric are used there, with review by other participants. See *Get a certificate* on the About page.
+:::
+
+**Assignment prompt**
+
+Construct a latent index from an ESS battery of your choice, other than the one used in Lab M2L2, and decide what may be compared between at least two countries. Your notebook applies the procedure of Lab M2L2 to new items; the task is transfer, not repetition. It must contain:
+
+1. **The index.** The items with their direction of coding; a justification of why they are expected to measure one construct; an exploration of the structure with a justified number of factors.
+2. **Reliability.** Alpha and omega for each country, with one or two sentences of interpretation.
+3. **The invariance test.** A table for the configural, metric, and scalar models with fit indices and the change from each model to the next, and a correct reading of each step. If fit tables for your battery and countries are supplied with the course, you may use them; state that you did.
+4. **The decision.** A methodological note following the protocol in Reading R2.2b: the comparison you intended, the level of invariance established, what you compare, what you do not, and why.
+
+**Format of the finished work.** A notebook (Colab, Binder, or local) with the outputs of all cells visible, and a PDF export of the same notebook. On the certified path this is what you submit. Reviewers do not run your code. Do not include or link to ESS data files.
+
+**Rubric (4 criteria, 0–3 points each)**
+
+| Criterion | 3 points | 2 points | 1 point | 0 points |
+|---|---|---|---|---|
+| Index construction and reliability | Choice of items justified; structure explored with a justified number of factors; alpha and omega reported by country and interpreted | Construction correct, but reliability reported without interpretation **or** number of factors adopted without justification | A sum index with no analysis of structure **or** reliability omitted | Not enough information to assess the construction |
+| Measurement invariance test | Full sequence configural → metric → scalar, with a table of fit and changes in fit, and each step read correctly | Sequence carried out; one step read incorrectly or incompletely | One level tested without the sequence **or** a sequence with no interpretation of fit | No test, or results unreadable |
+| Decision on the scope of comparison | Decision consistent with the test; the note states what is compared, what is not, and why; partial invariance considered where relevant | Decision consistent with the test; justification brief | Decision inconsistent with the test (for example, means compared without scalar invariance), with some awareness of the limitation | Comparisons made with no reference to the test |
+| Weighting and reproducibility | Population estimates weighted, with the choice justified; outputs of all cells visible; structure clear to a reviewer | Weights applied without justification **or** some cells without visible output | An unweighted analysis presented as a population estimate | No information on weights, or notebook unreadable |
+
+**Instructions for reviewers** (certified path; use them also when you assess your own work). A submission that finds no scalar invariance and declines to compare means, with the evidence shown, has reached a correct result and can receive full marks on the third criterion. For every score below 3, point to the specific place in the notebook that led to your score.
+
+## Self-assessment checklist
+
+Before you consider the work finished, check each item. Answer from what is visible in your notebook, without rerunning it.
+
+- [ ] For every rubric criterion, I can point to the place in my notebook that a reviewer would use to give 3 points.
+- [ ] Every population estimate is weighted, and the choice of weight is stated.
+- [ ] The notebook passes *Restart and run all*, and the outputs of all cells are visible.
+- [ ] No ESS data file is included or linked.
+- [ ] Where I scored myself below 3 on a criterion, I have written down what would raise the score.
+
+## Exemplar
+
+An exemplar, prepared on data not used elsewhere in the course, will be published here together with its scoring against the rubric.

@@ -1,0 +1,53 @@
+name: publish
+# Builds the website and publishes it to GitHub Pages.
+# Working phase: profile dev, from main. After migration: profile ess, from release tags.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      QUARTO_PROFILE: ${{ vars.QUARTO_PROFILE || 'dev' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/check_content.py --profile "$QUARTO_PROFILE" || [ "$QUARTO_PROFILE" = dev ]
+      - run: quarto render
+      - run: python scripts/check_content.py --profile "$QUARTO_PROFILE"
+      - name: Links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --root-dir "${{ github.workspace }}/_site" --no-progress '_site/**/*.html'
+          fail: true
+      - name: Accessibility (WCAG 2.1 AA)
+        run: |
+          npx --yes http-server _site -p 8080 -s &
+          sleep 3
+          npx --yes pa11y-ci --sitemap http://localhost:8080/sitemap.xml \
+            --sitemap-find "$(grep -o 'https://[^<]*' _site/sitemap.xml | head -1 | sed 's#/[^/]*$##')" \
+            --sitemap-replace http://localhost:8080
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

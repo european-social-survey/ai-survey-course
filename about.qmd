@@ -1,0 +1,35 @@
+---
+title: "About, licence, citation, privacy"
+---
+
+## About
+
+*Quantitative Analysis of Survey Data in Python: An Introduction with AI Assistance and European Social Survey Data* is an open, self-paced course developed by the European Social Survey ERIC. It is free of charge and requires no registration.
+
+## Get a certificate
+
+A certified version of the course, with assessed quizzes and review of assignments by other participants, is planned. It will be offered through an external platform and will link back to the lessons on this website. This section will be updated when it is available.
+
+## Feedback
+
+Corrections and suggestions are welcome through the issue tracker of the course repository (link in the page header). A feedback channel that does not require a GitHub account will be listed here.
+
+## Licence
+
+- Course content (texts, figures, videos, transcripts, questions, rubrics): [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You may reuse and adapt it, including in your own teaching, with attribution.
+- Course code (notebooks' code, helper functions, scripts): MIT Licence.
+- The ESS name and logo are not covered by the Creative Commons licence.
+- Third-party material is listed with its own licence in the course repository (`CREDITS.md`).
+- ESS data are not distributed with the course and remain subject to the ESS conditions of use.
+
+## Who develops the course
+
+The course is developed for the European Social Survey ERIC by the Polish ESS national consortium: the Institute of Philosophy and Sociology of the Polish Academy of Sciences, Maria Curie-Skłodowska University in Lublin, and the University of Łódź.
+
+## How to cite
+
+A citation with a DOI will be available from the first release. Until then, cite the course as a working version with the date of access.
+
+## Privacy
+
+This website is a set of static pages. It sets no cookies. Videos are loaded from the video service only after you click on them. Google Colab and Binder are separate services with their own terms; using them is your choice, and the course offers a local installation that uses neither.

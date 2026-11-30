@@ -1,0 +1,229 @@
+---
+title: "Lesson 1.1 — Working Environment: Notebooks for Social Researchers"
+module: 1
+lesson: "1.1"
+time-minutes: 81
+objectives:
+  - "Configure a reproducible working environment (Google Colab, Binder, or a local installation) and document an analysis in a notebook that passes *Restart and run all*"
+---
+
+::: {.callout-note appearance="simple"}
+## Learning objectives · Estimated time: 1 h 21 min
+
+- **Configure** a reproducible working environment (Google Colab, Binder, or a local installation) and **document** an analysis in a notebook that passes *Restart and run all*
+:::
+
+## Videos
+
+### Video 1.1.1 — Why Notebooks, and Where to Run Them (4 min)
+
+{{< lecture m1-1-1-1 >}}
+
+#### Check your understanding
+
+Your Colab session disconnects overnight. Which of the following is lost?
+
+- **A.** The notebook file with your code and text.
+- **B.** The variables in memory and any files saved only inside the session.
+- **C.** Nothing; Colab restores the session exactly as it was.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. The notebook is saved to your Drive; code and text survive a disconnect.
+- **B.** Correct. The runtime state and session storage are temporary. This is why data go to persistent storage and why a notebook must be able to rebuild its state.
+- **C.** Incorrect. A new runtime starts empty. Every cell has to be run again.
+
+</details>
+
+### Video 1.1.2 — Anatomy of a Notebook (4 min)
+
+{{< lecture m1-1-1-2 >}}
+
+#### Check your understanding
+
+You run cell 3, which sets `threshold = 5`. You then change it to `threshold = 7` but do not run it again. Cell 8 uses `threshold`. Which value does cell 8 use?
+
+- **A.** 7, because that is what the cell now says.
+- **B.** 5, because that is the value last executed.
+- **C.** It raises an error because the cell is out of date.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. The kernel knows only what has been executed. Editing a cell without running it changes nothing in memory.
+- **B.** Correct. The kernel keeps the state produced by executed code. What is displayed and what is in memory can differ.
+- **C.** Incorrect. Notebooks do not track whether a cell's text matches what was run. This is exactly why the mismatch is dangerous.
+
+</details>
+
+### Video 1.1.3 — The Setup Cell: Storage, Packages, Project Layout (5 min)
+
+{{< lecture m1-1-1-3 >}}
+
+#### Check your understanding
+
+Why does the course keep `data/raw` separate from `data/clean` and forbid overwriting raw files?
+
+- **A.** To save storage space.
+- **B.** So that every cleaning decision can be re-run and checked against the original file.
+- **C.** Because Colab cannot write to the folder it reads from.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. Keeping both uses more space. The reason is traceability.
+- **B.** Correct. If the raw file is intact, the cleaning pipeline is a testable claim. If it has been overwritten, earlier decisions cannot be inspected or reversed.
+- **C.** Incorrect. There is no such technical limit. This is a rule of practice.
+
+</details>
+
+### Video 1.1.4 — Sharing, Versioning, and Alternatives (3 min)
+
+{{< lecture m1-1-1-4 >}}
+
+#### Check your understanding
+
+A reviewer will assess your notebook without running it. What must the shared notebook contain?
+
+- **A.** Only the code, so the reviewer can run it.
+- **B.** The outputs of all cells, visible in the shared file.
+- **C.** A link to the raw data.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. Reviewers in this course do not run other participants' code.
+- **B.** Correct. Tables, charts, and printed results must be visible, because the rubric is applied to what the reviewer can see.
+- **C.** Incorrect. ESS data are downloaded by each user under the ESS conditions of use and are not redistributed with the notebook.
+
+</details>
+
+## Reading R1.1 — Course Environment Setup and Alternatives (15 min)
+
+**Purpose of this guide**
+
+This guide is the written reference for setting up your working environment. Interfaces change faster than videos can be re-recorded, so the details live here and are updated when needed. Work through it once now, and return to it whenever a session behaves unexpectedly.
+
+**1. What you need**
+
+- A web browser.
+- One of three environments, described on the [Setup](/setup/index.qmd) pages: Google Colab (a free Google account), Binder (no account; sessions are temporary), or a local installation (no account; Python on your own computer).
+- No payment and no dedicated hardware. Every notebook in Modules 1 and 2 runs on an ordinary CPU.
+
+The videos are recorded in Google Colab. The code is the same in all three environments; only the storage lines of the setup cell differ.
+
+**2. The setup cell**
+
+Every course notebook opens with the same cell. It finds out which environment it runs in, connects persistent storage, installs the packages that the environment does not provide, and defines the project paths.
+
+```python
+# 1. Detect the environment and choose where project files are stored
+import sys
+from pathlib import Path
+
+if 'google.colab' in sys.modules:                  # Google Colab
+    from google.colab import drive
+    drive.mount('/content/drive')                  # persistent storage on your Drive
+    PROJECT = Path('/content/drive/MyDrive/ess-course')
+    %pip install -q pyreadstat samplics missingno  # not preinstalled in Colab
+else:                                              # Binder or local installation
+    PROJECT = Path.home() / 'ess-course'           # packages come from requirements.txt
+
+# 2. Define project paths in one place
+RAW, CLEAN, OUT = PROJECT/'data'/'raw', PROJECT/'data'/'clean', PROJECT/'outputs'
+for folder in (RAW, CLEAN, OUT, PROJECT/'notebooks'):
+    folder.mkdir(parents=True, exist_ok=True)
+print('Project folder:', PROJECT)
+```
+
+Line by line: `sys.modules` lists the modules already loaded; `google.colab` is loaded only in Colab, so the test tells the environments apart. In Colab, `drive.mount` asks for permission and makes your Drive visible as a folder, and `%pip install -q` installs the missing packages quietly. In Binder and in a local installation the packages are already installed, and the project folder is created in your home folder. `Path` objects describe folders, and `mkdir(..., exist_ok=True)` creates them only if they do not exist yet, so the cell is safe to run repeatedly.
+
+In Binder the home folder belongs to a temporary session: download your files before you close it.
+
+**3. The versions cell**
+
+The second cell records which library versions produced your results.
+
+```python
+import sys, pandas, numpy, statsmodels, pyreadstat, samplics
+print('Python', sys.version.split()[0])
+for lib in (pandas, numpy, statsmodels, pyreadstat, samplics):
+    print(lib.__name__, lib.__version__)
+```
+
+Compare the output with the **Library Versions** annex. If a version differs and a notebook fails, the annex lists known incompatibilities and the fix. Recording versions is part of documenting an analysis: a result that depends on an unrecorded library version cannot be reproduced with confidence.
+
+**4. Project layout and the two rules**
+
+| Folder | Contents | Rule |
+|---|---|---|
+| `data/raw` | Files exactly as downloaded from the ESS Data Portal | Never edited, never overwritten |
+| `data/clean` | Files produced by your cleaning code | Always reproducible from `data/raw` |
+| `notebooks` | One notebook per lab | Each passes *Restart and run all* |
+| `outputs` | Tables and figures | Regenerated by code, not edited by hand |
+
+Rule one: raw data are read-only. Rule two: everything outside `data/raw` must be reproducible by running code.
+
+**5. The reproducibility check**
+
+A notebook counts as working when it passes this test: restart the runtime, run all cells from the top, and reach the end without an error and with the same results. Run the test before you finish any lab. The usual causes of failure are a cell that was run out of order, a variable defined in a cell that was later deleted, and a file saved only in the temporary session.
+
+**6. Choosing between the environments**
+
+| Environment | Account | Storage | What to watch |
+|---|---|---|---|
+| Google Colab | free Google account | your Google Drive | sessions end after inactivity; run the setup cell again after every restart |
+| Binder (GESIS Notebooks) | none | temporary session | everything is deleted when the session ends; upload your ESS file at the start and download your results at the end |
+| Local installation | none | your own disk | you install Python and the packages once, from `requirements.txt` |
+
+The analysis code is the same everywhere; keep the folder layout from Section 4. The course tests every notebook automatically in a Binder-compatible environment and checks it by hand in Colab. The Library Versions annex gives the versions to install locally.
+
+**7. First-session problems and what to do**
+
+| Symptom | Likely cause | Action |
+|---|---|---|
+| `ModuleNotFoundError` | In Colab: the runtime restarted and installed packages were lost. Locally: the course environment is not active | Colab: run the setup cell again. Locally: activate the environment (see Setup) |
+| `FileNotFoundError` for a data file | Drive is not mounted (Colab), the file was not uploaded in this session (Binder), or it is in a different folder | Run the setup cell; print `list(RAW.iterdir())` to see what is there |
+| `NameError: name ... is not defined` | A cell that defines the variable has not been run in this session | Run all cells from the top |
+| The session stops responding during a large operation | Memory limit reached | Restart the runtime; load only the columns you need (shown in Lesson 1.2) |
+| A result differs from the lab's expected output | A different library version, or cells run out of order | Compare the versions cell with the annex; restart and run all |
+
+**8. A note on documenting decisions**
+
+Use Markdown cells to record three things at each analytical step: what you did, why, and what you decided against. "Recoded 77, 88, 99 to missing" describes an action. "Recoded 77, 88, 99 to missing and kept a flag for refusals, because refusal on the income item may be related to income itself" documents a decision. The second kind of note is what makes an analysis reviewable, and the assignment rubric in this module rewards it.
+
+## Practice (10 min)
+
+Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
+
+{{< practice m1-l1-1 >}}
+
+## Lab M1L1 — Your Course Environment (40 min)
+
+{{< notebook notebooks/m1/M1L1.ipynb >}}
+
+**Research problem.** Before analysing survey data you need an environment in which an analysis can be repeated. The task is to build that environment and prove, on a small demonstration file, that a notebook can rebuild its own results from nothing.
+
+**Data.** A small demonstration file supplied with the course (`demo_survey.csv`, not ESS data; you do not yet have an ESS account). **Libraries:** `pandas`, `seaborn`, `matplotlib`. **Runtime:** CPU.
+
+### Tasks
+
+1. Run the setup cell and confirm that the four project folders exist.
+2. Run the versions cell and compare the output with the Library Versions annex.
+3. Load the demonstration file into a `DataFrame` and inspect its first rows and column types.
+4. Draw a bar chart of the mean of one variable by group, with a title and axis labels.
+5. Add a Markdown cell stating what the chart shows and one limitation of reading it at face value.
+6. Restart the runtime, run all cells, and confirm that the chart is reproduced.
+
+**Completion check.** The notebook passes *Restart and run all*, and the Markdown note in Task 5 is present.
+
+<details class="answer-key">
+<summary>Answer key (open after you have tried the tasks)</summary>
+
+- Task 3: `pd.read_csv(RAW / 'demo_survey.csv')`. `head()` returns five rows; `dtypes` shows numeric columns as `int64` or `float64` and text columns as `object` (or `str`, depending on the `pandas` version).
+- Task 4: `x='region'`, `y='trust_score'` in the demonstration file; any informative title and labels are acceptable.
+- Task 5: an acceptable note names what is compared and one limitation, for example that the chart shows unweighted means with no indication of uncertainty. Both issues are addressed later in the module.
+- Task 6: the notebook runs to the end after a restart and the saved figure is recreated in `outputs`. If it fails, the error message identifies the first cell that depends on missing state.
+
+</details>

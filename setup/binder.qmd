@@ -1,0 +1,18 @@
+---
+title: "Setup: Binder (GESIS Notebooks)"
+---
+
+Binder starts a temporary Jupyter environment in the browser from the course repository, with the course libraries already installed. It needs **no account**. The course uses the Binder service of GESIS Notebooks, run by GESIS – Leibniz Institute for the Social Sciences; the public mybinder.org service works the same way.
+
+**Opening a course notebook.** Each lab has an *Open in Binder* button. The first start can take a few minutes while the environment is prepared.
+
+**What to know before you start.**
+
+- A Binder session is **temporary**. When you close it, or after a period of inactivity, everything in it is deleted. Download your notebook and any files you produced before you leave.
+- You upload your ESS data file at the start of each session. Keep the original file on your own computer.
+- Memory is limited. Load only the columns you need (Lesson 1.2 shows how). If a notebook stops responding, restart the kernel.
+- There is no GPU. In Module 3, use Path C (saved model outputs) or Path B.
+
+**Storage paths.** In Binder the first cell of each notebook uses folders inside the session instead of Google Drive. The rest of the code is the same.
+
+Binder is offered on a best-effort basis: availability depends on the service. The [local installation](local.qmd) is the path that does not depend on any external service.

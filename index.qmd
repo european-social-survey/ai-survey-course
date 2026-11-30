@@ -1,0 +1,87 @@
+---
+title: "Home"   # sidebar label; the page heading shows the book title and subtitle from _quarto.yml
+toc: false
+---
+
+Analyse European Social Survey data in Python, and learn where AI helps a survey researcher and where it fails without showing it.
+
+<!-- ════════ BOOK COVER [COVER] ════════
+TYPE: IMAGE GENERATOR (cover)  |  FILE: assets/images/cover.png
+After generating: uncomment `cover-image:` in _quarto.yml and check the layout in Safari
+(Quarto floats the cover next to the text).
+PROMPT: "Minimalist editorial book cover, thin precise line work, flat colours, japandi aesthetic.
+Background: uniform matte warm cream #F1ECE3, generous empty space. Motif: an outline map of Europe
+in thin lines, overlaid with a sparse grid of small questionnaire cards and a few points joined like
+a sampling design; a small bar chart and a notebook cell with abstract code lines in one corner.
+Muted accents: sage green #8A9A82, slate blue #6B7B8C; line work in warm ink #26211C. No gradients,
+no vignettes, no hard shadows, no text, no logos, no flags. Portrait ratio about 3:4." -->
+
+<!-- ════════ IMAGE [G01] ════════
+TYPE: IMAGE GENERATOR (opening illustration)  |  FILE: assets/images/g01-hero.png
+After generating: uncomment the image line below this block and write its alt text.
+PROMPT: "Minimalist conceptual illustration: a researcher at a desk with an open notebook of code
+and a printed survey questionnaire; above the desk a faint outline of Europe, from which thin lines
+lead to a tidy data table and a simple chart comparing countries; beside the notebook a small, plain
+assistant panel with a few lines of text, clearly secondary to the researcher. Japandi palette:
+matte cream background #F1ECE3, accents sage green #8A9A82 and slate blue #6B7B8C, line work in warm
+ink #26211C; no gradients, no vignettes, no hard shadows, flat academic style, no text, no logos,
+no flags, 16:9." -->
+
+<!-- ![A researcher works with ESS data in a notebook; an AI assistant panel sits to one side.](assets/images/g01-hero.png){fig-align="center" width="100%"} -->
+
+<!-- ════════ VIDEO [V0] ════════
+TYPE: VIDEO (course trailer, 1–2 min; optional, decide whether it is needed: CLAUDE.md 7.1)
+SOURCE: identifier in media/videos.yml, embedded with the lecture shortcode like lesson videos.
+After recording: replace the placeholder below with the shortcode for the new identifier. -->
+
+::: {.course-placeholder}
+**Course trailer (placeholder).** A short introduction to the course may be added here. Its identifier will be kept in `media/videos.yml`.
+:::
+
+::: {.callout-note appearance="simple"}
+**Working version.** This website is under construction. Lesson texts are being converted; videos and notebooks are in production. Nothing here is final.
+:::
+
+## About this course
+
+Survey research is entering a period in which the classical methodological toolkit is no longer sufficient on its own, while computational tools replace none of it. This course connects the two. You will learn to analyse data from the **European Social Survey (ESS)** in Python, and to judge where large language models shorten a researcher's work and where they introduce errors that remain invisible in the output.
+
+You will work through the complete survey analysis cycle in Python notebooks: downloading and cleaning raw ESS data, applying survey weights, testing hypotheses and building models, and finally using large language models as supervised analytical assistants. The notebooks run in Google Colab, in Binder without any account, or on your own computer. No paid services are required at any point.
+
+The course treats AI as a tool under the researcher's supervision, not as a substitute for competence. The final module shows how to build an agent that automates routine stages of analysis, how to code open-ended survey responses with NLP methods, and how to evaluate the credibility of so-called synthetic respondents, with a full account of their epistemological limitations. One claim recurs throughout the course: supervising AI requires methodological knowledge that AI itself does not provide.
+
+The course follows survey research standards. ESS data come from complex probability samples, carry design and post-stratification weights, and are comparative by design. The course consistently teaches analysis that respects this structure, including the question of whether an index you have built measures the same thing in the countries you are comparing.
+
+The course is developed by the European Social Survey ERIC, a pan-European research infrastructure that has run a cross-national survey of social attitudes since 2001.
+
+## What you will learn
+
+- Acquire, clean, and correctly weight European Social Survey data, handling missing values, design and post-stratification weights, and the comparative structure of the dataset.
+- Conduct a complete quantitative workflow in Python (exploratory analysis, descriptive statistics, hypothesis testing, regression, dimensionality reduction, and clustering) following design-based inference standards.
+- Assess the cross-country comparability of measurement before drawing comparative conclusions, and recognise when a comparison is not warranted.
+- Use large language models as supervised research assistants for code, interpretation, coding open-ended responses, and simple analytical agents, and critically evaluate synthetic respondents and LLM-based simulations.
+
+## Who this course is for
+
+Social researchers and doctoral students working with survey data; analysts in public institutions, think tanks, and NGOs using ESS data; market and opinion researchers building a bridge towards data science; and advanced students of sociology, political science, psychology, or economics.
+
+**Prerequisites.** A foundation in statistics at the level of an introductory quantitative methods course: distributions, hypothesis testing, and regression. Prior experience with SPSS, Stata, or R is helpful. **No Python experience is required.** The course assumes methodological competence and teaches the programming from the ground up.
+
+**What you need.** A web browser. A free Google account is needed only if you choose Google Colab; Binder and a local installation need no account. ESS data are downloaded free of charge by each participant from the ESS Data Portal, under the ESS conditions of use. Learning to do this is part of the course.
+
+## Modules
+
+**[Module 1 · Survey Data and Quantitative Analysis in Python](modules/m1/index.qmd)** (6 lessons)
+From a raw ESS file to correctly weighted, publication-ready descriptive statistics: a reproducible working environment, the design and documentation of the ESS, downloading and cleaning real survey data, missing-data patterns, weighted statistics and cross-tabulations, accessible charts, and statistical tests that respect the complex sample design. Ends with a country data profile.
+
+**[Module 2 · Advanced Methods for Comparative Survey Data](modules/m2/index.qmd)** (4 lessons)
+From single-variable analysis to models that survive cross-country comparison: weighted linear and logistic regression with standard errors that respect the nesting of respondents in countries, latent indices and their reliability, measurement invariance, segmentation and its stability, and multiple imputation combined by Rubin's rules. Ends with a latent index and an invariance check.
+
+**[Module 3 · AI in Quantitative and Survey Research](modules/m3/index.qmd)** (5 lessons and a capstone project)
+Large language models as supervised research assistants, and the limits of that supervision: documenting model use, checking generated code and interpretation, coding open-ended responses with validated zero-shot classification, auditing an analytical agent, and evaluating synthetic respondents. Every AI exercise can be completed without any external account or GPU, using saved model outputs supplied with the course. Ends with a capstone project.
+
+## Course format
+
+Self-paced, fully online, with no live sessions and no deadlines. About 35 hours of work in total on the open path (an estimate; the published figure will come from beta-test measurement), including short videos, mostly 4 to 6 minutes, a notebook lab in every lesson, practice questions with feedback, two module assignments and a capstone project assessed against published rubrics. All videos will have English subtitles and a transcript on the lesson page.
+
+Start with **[Start here](start-here.qmd)**.

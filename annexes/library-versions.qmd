@@ -1,0 +1,13 @@
+---
+title: "Library Versions"
+---
+
+::: {.course-placeholder}
+**In preparation.** This annex will contain: Python and library versions for which each notebook has been checked in Google Colab, Binder, and a local installation, with known incompatibilities and their fixes.
+:::
+
+## Change log
+
+| Date | Change | Verified by |
+|---|---|---|
+| — | — | — |

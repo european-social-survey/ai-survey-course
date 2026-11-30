@@ -1,0 +1,287 @@
+---
+title: "Lesson 1.4 — Pandas and NumPy: Data Wrangling and Descriptive Statistics"
+module: 1
+lesson: "1.4"
+time-minutes: 121
+objectives:
+  - "Compute weighted descriptive statistics and cross-tabulations with measures of association, and explain how they differ from unweighted estimates"
+---
+
+::: {.callout-note appearance="simple"}
+## Learning objectives · Estimated time: 2 h 1 min
+
+- **Compute** weighted descriptive statistics and cross-tabulations with measures of association, and **explain** how they differ from unweighted estimates
+:::
+
+## Videos
+
+### Video 1.4.1 — Data Structures Meet Variable Types (4 min)
+
+{{< lecture m1-1-4-1 >}}
+
+#### Check your understanding
+
+`polintr` is coded 1 "very interested" to 4 "not at all interested". Which summary is appropriate without further assumptions?
+
+- **A.** The mean and standard deviation.
+- **B.** The percentage in each category, and the median category.
+- **C.** The mode only, because the variable is nominal.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect as a default. The variable is ordinal with four categories; equal distances between categories are an assumption.
+- **B.** Correct. Both use only the order of the categories.
+- **C.** Incorrect. The categories are ordered, so more than the mode is available.
+
+</details>
+
+### Video 1.4.2 — Filtering, Grouping, Aggregating (4 min)
+
+{{< lecture m1-1-4-2 >}}
+
+#### Check your understanding
+
+You group by `cntry` and `essround` and compute a mean. How is the result indexed?
+
+- **A.** By row number.
+- **B.** By a two-level index, country then round.
+- **C.** By country only; rounds are averaged together.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. Grouping keys become the index of the result.
+- **B.** Correct. This is a `MultiIndex`. `unstack()` turns the inner level into columns, giving a country × round table.
+- **C.** Incorrect. Each combination of the two keys forms its own group.
+
+</details>
+
+### Video 1.4.3 — Recoding and Derived Variables (5 min)
+
+{{< lecture m1-1-4-3 >}}
+
+#### Check your understanding
+
+`imsmetn` is coded 1 "allow many" to 4 "allow none". You want high values to mean openness. Which expression reverses it?
+
+- **A.** `4 - df['imsmetn']`
+- **B.** `5 - df['imsmetn']`
+- **C.** `-df['imsmetn']`
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. This gives 3, 2, 1, 0, which reverses the order but shifts the range.
+- **B.** Correct. Maximum plus minimum, minus the value: 1 becomes 4 and 4 becomes 1.
+- **C.** Incorrect. The order is reversed but the values become negative, which complicates any later combination with other items.
+
+</details>
+
+### Video 1.4.4 — Weighted Descriptive Statistics (4 min)
+
+{{< lecture m1-1-4-4 >}}
+
+#### Check your understanding
+
+Values are 2, 4, 6 with weights 1, 1, 2. What is the weighted mean?
+
+- **A.** 4.0
+- **B.** 4.5
+- **C.** 6.0
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. That is the unweighted mean.
+- **B.** Correct. (2·1 + 4·1 + 6·2) / (1 + 1 + 2) = 18 / 4.
+- **C.** Incorrect. That divides 18 by the number of values instead of the sum of weights.
+
+</details>
+
+### Video 1.4.5 — Crosstabs and Measures of Association (4 min)
+
+{{< lecture m1-1-4-5 >}}
+
+#### Check your understanding
+
+Education (three ordered levels) is cross-tabulated with trust in the legal system (three ordered levels). Which measure of association uses the ordering of both variables?
+
+- **A.** Cramér's V.
+- **B.** Goodman and Kruskal's gamma.
+- **C.** Pearson's r on the category codes.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. It treats both variables as nominal and gives no direction.
+- **B.** Correct. It is based on concordant and discordant pairs and runs from −1 to +1.
+- **C.** Incorrect as a default. It assumes equal intervals between categories.
+
+</details>
+
+## Reading R1.4 — Variable Types and Permissible Statistics: a Reference Card (15 min)
+
+**How to use this card**
+
+Keep this page open during the labs. It answers three recurring questions: which statistic suits this variable, which function computes it, and how recodes are named and recorded in this course.
+
+**1. Level of measurement → statistic → function**
+
+| Level | ESS examples | Central tendency | Dispersion | Association with a variable of the same level | `pandas` / `numpy` / `scipy` |
+|---|---|---|---|---|---|
+| Nominal | `cntry`, `gndr`, `domicil` | Mode; percentages | Share in the modal category | Chi-square test; Cramér's V | `value_counts(normalize=True)`, `pd.crosstab`, `scipy.stats.chi2_contingency`, `scipy.stats.contingency.association` |
+| Ordinal | `polintr`, `eisced`, `imsmetn`, `health` | Median; percentages | Interquartile range | Gamma; Spearman's rho; Kendall's tau | `median()`, `quantile([.25, .75])`, `corr(method='spearman')`, `corr(method='kendall')` |
+| Approximately interval | 0–10 scales: `trstprl`, `stfdem`, `ppltrust` | Mean, with the distribution shown | Standard deviation | Pearson's r | `mean()`, `std()`, `corr()` |
+| Ratio | `agea`, `eduyrs` | Mean; median if skewed | Standard deviation; IQR | Pearson's r | as above |
+
+Treating eleven-point scales as interval is conventional and usually harmless. Treating a four-category item as interval is an assumption that should be stated. Whichever you choose, show the distribution; a mean of 5 can summarise a single peak at 5 or two peaks at 0 and 10.
+
+**2. Weighted versions**
+
+The built-in `mean()`, `std()`, and `value_counts()` are unweighted. Use these for population estimates:
+
+```python
+import numpy as np
+
+def weighted_mean(x, w):
+    """Weighted mean of x with weights w, ignoring missing x."""
+    ok = x.notna() & w.notna()
+    return np.sum(w[ok] * x[ok]) / np.sum(w[ok])
+
+def weighted_std(x, w):
+    """Weighted standard deviation (population form)."""
+    ok = x.notna() & w.notna()
+    m = weighted_mean(x, w)
+    return np.sqrt(np.sum(w[ok] * (x[ok] - m) ** 2) / np.sum(w[ok]))
+
+def weighted_pct(data, var, weight):
+    """Weighted percentage distribution of a categorical variable."""
+    valid = data.dropna(subset=[var])
+    totals = valid.groupby(var, observed=True)[weight].sum()
+    return totals / totals.sum() * 100
+```
+
+A weighted cross-tabulation with row percentages:
+
+```python
+import pandas as pd
+table = pd.crosstab(df['edu3'], df['trstlgl3'],
+                    values=df['anweight'], aggfunc='sum', normalize='index') * 100
+```
+
+To apply a weighted function by country:
+
+```python
+df.groupby('cntry').apply(lambda g: weighted_mean(g['trstlgl'], g['anweight']))
+```
+
+These functions give point estimates only. Standard errors require the sample design (Lesson 1.6).
+
+**3. Gamma for two ordinal variables**
+
+Gamma is not built into `scipy`. This function computes it from a table of counts or weighted counts whose rows and columns are in ascending order:
+
+```python
+def goodman_kruskal_gamma(table):
+    """Gamma from a two-way table (rows and columns ordered low to high)."""
+    t = np.asarray(table, dtype=float)
+    concordant = discordant = 0.0
+    rows, cols = t.shape
+    for i in range(rows):
+        for j in range(cols):
+            concordant += t[i, j] * t[i + 1:, j + 1:].sum()
+            discordant += t[i, j] * t[i + 1:, :j].sum()
+    return (concordant - discordant) / (concordant + discordant)
+```
+
+Gamma ignores tied pairs and therefore tends to be larger in absolute value than Kendall's tau-b for the same table. Report which one you used.
+
+**4. Course conventions for recoding**
+
+| Rule | Example |
+|---|---|
+| Never overwrite an original variable | `imsmetn` stays; the reversed version is `imsmetn_r` |
+| Suffix `_r` for a reversed scale | `health_r`: 1 "very bad" to 5 "very good" |
+| Suffix with the number of categories for a collapsed variable | `edu3`, `trstlgl3` |
+| Suffix `_bin` for a 0/1 indicator | `vote_bin`: 1 voted, 0 did not vote, missing if not eligible |
+| Suffix `_z` for a standardised variable | `trstprl_z` |
+| One Markdown line per recode, stating the direction of the result | "`imsmetn_r`: 1 allow none … 4 allow many; higher = more open." |
+| Check every recode with `pd.crosstab(old, new, dropna=False)` | Every old value maps to exactly one new value |
+
+**5. Recodes used throughout the course**
+
+```python
+# Education in three levels from the harmonised ES-ISCED variable
+edu_map = {1: 'lower', 2: 'lower', 3: 'medium', 4: 'medium',
+           5: 'higher', 6: 'higher', 7: 'higher'}          # 0 and 55 become missing
+df['edu3'] = pd.Categorical(df['eisced'].map(edu_map),
+                            categories=['lower', 'medium', 'higher'], ordered=True)
+
+# Turnout: 1 voted, 0 did not vote; 'not eligible' (3) becomes missing
+df['vote_bin'] = df['vote'].map({1: 1, 2: 0})
+
+# Reversing a scale: (max + min) - x
+df['imsmetn_r'] = 5 - df['imsmetn']
+
+# Age groups with fixed boundaries
+df['agegroup'] = pd.cut(df['agea'], bins=[14, 29, 49, 69, 120],
+                        labels=['15-29', '30-49', '50-69', '70+'])
+
+# Trust in the legal system in three bands
+df['trstlgl3'] = pd.cut(df['trstlgl'], bins=[-1, 3, 6, 10],
+                        labels=['low (0-3)', 'medium (4-6)', 'high (7-10)'])
+```
+
+Check the codebook of the round you use before relying on any mapping; category codes of harmonised variables have changed between rounds.
+
+**6. Minimal `pandas` syntax for this lesson**
+
+| Task | Syntax |
+|---|---|
+| Select columns | `df[['cntry', 'trstprl']]` |
+| Filter rows | `df[df['cntry'].isin(['CZ', 'HU', 'PL'])]` |
+| Combine conditions | `df[(df['agea'] >= 18) & (df['gndr'] == 2)]` |
+| Group and aggregate | `df.groupby('cntry')['trstprl'].agg(['count', 'mean', 'std'])` |
+| Two grouping keys | `df.groupby(['cntry', 'essround'])['trstprl'].mean().unstack()` |
+| New column | `df['new'] = ...` |
+| Standardise | `(x - x.mean()) / x.std()` |
+
+## Practice (10 min)
+
+Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
+
+{{< practice m1-l1-4 >}}
+
+## Lab M1L4 — A Clean Dataset and a Replication (75 min)
+
+{{< notebook notebooks/m1/M1L4.ipynb >}}
+
+**Research problem.** Is trust in the legal system related to education, and does the relationship look the same in the three countries of your extract? To answer, you need a clean analysis file. To trust that file, you will first reproduce a figure that the ESS has already published.
+
+**Data.** `ess_clean_step1.parquet` from Lab M1L2 (if you did not complete that lab, the catch-up notebook described in the Data Annex rebuilds this file from your own ESS download). **Libraries:** `pandas`, `numpy`, `scipy.stats`. **Runtime:** CPU.
+
+### Tasks
+
+1. Apply the course recodes: `edu3`, `vote_bin`, `agegroup`, `trstlgl3`, and one reversed scale. Check each with a cross-tabulation of old against new.
+2. Write `weighted_mean()` and verify it on the four-value example from the video, then against `DescrStatsW`.
+3. Build a weighted cross-tabulation of `edu3` by `trstlgl3` with row percentages for one country.
+4. Compute Cramér's V and gamma for that table and interpret both in one sentence each.
+5. Replicate the published reference figure named in the Data Annex using `pspwght * pweight`, and confirm agreement to two decimal places with the supplied assertion.
+6. Save the clean dataset as `ess_clean.parquet`.
+
+**Limits to state in the notebook.** Within a single country `pweight` is constant, so `pspwght * pweight` and `pspwght` give the same mean; the product matters when countries are pooled. Agreement with a published figure shows that the pipeline reproduces one number. It does not validate recodes of variables that the figure does not use.
+
+**Completion check.** Both assertions pass, the cross-tabulation and two association measures are displayed with interpretations, `ess_clean.parquet` exists, and the notebook passes *Restart and run all*.
+
+<details class="answer-key">
+<summary>Answer key (open after you have tried the tasks)</summary>
+
+- Task 1: every cross-tabulation of old against new shows each original code in exactly one new category; `vote` value 3 appears under missing in `vote_bin`.
+- Task 2: `np.sum(w[ok] * x[ok]) / np.sum(w[ok])`. Both assertions pass.
+- Task 3: `counts.sum(axis=1)`. Each row of `row_pct` sums to 100. Reading: compare the share in "high (7–10)" across the three education rows.
+- Task 4: Cramér's V in ESS country files is typically small for this table (roughly 0.05 to 0.15); gamma is positive where trust rises with education. Acceptable interpretation: "The association is weak in absolute terms; higher education goes with somewhat higher trust in the legal system." The chi-square p-value on rescaled weighted counts is not design-based and is not reported as a test here.
+- Task 5: the assertion passes. If it fails, the order of checks is: missing codes still present (maximum above 10), a recode applied to the wrong variable, the wrong weight, the wrong country or round filter.
+- Task 6: `clean.to_parquet(CLEAN / 'ess_clean.parquet')`.
+
+</details>

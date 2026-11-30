@@ -1,0 +1,269 @@
+---
+title: "Lesson 2.2 — Latent Indices and Measurement Invariance"
+module: 2
+lesson: "2.2"
+time-minutes: 135
+objectives:
+  - "Construct a latent index from a battery of items, assess its reliability (alpha, omega), and compare it with a simple sum index"
+  - "Test measurement invariance across countries (configural, metric, scalar) and decide, with justification, which cross-country comparisons are legitimate"
+---
+
+::: {.callout-note appearance="simple"}
+## Learning objectives · Estimated time: 2 h 15 min
+
+- **Construct** a latent index from a battery of items, **assess** its reliability (alpha, omega), and **compare** it with a simple sum index
+- **Test** measurement invariance across countries (configural, metric, scalar) and **decide**, with justification, which cross-country comparisons are legitimate
+:::
+
+## Videos
+
+### Video 2.2.1 — Why Latent Constructs (4 min)
+
+{{< lecture m2-2-2-1 >}}
+
+#### Check your understanding
+
+What does a simple sum of five items assume?
+
+- **A.** Nothing; it is a neutral summary.
+- **B.** That the items measure a single construct and contribute to it equally.
+- **C.** That the items are uncorrelated.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. Adding items treats them as interchangeable measures of one thing.
+- **B.** Correct. Both assumptions can be checked with factor analysis.
+- **C.** Incorrect. Items measuring one construct should be correlated.
+
+</details>
+
+### Video 2.2.2 — PCA versus Factor Analysis (5 min)
+
+{{< lecture m2-2-2-2 >}}
+
+#### Check your understanding
+
+Five items yield eigenvalues of 2.4, 1.1, 0.6, 0.5, and 0.4. Parallel analysis on random data of the same size gives 1.2 for the second eigenvalue. How many factors do you retain?
+
+- **A.** Two, because two eigenvalues exceed 1.
+- **B.** One.
+- **C.** Five, to keep all the information.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. The second eigenvalue is no larger than what random data produce.
+- **B.** Correct. Only the first eigenvalue exceeds its random-data benchmark.
+- **C.** Incorrect. That would be no reduction and no model.
+
+</details>
+
+### Video 2.2.3 — Scale Reliability (4 min)
+
+{{< lecture m2-2-2-3 >}}
+
+#### Check your understanding
+
+A three-item scale has alpha = 0.68. You add seven more items of similar quality and alpha rises to 0.87. What explains most of the increase?
+
+- **A.** The new items are better.
+- **B.** Alpha increases with the number of items, other things equal.
+- **C.** The construct became one-dimensional.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. They were stated to be of similar quality.
+- **B.** Correct. This is why alpha is a weak basis for comparing scales of different length.
+- **C.** Incorrect. Alpha does not test dimensionality.
+
+</details>
+
+### Video 2.2.4 — Confirmatory Factor Analysis as a Bridge (5 min)
+
+{{< lecture m2-2-2-4 >}}
+
+#### Check your understanding
+
+You fit a one-factor CFA to three items and obtain CFI = 1.000 and RMSEA = 0.000. What do you conclude?
+
+- **A.** The model fits the data perfectly, which strongly supports the construct.
+- **B.** Nothing about fit; the model has zero degrees of freedom.
+- **C.** The software has failed.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. The model is just-identified and reproduces the data whatever the items are.
+- **B.** Correct. Fit becomes testable with a fourth item or with equality constraints, for example across groups.
+- **C.** Incorrect. This is the expected output for a saturated model.
+
+</details>
+
+### Video 2.2.5 — Measurement Invariance: the Licence to Compare (7 min)
+
+{{< lecture m2-2-2-5 >}}
+
+#### Check your understanding
+
+For an index in three countries, the metric model fits about as well as the configural model, and the scalar model fits clearly worse. Which analysis is supported?
+
+- **A.** Comparing the mean of the index between the three countries.
+- **B.** Comparing how strongly the index is related to education in each country.
+- **C.** No analysis of any kind.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. That requires scalar invariance, which failed.
+- **B.** Correct. Metric invariance supports comparisons of associations.
+- **C.** Incorrect. Metric invariance holds, and it licenses comparisons of relationships.
+
+</details>
+
+## Reading R2.2a — Measurement Equivalence in Cross-National Surveys (12 min)
+
+**The question**
+
+A cross-national survey asks the same questions in many countries. Whether the answers can be compared is an empirical matter. This reading explains where non-equivalence comes from, what each level of invariance allows, and how the levels are tested.
+
+**1. Sources of non-equivalence**
+
+| Source | Mechanism | Typical symptom |
+|---|---|---|
+| Translation | A term carries different connotations or intensity in another language, despite careful team translation | One item's loading or intercept differs in countries sharing a language |
+| Response style | Respondents in some countries favour agreement, extreme categories, or the midpoint | Intercepts differ across several items in the same direction |
+| Institutional context | The object of the question differs: "the legal system" or "the police" are different institutions in different countries | An item relates to the construct differently where the institution differs |
+| Mode of data collection | Answers given to an interviewer can differ from answers given in self-completion, especially on sensitive items | Differences that follow the mode used in a country or round |
+| Construct relevance | The construct is structured differently in a society | The factor structure itself differs (configural non-invariance) |
+
+The ESS reduces the first source through the TRAPD procedure and documents the fourth. None of the sources can be excluded in advance.
+
+**2. The model in brief**
+
+In a factor model, the expected answer of a respondent to item *j* is an intercept plus a loading times the respondent's level on the construct. The **loading** says how strongly the item responds to the construct. The **intercept** says what answer is expected at a given level of the construct. Invariance testing asks whether these parameters are equal across countries.
+
+**3. Three levels and what each permits**
+
+| Level | Constraint across countries | What may be compared | What may not |
+|---|---|---|---|
+| Configural | Same items load on the same factors | The form of the construct | Any number |
+| Metric | Equal loadings | Associations with the index: correlations, regression coefficients | Means |
+| Scalar | Equal loadings and intercepts | Latent means, and with caution the means of sum scores | Nothing further is ruled out by measurement |
+
+If loadings differ, a unit of the construct is not the same unit in two countries, and coefficients are not comparable. If loadings are equal and intercepts differ, people with the same level of the construct give systematically different answers, and a difference in means mixes a difference in the construct with a difference in response behaviour.
+
+**4. How the sequence is tested**
+
+Fit three multi-group models, each adding constraints to the previous one, and compare their fit.
+
+| Step | Model | Compared with | Conventional guidance for "invariance holds" |
+|---|---|---|---|
+| 1 | Configural | Absolute fit | CFI of about 0.90 to 0.95 or higher; RMSEA of about 0.06 to 0.08 or lower |
+| 2 | Metric | Configural | CFI drops by no more than about 0.01; RMSEA rises by no more than about 0.015 |
+| 3 | Scalar | Metric | Same criteria |
+
+These are rules of thumb drawn from simulation studies, and their behaviour depends on sample size, the number of groups, and the number of items. Treat them as guidance, report the values, and state the criterion you applied. The chi-square difference test is reported but rarely decisive, because with ESS sample sizes it rejects almost any constraint.
+
+Two technical cautions. A one-factor model with three items has no degrees of freedom, so the configural step cannot be assessed by fit; the metric and scalar steps remain testable. And with many countries, full scalar invariance is rarely found; this is a regular finding in the literature on ESS scales, not a failure of your analysis.
+
+**5. When full scalar invariance does not hold**
+
+- **Partial invariance.** Free the intercept (or loading) of the item that causes the misfit. If at least two items per factor remain constrained, latent means can still be compared, with the freed item named in the report.
+- **A subset of countries.** Invariance may hold among some countries and fail when others are added. Compare within the subset, and say so.
+- **Associations only.** With metric invariance, compare relationships and leave means aside.
+- **No comparison.** Report the evidence and decline. This is a result.
+
+More flexible approaches exist for large numbers of groups, such as alignment and approximate (Bayesian) invariance. They are outside this course; knowing that they exist is useful when you read recent comparative work.
+
+**6. Sum scores and latent means**
+
+Scalar invariance is defined for the latent variable. A mean of sum scores additionally assumes equal weighting of items. When scalar invariance holds and loadings are similar in size, sum-score comparisons are usually close to latent-mean comparisons. When scalar invariance fails, no version of the comparison of means is licensed.
+
+**7. Where to look further**
+
+The ESS publishes methodological research on the equivalence of its measures, including work on the human values scale and on attitudes towards immigration, and maintains a bibliography of publications based on ESS data. The Data Annex links to the current entry points. A list of foundational references on invariance testing is maintained in the course annex and reviewed annually, so that citations can be updated without changing this text.
+
+## Reading R2.2b — Decision Protocol: What May I Compare? (8 min)
+
+**How to use this protocol**
+
+Apply it whenever you intend to compare a multi-item index between countries. It is used in Lab M2L2, in the assignment of this module, and in the capstone project. Its output is a short methodological note.
+
+**Step 1 — State the comparison you intend.**
+Write it down before testing: "I want to compare the *mean* of the index between A, B, and C", or "I want to compare the *association* between the index and education across A, B, and C."
+
+**Step 2 — Read the fit table.**
+
+| Your result | Level established | Permitted | Required statement in the report |
+|---|---|---|---|
+| Configural model fits poorly in at least one country | None | No cross-country comparison of the index. Analyse countries separately, possibly with different items | "The factor structure differs between countries; the index is not compared." |
+| Configural fits; metric fits clearly worse | Configural | Statements about the form of the construct only | "Loadings differ; neither associations nor means are compared." |
+| Metric fits about as well as configural; scalar fits clearly worse | Metric | Comparisons of associations (correlations, regression coefficients) | "Means are not compared, because scalar invariance was not established." |
+| Scalar fits about as well as metric | Scalar | Comparisons of means | "Scalar invariance was established by [criterion]." |
+| Scalar fails, but holds after freeing one or two intercepts, with at least two items still constrained | Partial scalar | Comparisons of latent means, with caution | "Partial scalar invariance; the intercept of [item] was freed in [country]." |
+
+**Step 3 — Compare the result with your intention.**
+If the level established is lower than the level your intended comparison needs, change the comparison, not the conclusion. The options, in order of preference: seek partial invariance; restrict the set of countries; compare associations instead of means; do not compare.
+
+**Step 4 — Write the note.** Use the template.
+
+> **Index and items.** [Name; items with direction of coding.]
+> **Countries.** [List; n per country.]
+> **Reliability.** [Alpha and omega per country.]
+> **Invariance test.** [Table: model, chi-square, df, CFI, RMSEA, change in CFI and RMSEA from the previous model.]
+> **Criterion applied.** [For example: change in CFI no greater than 0.01 and in RMSEA no greater than 0.015.]
+> **Level established.** [Configural / metric / partial scalar / scalar.]
+> **Intended comparison.** [From Step 1.]
+> **Decision.** [What is compared, what is not, and why.]
+> **Caveats.** [Three-item limitation; number of groups; mode differences; freed parameters.]
+
+**Three errors the protocol is designed to prevent**
+
+1. Comparing means because the configural model fits. Configural fit supports only the form of the construct.
+2. Reporting the invariance test and then comparing means regardless. The test has consequences, or it is decoration.
+3. Dropping countries or items until scalar invariance appears, without reporting the search. Report every model you fitted.
+
+**A note on what the protocol cannot do.** It tells you whether the measurement model allows a comparison. It does not tell you whether the samples are comparable, whether the difference is large enough to matter, or why it exists.
+
+## Practice (10 min)
+
+Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
+
+{{< practice m2-l2-2 >}}
+
+## Lab M2L2 — A Social Capital Index and Its Limits (80 min)
+
+{{< notebook notebooks/m2/M2L2.ipynb >}}
+
+**Research problem.** Can a five-item index of social capital be compared between three countries? You will build the index, check its structure and reliability, and then decide what the measurement evidence allows. This notebook is the **prototype of the module assignment** of this module.
+
+**Data.** The working dataset for three countries, with missing-value codes already recoded by the `CODES` dictionary of Lab M1L2. Items: `ppltrust`, `pplfair`, `pplhlp` (0–10), `sclmeet` (how often the respondent meets friends, relatives, or colleagues socially, 1–7), and `sclact` (participation in social activities compared with others of the same age, 1–5). Item availability in the reference round is confirmed in the Data Annex. A table of fit statistics for the metric and scalar models (`invariance_fit_m2l2.csv`) is supplied with the course. **Libraries:** `factor_analyzer`, `semopy`, `pingouin`, `pandas`, `numpy`. **Runtime:** CPU.
+
+### Tasks
+
+1. Inspect the weighted correlation matrix of the five items, by country.
+2. Explore the structure: eigenvalues, parallel analysis, and an EFA. Decide how many factors the items support.
+3. Compute Cronbach's alpha and McDonald's omega for the one-factor solution, by country.
+4. Build two versions of the index, a standardised sum and a factor score, and correlate them.
+5. Fit the configural model: the same one-factor CFA in each country. Record fit by country.
+6. Read the supplied fit table for the metric and scalar models, compute the changes in CFI and RMSEA, and determine the level of invariance.
+7. Write the methodological note following the protocol in Reading R2.2b.
+
+**Notes on tools.** (1) In the library versions tested for this course, `semopy` fits the same model separately in each group, which corresponds to the configural step. Models with loadings and intercepts constrained equal across groups, required for the metric and scalar steps, are supplied as a table of fit statistics computed with validated software. If the course's technical validation confirms a constrained multi-group procedure in Python, the notebook will compute the table directly; the tasks and the protocol are the same either way. (2) `factor_analyzer` depends on a specific range of `scikit-learn` versions; use the versions listed in the Library Versions annex. If the import fails, Task 2a alone is sufficient for the decision on the number of factors. (3) The CFA here is unweighted. Sampling weights in multi-group CFA require software support that is outside the core path; state this as a limitation.
+
+**Completion check.** The notebook contains the parallel-analysis table, reliability by country, the configural fit by country, the three-row invariance table with changes in fit, and a methodological note whose decision matches the table; *Restart and run all* passes.
+
+<details class="answer-key">
+<summary>Answer key (open after you have tried the tasks)</summary>
+
+- Task 1: the three trust items correlate substantially with each other; their correlations with `sclmeet` and `sclact` are expected to be much weaker. Note this before any model is fitted.
+- Task 2: the decision follows from the comparison of observed eigenvalues with the random benchmark. If a second eigenvalue exceeds its benchmark, the items do not form one dimension; fit `n_factors=2` and inspect whether the trust items and the participation items separate. Whichever is found, the notebook continues with the one-factor model to show what its fit looks like.
+- Task 3: `omega` uses standardised loadings; when loadings are unequal, omega and alpha differ. A low `min_loading` (below about 0.3 to 0.4) identifies an item that contributes little to the factor.
+- Task 4: `z.mean(axis=1)`. The sum index and a factor score correlate highly when loadings are similar and less so when two items load weakly.
+- Task 5: this is the configural step, fitted country by country. Poor fit in any country (for example CFI well below 0.90) means that the five items do not form one construct there.
+- Task 6: apply the criterion from Reading R2.2a to `d_CFI` and `d_RMSEA`. The level established is the last model whose fit did not deteriorate beyond the criterion.
+- Task 7: the note states the intended comparison, the level established, and a decision that is consistent with the table. A defensible outcome for this battery is that the five items do not support a single index, and that the comparison should be restricted to the three trust items, for which the configural step cannot be judged by fit (zero degrees of freedom) while the metric and scalar steps can. Results for the frozen course dataset are confirmed in D2 and given in the solved notebook.
+
+</details>

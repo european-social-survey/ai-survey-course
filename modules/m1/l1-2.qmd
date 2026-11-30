@@ -1,0 +1,253 @@
+---
+title: "Lesson 1.2 — The European Social Survey as a Comparative Data Standard"
+module: 1
+lesson: "1.2"
+time-minutes: 104
+objectives:
+  - "Retrieve data from the ESS Data Portal, interpret the codebook, and recode technical missing-value codes to `NaN` while preserving the type of missingness"
+---
+
+::: {.callout-note appearance="simple"}
+## Learning objectives · Estimated time: 1 h 44 min
+
+- **Retrieve** data from the ESS Data Portal, **interpret** the codebook, and **recode** technical missing-value codes to `NaN` while preserving the type of missingness
+:::
+
+## Videos
+
+### Video 1.2.1 — What Makes the ESS a Comparative Standard (5 min)
+
+{{< lecture m1-1-2-1 >}}
+
+#### Check your understanding
+
+Why does the ESS require probability sampling in every participating country?
+
+- **A.** Because it yields larger samples than quota sampling.
+- **B.** Because known selection probabilities make it possible to weight the data and to estimate sampling error.
+- **C.** Because it removes the need for weights.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. Sample size is a separate matter. A quota sample can be large and still give no basis for design-based inference.
+- **B.** Correct. Design weights and standard errors both depend on knowing each respondent's probability of selection.
+- **C.** Incorrect. Probability samples in the ESS often have unequal selection probabilities, which is precisely why design weights exist.
+
+</details>
+
+### Video 1.2.2 — Navigating the ESS Data Portal (5 min)
+
+{{< lecture m1-1-2-2 >}}
+
+#### Check your understanding
+
+You want to know what the value 3 means on the variable `vote`. Where do you look?
+
+- **A.** In the weighting guide.
+- **B.** In the codebook for the round.
+- **C.** Nowhere; codes are self-explanatory.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. The weighting guide explains the weight variables, not response codes.
+- **B.** Correct. The codebook lists every variable with its question wording and value labels.
+- **C.** Incorrect. On `vote`, 3 means "not eligible to vote". Treating it as an ordinary answer would distort a turnout estimate.
+
+</details>
+
+### Video 1.2.3 — Files, Weights, and Missing-Value Codes (5 min)
+
+{{< lecture m1-1-2-3 >}}
+
+#### Check your understanding
+
+A respondent has the code 66 on a question about their partner's occupation. What does this most plausibly mean?
+
+- **A.** The respondent refused to answer.
+- **B.** The question did not apply and was not asked.
+- **C.** The respondent chose category 66.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. Refusal is coded 77 on a two-digit item.
+- **B.** Correct. Codes 6 and 66 mark "not applicable", usually the result of a filter question. This is structural missingness, not non-response.
+- **C.** Incorrect. Check the codebook: the valid range of the item does not include 66.
+
+</details>
+
+### Video 1.2.4 — Licence, Ethics, and Rules of the Workshop (4 min)
+
+{{< lecture m1-1-2-4 >}}
+
+#### Check your understanding
+
+Which of the following may be sent to an external AI service under the course rule?
+
+- **A.** Two hundred rows of the ESS file, with the identifier column removed.
+- **B.** A table of weighted country means that you computed.
+- **C.** The full file, provided the service states that it does not store inputs.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. Removing `idno` does not turn microdata into aggregate data. Individual-level records stay in your environment.
+- **B.** Correct. Aggregated results contain no individual-level records.
+- **C.** Incorrect. The rule concerns the transfer itself, and you cannot verify what a third-party service does with the data.
+
+</details>
+
+## Reading R1.2a — ESS Methodology in Brief (15 min)
+
+**Why read this**
+
+Every analytical decision in this course depends on how the data were produced. This reading summarises the features of the European Social Survey that matter for analysis. It is a compilation for orientation; the authoritative sources are the methodological documents published on the ESS website, and the Data Annex links to the current versions.
+
+**1. What the ESS is**
+
+The European Social Survey is an academically driven cross-national survey that was established in 2001 and has measured attitudes, beliefs, and behaviour in European countries every two years since its first round. Since 2013 it has operated as a European Research Infrastructure Consortium (ESS ERIC). Each round consists of a core questionnaire repeated in every round, which allows change to be tracked over time, and rotating modules on specific themes, which are fielded in selected rounds. The data are free for non-commercial use.
+
+**2. Target population and sampling**
+
+The target population in every country is all persons aged 15 and over resident in private households, regardless of nationality, citizenship, or language. Samples must be probability samples: every member of the target population has a known, non-zero probability of selection. Quota sampling is not permitted, and non-responding units may not be replaced by substitutes.
+
+Countries reach this standard by different routes, because sampling frames differ. Some countries draw individuals directly from a population register. Others sample addresses or households and then select one person within the household. Many designs are multi-stage: areas are selected first, then addresses or persons within areas. Three consequences follow for analysis:
+
+- **Unequal selection probabilities.** In a household-based design, a person in a large household has a smaller chance of selection than a person living alone. Design weights correct for this.
+- **Clustering.** Respondents selected within the same area tend to resemble each other. This raises the true sampling variance above what a simple random sample of the same size would give.
+- **Stratification.** Sampling within strata, such as regions, usually lowers the variance slightly.
+
+The variables `psu` (primary sampling unit) and `stratum` describe the clustering and stratification. You will need them in Lesson 1.6. Where they are found for the round used in this course is stated in the Data Annex.
+
+**3. Questionnaire translation: TRAPD**
+
+The source questionnaire is written in British English and translated into every language spoken as a first language by at least five per cent of a country's population. Translation follows the TRAPD team procedure: **T**ranslation by at least two independent translators, **R**eview, **A**djudication of disagreements, **P**retesting, and **D**ocumentation of each decision. The procedure replaced back-translation, which tends to reward literal wording over equivalent meaning.
+
+TRAPD reduces translation problems; it does not prove that a question measures the same thing in every country. That has to be tested with the data, and Module 2 shows how.
+
+**4. Fieldwork standards**
+
+Interviews in most rounds were conducted face to face by trained interviewers. In recent rounds some countries have used self-completion modes (web and paper), and the ESS is moving towards self-completion. The data file records the mode. The specifications set a target response rate and a maximum non-contact rate, require repeated contact attempts at different times and on different days, and require a minimum fieldwork period. Countries report how far they met each specification.
+
+Achieved response rates vary considerably between countries and rounds. Non-response matters when the people who do not take part differ from those who do on the variables you study. Post-stratification weights adjust for some of this difference; they cannot adjust for differences on characteristics that were never measured.
+
+**5. What a round's documentation contains**
+
+| Document | What it tells you | When you need it |
+|---|---|---|
+| Codebook | Every variable: question wording, value labels, missing-value codes | Constantly |
+| Source questionnaire | Question order, filters, showcards | When a pattern of missing values looks odd |
+| Data documentation report | Per country: sampling design, fieldwork dates, response rate, deviations | Before comparing countries; when a country looks unusual |
+| Weighting guide | Definition of each weight and recommended use | Before any estimate |
+| Sample design data documentation | Meaning of `psu`, `stratum`, and selection probabilities | Before computing standard errors |
+
+**6. What this means for your analysis**
+
+1. Use weights for every population estimate. Reading R1.2b explains which.
+2. Compute standard errors that reflect clustering and stratification (Lesson 1.6).
+3. Treat the codes for refusal, "don't know", "no answer", and "not applicable" as distinct kinds of missingness (Lesson 1.3).
+4. Check the country-level documentation before interpreting an unusual value as a substantive finding.
+5. Do not assume that a multi-item index is comparable across countries until you have tested it (Module 2).
+
+**Limits of this summary.** Details of sampling, mode, and weighting differ between rounds. This reading does not name a round, on purpose. For the round used in the course notebooks, follow the links in the Data Annex.
+
+## Reading R1.2b — Working with ESS Weights: a Field Guide (10 min)
+
+**The rule**
+
+Any figure that you present as an estimate for a population is weighted. Unweighted figures describe the people who happened to be interviewed. In this course unweighted results appear only to show how much weighting changes them.
+
+**1. The four weight variables**
+
+| Variable | Name | What it corrects | Use it alone when |
+|---|---|---|---|
+| `dweight` | Design weight | Unequal probabilities of selection that follow from the sample design | Rarely; it is a component of the other weights |
+| `pspwght` | Post-stratification weight | Everything `dweight` corrects, plus differences between the achieved sample and the population in age group, gender, education, and region | You analyse one country |
+| `pweight` | Population size weight | The fact that samples are of similar size in countries of very different population size | Never alone; it is a multiplier |
+| `anweight` | Analysis weight | `pspwght × pweight` | Recommended by the ESS for all analyses |
+
+The design weight is the inverse of each respondent's selection probability, scaled to the sample size. The post-stratification weight starts from the design weight and adjusts the sample to known population distributions. The population size weight is the same for everyone in a country and round; it makes each country count in proportion to its population aged 15 and over.
+
+**2. Which weight for which question**
+
+| Your question | Weight | Why |
+|---|---|---|
+| A mean, proportion, or model in one country | `anweight` (equivalently `pspwght`) | Within one country `pweight` is constant, so both give identical estimates |
+| The same statistic computed separately for several countries and placed side by side | `anweight` (equivalently `pspwght`), by country | Each country is estimated on its own |
+| One figure for a group of countries taken together, such as "residents of the countries studied" | `anweight` | Without `pweight`, a small country would count as much as a large one |
+| A pooled regression across countries | `anweight`, and think about what the pooled population is | The estimate describes the combined population, dominated by the largest countries |
+
+`anweight` is included in the integrated file from recent rounds onwards. For older files, compute it yourself:
+
+```python
+df['anweight'] = df['pspwght'] * df['pweight']
+```
+
+**3. What weights do and do not do**
+
+Weights change point estimates: means, proportions, coefficients. They also increase the variance of estimates, because unequal weights reduce the effective sample size. A common summary is Kish's approximation:
+
+```python
+import numpy as np
+w = df['anweight']
+n_eff = w.sum()**2 / (w**2).sum()      # effective sample size due to weighting
+deff_w = len(w) / n_eff                # design effect due to unequal weights
+```
+
+Weights do not, by themselves, give correct standard errors. Those also require the clustering and stratification variables, which is the subject of Lesson 1.6.
+
+**4. Frequent errors**
+
+| Error | Consequence | Correction |
+|---|---|---|
+| No weight at all | Estimates describe the sample, not the population | Apply `anweight` |
+| `dweight` only | Non-response and coverage differences are left uncorrected | Use `pspwght` or `anweight` |
+| `pspwght` when pooling countries into one figure | Each country counts by its sample size, not its population | Use `anweight` |
+| Treating weights as frequencies in software that multiplies the sample size | Standard errors far too small | Use weights as sampling (probability) weights; see Lesson 1.6 |
+| Dropping cases, then using the original weights without comment | Estimates refer to an undefined subpopulation | Document the exclusion; for subgroups, use domain estimation (Lesson 1.6) |
+
+**5. A check you can always run**
+
+Compute the estimate with and without weights and report the difference. A large difference signals that the achieved sample departs from the population on something related to your variable. That is worth a sentence in your methods note.
+
+**Source and limits.** This guide condenses the ESS weighting documentation, which remains the authority; the Data Annex links to the current version. Module 2 (Lesson 2.4) extends the guide to multi-country models and to multiple imputation.
+
+## Practice (10 min)
+
+Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
+
+{{< practice m1-l1-2 >}}
+
+## Lab M1L2 — Your First ESS File (50 min)
+
+{{< notebook notebooks/m1/M1L2.ipynb >}}
+
+**Research problem.** You will compare political trust in three countries later in this module. Before any comparison, you need a file in which every number is either a valid answer or an explicitly classified absence of one.
+
+**Data.** An extract of the latest available ESS round for three countries, downloaded by you in SAV format (the path and the round are given in the Data Annex). **Libraries:** `pyreadstat`, `pandas`, `numpy`. **Runtime:** CPU.
+
+### Tasks
+
+1. Register at the ESS Data Portal and download the extract described in the Data Annex, with the codebook. Place the file in `data/raw`.
+2. Read the SAV file with `pyreadstat`, keeping the original numeric codes, and inspect the metadata.
+3. Read the CSV version of the same extract and state in a Markdown cell what information is absent.
+4. Build a dictionary that lists, for each analysis variable, its missing-value codes and their meaning.
+5. Write the function `recode_missing()` that sets those codes to `NaN` and adds a flag column recording the type of missingness.
+6. Verify the function on `trstprl` and save the cleaned file to `data/clean`.
+
+**Completion check.** `clean['trstprl'].max() == 10`, flag columns exist for every variable in `CODES`, and the notebook passes *Restart and run all*.
+
+**Optional deep dive (outside the core path and not assessed).** *Cumulative files and the pitfalls of combining rounds.* Reading plus an optional notebook section: question wording that changed between rounds, countries that entered or left the survey, variables harmonised differently over time, and why a trend line must be checked against the documentation of each round it crosses.
+
+<details class="answer-key">
+<summary>Answer key (open after you have tried the tasks)</summary>
+
+- Task 2: `meta.variable_value_labels['trstprl']` shows 0 "No trust at all" to 10 "Complete trust", plus 77, 88, 99. With the default `user_missing=False`, `pyreadstat` converts the declared missing values to `NaN` during import, and the distinction between refusal and "don't know" is lost before you see the data. This is the reason for `user_missing=True`.
+- Task 3: the CSV has no variable labels and no value labels. The number 77 is indistinguishable from an answer unless you consult the codebook.
+- Task 4: `'vote': MISSING_1` restricted to the codes the codebook lists for the item (`{7: 'refusal', 8: 'dont_know', 9: 'no_answer'}`). The value 3, "not eligible to vote", is a valid answer and is handled as a recode in Lesson 1.4, not as missing. The dictionary covers every variable used in Modules 1 to 3, including the four-digit codes of `yrbrn`. Every later lab starts from the file produced here, so a code left out of `CODES` would travel silently through the course: a year of birth of 9999 would count as "born after 1989", and a reversed four-point item would turn negative. Check each entry against the codebook of your round; the Data Annex lists any variable whose codes differ.
+- Task 5: `out[var].isin(list(mapping))`.
+- Task 6: after recoding, the maximum of `trstprl` is 10 and the minimum 0; the flag column contains only `refusal`, `dont_know`, `no_answer`, and `NaN`. The count of `NaN` in `trstprl` equals the count of non-missing flags.
+
+</details>

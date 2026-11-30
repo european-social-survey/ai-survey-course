@@ -1,0 +1,8 @@
+# Optional: Module 3 Paths A and B (local model, hosted endpoint, embeddings, agents).
+# Not installed in Binder by default (memory, no GPU). Path C needs only requirements.txt.
+# Candidate pins checked on PyPI on 2026-11-22; verify in Colab before use.
+-r requirements.txt
+sentence-transformers==6.3.0
+bertopic==0.17.4
+smolagents==1.26.0
+llama-cpp-python==0.3.37

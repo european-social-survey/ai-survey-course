@@ -1,0 +1,236 @@
+---
+title: "Lesson 2.4 — Missing Data, Weights, and Reproducible Pipelines"
+module: 2
+lesson: "2.4"
+time-minutes: 115
+objectives:
+  - "Perform multiple imputation, pool results with Rubin's rules, and compare them with complete-case analysis and mean imputation"
+---
+
+::: {.callout-note appearance="simple"}
+## Learning objectives · Estimated time: 1 h 55 min
+
+- **Perform** multiple imputation, **pool** results with Rubin's rules, and **compare** them with complete-case analysis and mean imputation
+:::
+
+## Videos
+
+### Video 2.4.1 — Complete-Case Analysis as a Hidden Assumption (5 min)
+
+{{< lecture m2-2-4-1 >}}
+
+#### Check your understanding
+
+A model includes household income, which is missing for 24% of respondents, more often among older people. Age is in the model. What does listwise deletion do here?
+
+- **A.** Nothing harmful; the software handles it.
+- **B.** It removes a quarter of the sample, disproportionately older respondents; estimates are less precise and may be biased if missingness also depends on things not in the model.
+- **C.** It biases only the coefficient of income.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. Handling it by deletion is the issue.
+- **B.** Correct. Including age helps; it does not guarantee that the remaining cases are representative.
+- **C.** Incorrect. The rows are removed from the whole model, so every coefficient is affected.
+
+</details>
+
+### Video 2.4.2 — Single and Multiple Imputation (5 min)
+
+{{< lecture m2-2-4-2 >}}
+
+#### Check your understanding
+
+Why does a single model-based imputation still give standard errors that are too small?
+
+- **A.** Because the imputed values are biased.
+- **B.** Because the analysis treats imputed values as observed data and ignores the uncertainty of the imputation.
+- **C.** Because the sample has become larger.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. They may be unbiased predictions.
+- **B.** Correct. Multiple imputation adds that uncertainty through the variation between datasets.
+- **C.** Incorrect. The number of respondents is unchanged; what is overstated is the information they provide.
+
+</details>
+
+### Video 2.4.3 — Rubin's Rules and ESS Weights in Practice (5 min)
+
+{{< lecture m2-2-4-3 >}}
+
+#### Check your understanding
+
+Across m = 5 imputed datasets, the average squared standard error of a coefficient is 0.0040 and the variance of the five estimates is 0.0010. What is the pooled variance?
+
+- **A.** 0.0040
+- **B.** 0.0050
+- **C.** 0.0052
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. That ignores the between-imputation component.
+- **B.** Incorrect. The between-imputation variance is multiplied by (1 + 1/m).
+- **C.** Correct. 0.0040 + (1 + 1/5) × 0.0010 = 0.0052; the pooled standard error is about 0.072.
+
+</details>
+
+### Video 2.4.4 — Designing the Reproducible Pipeline (5 min)
+
+{{< lecture m2-2-4-4 >}}
+
+#### Check your understanding
+
+Your imputation gives slightly different pooled coefficients each time the notebook runs. What is missing?
+
+- **A.** More imputations.
+- **B.** A fixed random seed for the imputation.
+- **C.** A larger sample.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. More imputations reduce the variation but do not make runs identical.
+- **B.** Correct. With the seed and the library versions fixed, the run is repeatable.
+- **C.** Incorrect. The variation comes from random draws in the imputation, not from the sample size.
+
+</details>
+
+## Reading R2.4 — Choosing and Combining ESS Weights: the Complete Decision Table (15 min)
+
+**How this reading relates to Module 1**
+
+The field guide in Lesson 1.2 defined the four weight variables and gave the basic rule: population estimates use `anweight`. This reading extends the guide to pooled and multi-country models and to analyses with imputed data, and it ends with the checklist for a reproducible pipeline. Definitions are not repeated here.
+
+**1. The complete decision table**
+
+| Research question | Weight | Standard errors | Notes |
+|---|---|---|---|
+| Descriptive estimate, one country | `anweight` (= `pspwght` up to a constant) | Design-based, with `psu` and `stratum` | Lesson 1.6 |
+| The same estimate for several countries, shown side by side | `anweight`, estimated by country | Design-based, by country | Design effects differ between countries |
+| One estimate for a group of countries as a whole | `anweight` | Design-based, with stratum and PSU identifiers made unique across countries | The result is dominated by the most populous countries; say so |
+| "The average country": each country counted once | `pspwght` within country, then an unweighted mean of country estimates | From the country-level estimates | A different quantity from the previous row; name which one you report |
+| Regression, one country | `anweight` rescaled to mean 1 | Cluster-robust by PSU | Lesson 2.1 |
+| Pooled regression, many countries | `anweight` rescaled to mean 1; country indicators | Cluster-robust by country if the number of countries is large; otherwise by PSU | The few-clusters limit applies |
+| Pooled regression in which each country should count equally | `pspwght` rescaled so that weights sum to the same total in each country | As above | State the rescaling |
+| Comparison of two rounds within a country | `anweight` in each round | Design-based in each round; rounds are independent samples | Check that item wording and mode did not change |
+| Factor analysis or clustering | `anweight` where the software accepts weights; otherwise unweighted with the limitation stated | — | Report segment sizes and index means with weights in any case |
+
+**2. Two meanings of "all countries together"**
+
+A pooled estimate with `anweight` describes the combined population of the countries: a person in a large country and a person in a small country count equally, so large countries dominate. An average of country estimates describes the typical country: each country counts equally whatever its size. Both are legitimate. They can differ substantially, and a report must say which one it gives.
+
+**3. Sampling weights, frequency weights, precision weights**
+
+| Type | Meaning | Effect on standard errors if ESS weights are passed as this type |
+|---|---|---|
+| Sampling (probability) weight | The number of population members a respondent represents, up to a constant | Correct, with robust or design-based variance estimation |
+| Frequency weight | The row stands for that many identical observed cases | Too small, sometimes drastically: the software believes the sample is as large as the sum of the weights |
+| Precision (analytic) weight | The observation has smaller error variance | Wrong in an unpredictable direction: the model-based formula does not describe sampling |
+
+Point estimates are the same under all three. The differences are entirely in the standard errors. In `statsmodels`, weighted estimation with a robust or cluster-robust covariance gives standard errors appropriate for sampling weights (Lesson 2.1). Rescaling the weights to mean 1 guards against the frequency-weight error when a function interprets weights as counts.
+
+**4. Imputation and weighting: order of operations**
+
+1. **Recode** missing-value codes and keep the type of missingness (Module 1). Do not impute "not applicable".
+2. **Build the imputation model.** Include every variable of the analysis model, the outcome among them; the weight; the country; and variables that predict missingness, such as age.
+3. **Impute** m datasets with a fixed seed. Imputation is not weighted; the weight enters as a predictor, so that imputed values reflect the relation between the weight and the variables.
+4. **Analyse** each completed dataset with weights and the appropriate standard errors.
+5. **Pool** with Rubin's rules.
+
+For multi-country data, impute within country or include country and its interactions with the main predictors, so that relationships that differ between countries are not averaged away.
+
+**What if the weight is missing?** ESS weights are complete for all respondents in the integrated file. A case without a weight cannot contribute to a population estimate and would be excluded with a note; a weight is not imputed.
+
+**5. Rubin's rules**
+
+For a parameter estimated in each of m completed datasets, with estimates Q₁ … Qₘ and squared standard errors U₁ … Uₘ:
+
+- Pooled estimate: Q̄ = mean of the Qᵢ.
+- Within-imputation variance: Ū = mean of the Uᵢ.
+- Between-imputation variance: B = variance of the Qᵢ (with m − 1 in the denominator).
+- Total variance: T = Ū + (1 + 1/m) · B. The pooled standard error is √T.
+
+The ratio (1 + 1/m) · B / T is the share of the variance attributable to missing data. A large share means that conclusions depend heavily on the imputation model.
+
+```python
+import numpy as np
+import pandas as pd
+
+def pool_rubin(results):
+    """Pool a list of fitted statsmodels results with Rubin's rules."""
+    m = len(results)
+    Q = pd.concat([r.params for r in results], axis=1)
+    U = pd.concat([r.bse ** 2 for r in results], axis=1)
+    q_bar, u_bar, b = Q.mean(axis=1), U.mean(axis=1), Q.var(axis=1, ddof=1)
+    total = u_bar + (1 + 1 / m) * b
+    return pd.DataFrame({'estimate': q_bar, 'se': np.sqrt(total),
+                         'share_due_to_missing': (1 + 1 / m) * b / total})
+```
+
+Five imputations are used in the lab to keep computing time short. For published work, more are customary when the share of missing information is high; a common rule of thumb sets the number of imputations at least as high as the percentage of incomplete cases.
+
+**6. Limits**
+
+Multiple imputation is valid under MAR given the variables in the imputation model. It does not correct MNAR. Its results depend on that model, so report which variables it contained. Imputed values are not data about individuals and must never be reported or interpreted as such.
+
+**7. Checklist for a reproducible pipeline**
+
+This checklist is used in the capstone project.
+
+- [ ] One configuration cell: file names, round parameter, countries, variable lists, m, seeds.
+- [ ] Raw data are read, never written.
+- [ ] Each step is a function with a one-line description; no block of code is copied between cells.
+- [ ] Missing-value recoding precedes every derived variable.
+- [ ] Random seeds are fixed for imputation, clustering, and subsampling.
+- [ ] Library versions are printed at the top.
+- [ ] Every model reports N, the weight, and the type of standard error.
+- [ ] The number of cases lost at each step is printed.
+- [ ] The notebook passes *Restart and run all* in a fresh runtime, and the outputs are visible.
+
+**Source.** The weighting rules condense the ESS weighting documentation, linked in the Data Annex, which remains the authority.
+
+## Practice (10 min)
+
+Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
+
+{{< practice m2-l2-4 >}}
+
+## Lab M2L4 — Multiple Imputation in a Reproducible Pipeline (70 min)
+
+{{< notebook notebooks/m2/M2L4.ipynb >}}
+
+**Research problem.** How much do the conclusions of the satisfaction-with-democracy model from Lab M2L1 depend on how missing data are handled? You will estimate the model three ways, with and without weights, inside a pipeline that runs from the raw ESS file to the final table.
+
+**Data.** The raw ESS extract (the pipeline starts from the beginning by design), one country. **Libraries:** `miceforest`, `statsmodels`, `pandas`, `numpy`, `pyreadstat`. **Runtime:** CPU; imputation takes a few minutes. If it exceeds about ten minutes, reduce the number of variables imputed, not the number of datasets.
+
+### Tasks
+
+1. Write the configuration cell and the functions `load()`, `recode()`, and `fit()`, reusing your code from Modules 1 and 2.
+2. Report missingness for the model variables and the number of complete cases.
+3. Variant A: complete-case analysis.
+4. Variant B: mean imputation.
+5. Variant C: multiple imputation with five datasets; fit the model on each; pool with Rubin's rules.
+6. Repeat the three variants without weights. Build the comparison table.
+7. Run *Restart and run all* and write a conclusion of five sentences.
+
+**Notes on tools.** The `miceforest` calls follow the interface of the version listed in the Library Versions annex (`ImputationKernel` with `num_datasets`, `mice(iterations)`, `complete_data(dataset=i)`); argument names have changed between major versions of the library. An equivalent pipeline with `IterativeImputer(sample_posterior=True, random_state=i)` from `scikit-learn`, run once per dataset, is provided in the solved notebook as a fallback.
+
+**Limits to state in the notebook.** Five imputations keep the lab short; with a quarter of cases incomplete, more would be used in published work. The imputation treats ordinal variables as numeric. The analysis is valid under MAR given the variables in the imputation model.
+
+**Completion check.** Missingness report, three variants weighted and unweighted in one table, pooled results from Rubin's rules, a written conclusion; the notebook runs from the raw file to the table with *Restart and run all*.
+
+<details class="answer-key">
+<summary>Answer key (open after you have tried the tasks)</summary>
+
+- Task 1: `recode()` applies the full `CODES` dictionary from Lab M1L2, which includes `hinctnta` and `eisced`, and the derived variables from Lab M1L4; `edu_num` is `eisced` after that recoding, with the categories 0 and 55 also set to missing. A quick check: the maximum of `hinctnta` is 10 and its share of missing values is well above zero. If the share is zero, the missing codes are still in the data and the imputation has nothing to impute. No derived variable is computed before missing codes are recoded.
+- Task 2: `hinctnta` normally has by far the highest missing share; the number of complete cases is correspondingly lower than the sample size.
+- Task 4: `.mean()`. The standard deviation of `hinctnta` in `d_mean` is visibly smaller than in `d`.
+- Task 5: `total = u_bar + (1 + 1 / m) * b`.
+- Expected pattern: Variant A uses the fewest cases and has the largest standard errors. Variant B uses all cases and reports the smallest standard errors, which is the false precision described in the video; the coefficient of the heavily imputed variable is typically pulled towards zero. Variant C uses all cases, with standard errors between the two for most coefficients and a coefficient for income closer to Variant A than to Variant B. Differences between weighted and unweighted versions show how far the achieved sample departs from the population on the variables in the model.
+- Task 7: the conclusion names the variable responsible for most missingness, states the assumed mechanism, compares the three variants on one or two coefficients, and says which variant is reported and why.
+
+</details>

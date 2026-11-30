@@ -1,0 +1,203 @@
+---
+title: "Lesson 2.3 — Respondent Segmentation and Cluster Analysis"
+module: 2
+lesson: "2.3"
+time-minutes: 103
+objectives:
+  - "Carry out a segmentation of respondents, assess the stability of the typology under changes of random seed and subsample, and validate it externally"
+---
+
+::: {.callout-note appearance="simple"}
+## Learning objectives · Estimated time: 1 h 43 min
+
+- **Carry out** a segmentation of respondents, **assess** the stability of the typology under changes of random seed and subsample, and **validate** it externally
+:::
+
+## Videos
+
+### Video 2.3.1 — Classical Clustering and Its Assumptions (5 min)
+
+{{< lecture m2-2-3-1 >}}
+
+#### Check your understanding
+
+You cluster respondents on one 0–10 item and one 1–4 item without standardising. What happens?
+
+- **A.** Both items contribute equally.
+- **B.** The 0–10 item dominates the solution, because its numeric range and variance are larger.
+- **C.** The algorithm fails.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. Distances are computed on the raw numbers.
+- **B.** Correct. Standardising gives the items comparable influence.
+- **C.** Incorrect. It runs and returns a solution driven mostly by one item.
+
+</details>
+
+### Video 2.3.2 — Categorical and Probabilistic Alternatives (4 min)
+
+{{< lecture m2-2-3-2 >}}
+
+#### Check your understanding
+
+A respondent has posterior membership probabilities of 0.52 for class A and 0.48 for class B. What does a hard assignment to class A conceal?
+
+- **A.** Nothing; the respondent belongs to A.
+- **B.** That the respondent's classification is uncertain, which matters when class membership is used in later analyses.
+- **C.** That the model has not converged.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. The model is nearly undecided.
+- **B.** Correct. Treating uncertain assignments as known understates uncertainty downstream.
+- **C.** Incorrect. Close probabilities are a substantive result, not a convergence failure.
+
+</details>
+
+### Video 2.3.3 — How Many Clusters? Weights and Populations (4 min)
+
+{{< lecture m2-2-3-3 >}}
+
+#### Check your understanding
+
+The mean silhouette score of a four-cluster solution is 0.11. What does this indicate?
+
+- **A.** Four well-separated groups.
+- **B.** Clusters that overlap heavily; the partition divides a continuum more than it separates groups.
+- **C.** An error in the standardisation.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. Well-separated clusters produce values much closer to 1.
+- **B.** Correct. This is common for attitude data and should be reported.
+- **C.** Incorrect. Low silhouette values are a property of the data structure.
+
+</details>
+
+### Video 2.3.4 — Stability and the Epistemology of Typologies (5 min)
+
+{{< lecture m2-2-3-4 >}}
+
+#### Check your understanding
+
+Across 20 runs with different seeds, the average adjusted Rand index between pairs of solutions is 0.35. What follows?
+
+- **A.** The solution is stable, because the index is positive.
+- **B.** The partition depends heavily on the starting point and should not be interpreted as a typology.
+- **C.** More clusters are needed.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. An index of 1 means identical partitions; 0.35 indicates substantial disagreement.
+- **B.** Correct. Try fewer clusters, a different method, or report that no stable segmentation was found.
+- **C.** Incorrect as a default. More clusters usually reduce stability.
+
+</details>
+
+## Reading R2.3 — Typologies in Survey Research: Discovery or Construction? (15 min)
+
+**The claim behind a typology**
+
+A sentence such as "we identified four types of attitudes towards immigration" can mean two things. It can mean that the population consists of four distinct groups, which the analysis has found. Or it can mean that the analyst has divided a continuous distribution of attitudes into four regions that are convenient to describe. The methods used in cluster analysis cannot, by themselves, tell these apart. They return a partition in both cases. This reading sets out what evidence would support the stronger reading, and how to report a typology honestly when that evidence is partial.
+
+**1. What clustering algorithms do**
+
+Every clustering method optimises a criterion over a set of cases described by a set of variables. Four decisions made by the analyst shape the outcome before the algorithm runs:
+
+- **Variables.** Similarity is defined on the variables included. Add or remove an item and the groups change.
+- **Scaling and coding.** Standardisation, the direction of scales, and the treatment of ordinal categories as numbers determine distances.
+- **Method.** K-Means favours compact groups of similar size. Other methods favour other shapes.
+- **Number of groups.** It is an input, or it is chosen from criteria that often disagree.
+
+None of these decisions is wrong in itself. Each one is a degree of freedom, and a typology is a joint product of the data and these choices.
+
+**2. Evidence for structure**
+
+| Evidence | Question it answers | How to obtain it |
+|---|---|---|
+| Separation | Are the groups distinct, or do they overlap? | Silhouette scores; for model-based methods, classification uncertainty |
+| Stability across seeds | Does the same partition return from different starting points? | Repeat with at least 10 seeds; adjusted Rand index between solutions |
+| Stability across subsamples | Does the partition return in a different sample from the same population? | Cluster random halves; compare assignments |
+| External validation | Do the groups differ on variables not used to form them? | Compare weighted distributions of demographic and behavioural variables across segments |
+| Replication | Does the structure appear in another round or country? | Repeat the analysis on independent data |
+
+A typology that passes the first three has internal support. External validation shows that it relates to something beyond the items that produced it. Replication is the strongest support and the least often reported.
+
+**3. The stability checklist**
+
+- [ ] Variables standardised where scales differ; all scales coded in the same direction.
+- [ ] At least 10 runs with different random seeds; mean and minimum adjusted Rand index reported.
+- [ ] At least 10 pairs of random half-samples; agreement on assignments reported.
+- [ ] Number of clusters justified with reference to at least two criteria, and their disagreement, if any, stated.
+- [ ] Segment sizes reported as weighted population shares.
+- [ ] External validation on at least two variables not used in clustering.
+
+A rough reading of the adjusted Rand index: values above about 0.8 indicate a partition that is largely reproduced; values between about 0.5 and 0.8 indicate that the broad structure returns while many cases move; values below about 0.5 indicate that the partition is not reproduced. These bands are orientation, not thresholds.
+
+**4. Weights**
+
+Without weights, a segmentation describes the respondents. Two steps make it describe the population. Pass the sampling weight to the algorithm where it is supported (in `scikit-learn`, `KMeans.fit(X, sample_weight=w)`), so that centroids are estimated for the population. And report the size and the profile of each segment with weights, whatever the algorithm did.
+
+**5. Naming**
+
+A name is an interpretation that readers remember longer than any table. Three rules reduce the damage. Describe the profile on the clustering variables in neutral terms ("favours admission, sees economic benefit"). Avoid names that attribute motives or identities the data do not contain. Keep the label next to the numbers: every use of a name in a report is accompanied, at least once, by the profile it stands for.
+
+**6. A template for the segment profile report**
+
+> **Variables and coding.** [Items; direction; standardisation.]
+> **Method and number of segments.** [Algorithm; k; criteria consulted and what each suggested.]
+> **Stability.** [Mean and minimum adjusted Rand index across seeds; agreement across half-samples.]
+> **Segments.** One row per segment: weighted share of the population; median of each clustering item on its original scale; a one-line description.
+> **External validation.** [Weighted distribution of two or more variables not used in clustering, by segment.]
+> **Status of the typology.** [One or two sentences: what the evidence supports, and what it does not.]
+
+**7. What a stable typology still does not show**
+
+Stability shows that the partition is a reproducible feature of these data under this method. It does not show that respondents experience themselves as members of these groups, or that the groups would act as groups. A typology is a description, useful to the extent that it organises the data and predicts something beyond the variables that built it.
+
+## Practice (10 min)
+
+Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
+
+{{< practice m2-l2-3 >}}
+
+## Lab M2L3 — Segmenting Attitudes towards Immigration (60 min)
+
+{{< notebook notebooks/m2/M2L3.ipynb >}}
+
+**Research problem.** Can respondents in one country be described by a small number of attitude profiles towards immigration, and is such a description stable enough to use? The segment profiles you save here are the input of Lab M3L5.
+
+**Data.** The working dataset, one country, with missing-value codes already recoded by the `CODES` dictionary of Lab M1L2 (check that each admission item ranges from 1 to 4 before reversing). Items: `imsmetn`, `imdfetn`, `impcntr` (1 "allow many" to 4 "allow none") and `imbgeco`, `imueclt`, `imwbcnt` (0–10, higher = more favourable). **Libraries:** `scikit-learn`, `kmodes` (optional comparison), `pandas`, `numpy`. **Runtime:** CPU; the stability loop takes a few minutes.
+
+### Tasks
+
+1. Reverse the three admission items so that higher values mean more openness on all six items. Standardise.
+2. Fit K-Means for k = 2 to 6 with sampling weights. Record inertia and the silhouette score for each k.
+3. Choose k between 3 and 5 and justify the choice in a Markdown cell, stating what each criterion suggested.
+4. Stability across seeds: 10 runs; mean and minimum adjusted Rand index.
+5. Stability across subsamples: 10 pairs of random halves.
+6. Profile the segments: weighted share, medians of the six items on their original scales, and weighted distributions of age group and education (external validation).
+7. Export the checkpoint file for Lesson 3.5 and run the supplied format validation.
+
+**Limits to state in the notebook.** Euclidean distance treats the four-category admission items as equally spaced. Medians of the trust items are included in the profile for use in Lesson 3.5; they were not used for clustering. The segmentation is for one country and one round.
+
+**Completion check.** Criteria table for k = 2 to 6, justified choice of k, both stability results, profile table with weighted shares, external validation, exported checkpoint that passes validation; *Restart and run all* passes.
+
+**Optional extension (not assessed).** Repeat the segmentation with K-Modes on the original categories of the three admission items, or with latent class analysis using the library named in the Library Versions annex, and compare segment sizes with the K-Means solution.
+
+<details class="answer-key">
+<summary>Answer key (open after you have tried the tasks)</summary>
+
+- Task 1: `5 - s[item]`.
+- Task 2: inertia falls as k rises, usually without a sharp elbow; silhouette values for attitude data are typically low (often below 0.3), which is reported as overlapping segments.
+- Task 3: any k from 3 to 5 is acceptable if the justification names both criteria and the interpretability of the profiles.
+- Tasks 4–5: report the mean and minimum index. If the mean across seeds is below about 0.8, try a smaller k and say so; if no value of k gives a stable partition, that is the finding.
+- Task 6: the profile table has one row per segment. External validation: weighted cross-tabulations of `segment` by `agegroup` and by `edu3`; state whether the differences run in an interpretable direction, and their size.
+- Task 7: the checkpoint contains, per segment, the weighted share, n, and medians of the six immigration items and the three trust items. It contains no respondent-level records, which is what allows the persona exercise in Lesson 3.5 to respect the data rule on every path.
+
+</details>

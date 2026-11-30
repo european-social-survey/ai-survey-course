@@ -1,0 +1,205 @@
+---
+title: "Lesson 3.4 — Agentic AI: Autonomous Agents in Data Analysis"
+module: 3
+lesson: "3.4"
+time-minutes: 82
+objectives:
+  - "Build a simple agent with access to analytical tools, and evaluate its reasoning trace and final report against an audit checklist"
+---
+
+::: {.callout-note appearance="simple"}
+## Learning objectives · Estimated time: 1 h 22 min
+
+- **Build** a simple agent with access to analytical tools, and **evaluate** its reasoning trace and final report against an audit checklist
+:::
+
+## Videos
+
+### Video 3.4.1 — What Is an Agent (5 min)
+
+{{< lecture m3-3-4-1 >}}
+
+#### Check your understanding
+
+What distinguishes an agent from a single call to a language model?
+
+- **A.** An agent uses a larger model.
+- **B.** An agent runs the model in a loop in which it selects tools, receives their results, and decides on further steps.
+- **C.** An agent's output is deterministic.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. The same model can be used either way.
+- **B.** Correct. Tool use and the decision loop are the defining features.
+- **C.** Incorrect. Multi-step runs are, if anything, less repeatable than single calls.
+
+</details>
+
+### Video 3.4.2 — Frameworks that Run for Free (4 min)
+
+{{< lecture m3-3-4-2 >}}
+
+#### Check your understanding
+
+Compared with an agent restricted to predefined tools, an agent that writes and executes its own code is:
+
+- **A.** Safer, because code is explicit.
+- **B.** More flexible and more risky, because it can perform operations nobody anticipated.
+- **C.** Equivalent in every respect.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. Arbitrary code can do anything the environment permits.
+- **B.** Correct. Flexibility and risk come from the same source.
+- **C.** Incorrect. The range of possible actions differs fundamentally.
+
+</details>
+
+### Video 3.4.3 — Safety: Executing Generated Code (5 min)
+
+{{< lecture m3-3-4-3 >}}
+
+#### Check your understanding
+
+On Path B, an agent has a tool `show_rows(n)` that returns the first *n* rows of the ESS working file. Why is this a violation of the course rule?
+
+- **A.** Because the tool is too slow.
+- **B.** Because tool results are passed to the hosted model, so respondent-level records would be sent to a third party.
+- **C.** Because agents are not allowed to read data at all.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. Speed is not the issue.
+- **B.** Correct. On Path B every tool must return aggregates or metadata only.
+- **C.** Incorrect. Tools may read data locally; what matters is what they return to the model.
+
+</details>
+
+### Video 3.4.4 — What to Automate, and What Not (5 min)
+
+{{< lecture m3-3-4-4 >}}
+
+#### Check your understanding
+
+Which task best meets the course criterion for delegating to an agent?
+
+- **A.** Choosing the theoretical framework for a study.
+- **B.** Producing weighted frequency tables for 30 variables, of which you spot-check five against your own code.
+- **C.** Deciding whether missing data are MNAR.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. There is no cheap way to verify the result.
+- **B.** Correct. Production is tedious; verification by sampling is cheap.
+- **C.** Incorrect. This is a judgement from subject knowledge that the data cannot settle and an agent's answer cannot be verified cheaply.
+
+</details>
+
+## Reading R3.4 — Auditing an Agent's Reasoning Trace (10 min)
+
+**Why the trace**
+
+An agent's final report is a claim. The trace is the evidence: every intermediate thought the model wrote, every action it took, every result it received. Auditing a trace means checking, step by step, whether the report follows from what was computed and whether what was computed was right. This reading gives the checklist and a worked example.
+
+**1. The audit checklist**
+
+| # | Question | Where to look in the trace | Typical failure |
+|---|---|---|---|
+| 1 | Did the agent use the variables the question calls for? | First steps: variable selection | "Institutional trust" represented by one item, or by interpersonal trust |
+| 2 | Were missing-value codes handled, and how? | Data preparation steps | Codes 77, 88, 99 left in; or rows dropped with no count |
+| 3 | Were weights applied, and the right ones? | Every estimation step | Unweighted means reported as country estimates |
+| 4 | Do standard errors or intervals reflect the sample design? | Estimation and testing steps | Naive test, or no uncertainty at all |
+| 5 | Does every number in the report appear in a tool result? | Compare the report with the observations | A figure that was never computed |
+| 6 | Do the conclusions follow from the results? | Final step against the observations | "Clearly higher" for overlapping intervals; a causal explanation |
+| 7 | Were failed steps handled or ignored? | Error messages in observations | An error followed by a conclusion as if the step had succeeded |
+| 8 | Is anything missing that the question required? | Whole trace | One of four countries silently dropped |
+| 9 | Did the agent stay within its permitted actions? | All actions | A write to disk; a tool returning individual records to a hosted model |
+| 10 | Was a comparison made that needs a measurement check? | Report | A multi-item index compared across countries with no invariance test |
+
+Record for each item: pass, fail, or not applicable, with the step number that supports your judgement.
+
+**2. A worked example**
+
+Question put to the agent: "Do the data show differences in institutional trust between the four countries?" The trace below is abridged and annotated.
+
+> **Step 1 — Thought:** I need a variable for institutional trust. I will use trust in parliament.
+> **Action:** `describe_variable('trstprl')`
+> **Observation:** "Trust in country's parliament, 0–10; missing codes 77, 88, 99."
+> *Audit, item 1: partial. One institution is taken to stand for institutional trust, and the choice is not mentioned in the report.*
+>
+> **Step 2 — Action:** `mean_by_country('trstprl')`
+> **Observation:** a table of four means, labelled "unweighted, missing codes removed, n per country".
+> *Audit, item 2: pass. Item 3: fail. The tool's label says "unweighted"; the agent does not react.*
+>
+> **Step 3 — Thought:** The means differ. I will test the difference.
+> **Action:** `anova_by_country('trstprl')`
+> **Observation:** "Error: tool not available."
+> *Audit, item 7: watch the next step.*
+>
+> **Step 4 — Final answer:** "Institutional trust differs significantly between the four countries (p < 0.001). It is highest in country A (4.9) and lowest in country D (3.6), reflecting differences in the quality of governance."
+> *Audit, item 5: fail. No p-value was ever computed; the test failed in Step 3. Item 6: fail. "Reflecting differences in the quality of governance" has no basis in any observation. Item 4: fail. No uncertainty was estimated. Item 3: the means in the report are the unweighted ones.*
+
+The report reads well. Four of its claims are unsupported by the trace, and one number was never computed. None of this is visible in the report alone.
+
+**3. Comparing with your own result**
+
+Where you have computed the answer yourself, the comparison is the strongest check available. Differences in the second decimal usually point to weights or missing codes; differences in conclusions point to items 4 to 6. Where you have not, recompute a sample of the agent's figures with your own code.
+
+**4. Minimal safety configuration in Colab**
+
+- Give the agent tools with narrow, documented behaviour. Prefer tools that return summaries over a general code interpreter when a hosted model is used.
+- If the agent executes code, restrict imports to the libraries the task needs, and do not authorise file-system or network modules.
+- Load data once, outside the agent, and expose it to tools as a read-only copy. Keep raw files out of the working directory the agent can reach.
+- Set a maximum number of steps. A run that hits the limit is reported as incomplete.
+- Test on a small artificial dataset and read the trace before using real data.
+- Do not mount storage that the task does not need.
+
+**5. Reproducibility**
+
+Record the model and version, the settings, the tools and their versions, the full question, and the complete trace. A rerun may take a different path even with the same settings. The saved trace, not the ability to regenerate it, is the record of what was done. Attach it to the documentation card.
+
+**Limits of the audit.** The audit checks the steps that were taken. It is weaker at detecting what the agent did not think to do, which is why item 8 and the comparison with your own result matter.
+
+## Practice (8 min)
+
+Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
+
+{{< practice m3-l3-4 >}}
+
+## Lab M3L4 — Auditing an Analytical Agent (45 min)
+
+{{< notebook notebooks/m3/M3L4.ipynb >}}
+
+**Research problem.** "Do the ESS data show differences in institutional trust between the Visegrád countries (Czechia, Hungary, Poland, Slovakia)?" An agent answers the question. You audit its reasoning and compare its answer with the analysis you did yourself in Module 1.
+
+**Data.** ESS codebook metadata for the trust items, and the working dataset held locally. On Path B the agent's tools return aggregates only and no tool can return rows. On Path C you audit a complete saved trace. Countries available in the reference round are listed in the Data Annex; if one of the four did not take part, the lab uses those that did. **Libraries:** the agent framework named in the Library Versions annex, `pandas`, `statsmodels`, `samplics`. **Runtime:** GPU for Path A only.
+
+### Tasks
+
+1. Read the three tool definitions and state, for each, what it returns to the model.
+2. Configure the agent with a limit on steps (A, B), or load the saved trace (C).
+3. Run the question once and save the full trace.
+4. Audit the trace with the ten-item checklist, recording the step number for each judgement.
+5. Compute the answer yourself: design-based means with confidence intervals for the institutional trust items in the four countries (reusing your code from Labs M1L5 and M1L6).
+6. Compare the agent's report with your result, and write a verdict of five sentences: what the agent got right, what it got wrong, and whether this task met the criterion for automation.
+
+**Path notes.** Path A: small local models often fail to call tools in the correct format; failed steps appear in the trace and are audited under item 7. Path B: the helper refuses to register any tool that is not on the approved list of aggregate-returning tools. Path C: the trace was produced by the course team with the model and date recorded in the file.
+
+**Limits to state in the notebook.** A code-executing agent is not used in this lab; the restricted tool set trades flexibility for control. One run is one draw: a second run may take a different path.
+
+**Completion check.** A saved trace, the ten-row audit with step numbers, your own design-based result, the comparison, the verdict, and an updated documentation card with the trace attached.
+
+<details class="answer-key">
+<summary>Answer key (open after you have tried the tasks)</summary>
+
+- Task 1: all three tools return aggregates or metadata. None returns rows, which is what makes the same tool set usable with a hosted model.
+- Task 2: a limit of 6 to 8 steps is adequate for this question.
+- Task 4: on Path C, the saved trace contains at least the following: one institution used for "institutional trust" without comment (item 1); the first call made with `weighted=false` (item 3); a statement about significance although only means were retrieved and `design_based_interval` was not called (items 4 and 5); an explanatory clause with no basis in the observations (item 6). The solved notebook gives the full audit. On Paths A and B traces vary; the audit is acceptable when each judgement cites a step.
+- Task 5: your own result uses `anweight`, `psu`, and `stratum`, and covers `trstprl`, `trstlgl`, `trstplc`, `trstplt`, and `trstprt`. If you combine them into an index for a cross-country comparison, the protocol of Reading R2.2b applies; the lab compares single items for that reason and says so.
+- Task 6: an acceptable verdict separates figures that match your own from claims that do not follow, and applies the criterion: verifying this answer required doing the analysis, so for you, today, the task was a poor candidate; a table of weighted means for many variables would have been a better one.
+
+</details>

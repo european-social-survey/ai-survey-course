@@ -1,0 +1,47 @@
+---
+title: "Setup: local installation"
+---
+
+A local installation runs the notebooks on your own computer. It needs no account. You install Python and the course libraries once.
+
+## What you need
+
+- Python 3.12, the version used by Google Colab (3.13 also works). Newer versions of Python are not yet supported by all course libraries: `samplics` declares support below 3.15.
+- About 2 GB of free disk space for the libraries and data.
+- The course files: download the repository as a ZIP archive from the repository page (link in the page footer), or clone it with Git.
+
+## Installation with `uv`
+
+`uv` is a fast installer for Python and its packages. After [installing `uv`](https://docs.astral.sh/uv/getting-started/installation/), run in a terminal, in the course folder:
+
+```bash
+uv venv
+uv pip install -r requirements.txt
+uv run jupyter lab
+```
+
+## Installation with `pip`
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate   macOS and Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+jupyter lab
+```
+
+## Installation with `conda`
+
+```bash
+conda create -n ess-course python=3.12
+conda activate ess-course
+pip install -r requirements.txt
+jupyter lab
+```
+
+## Storage paths
+
+In a local installation the first cell of each notebook points to folders on your disk instead of Google Drive. Keep the folder layout described in Reading R1.1.
+
+## Checking the installation
+
+Open `notebooks/m1/M1L1.ipynb` when it is published, and run the versions cell. Compare the output with the [Library Versions annex](../annexes/library-versions.qmd).

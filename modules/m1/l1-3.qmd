@@ -1,0 +1,200 @@
+---
+title: "Lesson 1.3 — Exploratory Data Analysis for Survey Data"
+module: 1
+lesson: "1.3"
+time-minutes: 91
+objectives:
+  - "Diagnose a missing-data pattern (MCAR, MAR, MNAR) and explain its consequences for inference"
+---
+
+::: {.callout-note appearance="simple"}
+## Learning objectives · Estimated time: 1 h 31 min
+
+- **Diagnose** a missing-data pattern (MCAR, MAR, MNAR) and **explain** its consequences for inference
+:::
+
+## Videos
+
+### Video 1.3.1 — EDA for Surveys Is Different (4 min)
+
+{{< lecture m1-1-3-1 >}}
+
+#### Check your understanding
+
+For which variable is the arithmetic mean of the raw codes a defensible summary?
+
+- **A.** `domicil` (type of place of residence, five categories).
+- **B.** `trstprl` (trust in parliament, 0–10).
+- **C.** `cntry` (country).
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. The categories are nominal or at best loosely ordered; their codes have no numeric meaning.
+- **B.** Correct, with a caveat. An eleven-point scale with labelled endpoints is routinely treated as approximately interval. Report the distribution alongside the mean.
+- **C.** Incorrect. Country is nominal; in the file it is not even numeric.
+
+</details>
+
+### Video 1.3.2 — Auditing Missing Data (5 min)
+
+{{< lecture m1-1-3-2 >}}
+
+#### Check your understanding
+
+Older respondents skip a question about internet use more often than younger ones, and age is recorded for everyone. Among people of the same age, skipping is unrelated to actual internet use. Which mechanism is this?
+
+- **A.** MCAR.
+- **B.** MAR.
+- **C.** MNAR.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. Missingness depends on age, so it is not completely at random.
+- **B.** Correct. Missingness depends on an observed variable and, given that variable, not on the missing value.
+- **C.** Incorrect. That would require skipping to depend on internet use itself, even among people of the same age.
+
+</details>
+
+### Video 1.3.3 — Weighted and Unweighted, Side by Side (3 min)
+
+{{< lecture m1-1-3-3 >}}
+
+#### Check your understanding
+
+The weighted share of respondents with higher education is lower than the unweighted share. What does this indicate?
+
+- **A.** The weights are wrong.
+- **B.** People with higher education are over-represented among respondents, and the weights reduce their influence.
+- **C.** Higher education has declined in the population.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. This is the expected behaviour of post-stratification.
+- **B.** Correct. Post-stratification brings the sample distribution of education into line with the population distribution.
+- **C.** Incorrect. The comparison is between sample and population at one point in time, not between two points in time.
+
+</details>
+
+### Video 1.3.4 — Survey-Specific Anomalies and Automated Reports (4 min)
+
+{{< lecture m1-1-3-4 >}}
+
+#### Check your understanding
+
+You run an automated profiling report on the raw ESS file, before recoding. It flags `trstplt` as having "extreme values". What is the most likely explanation?
+
+- **A.** Some respondents have extremely high trust in politicians.
+- **B.** The codes 77, 88, and 99 are being read as answers.
+- **C.** The file is corrupted.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. The valid scale ends at 10.
+- **B.** Correct. The report has no access to the codebook. Recode missing values first, then profile.
+- **C.** Incorrect. The file is as documented; the reading of it is wrong.
+
+</details>
+
+## Reading R1.3 — Missing Data Mechanisms in Survey Practice (15 min)
+
+**The division of labour**
+
+This module teaches you to diagnose and document missing data. Module 2 (Lesson 2.4) teaches you to treat it with multiple imputation. Diagnosis comes first because every treatment, including the decision to delete incomplete cases, rests on an assumption about why values are missing.
+
+**1. Two kinds of missingness in a survey file**
+
+- **Item non-response.** The respondent was asked and gave no substantive answer. ESS records the form: refusal, "don't know", or no answer.
+- **Structural missingness.** The respondent was not asked, because an earlier answer made the question inapplicable. ESS records this as "not applicable".
+
+The second kind is not a data-quality problem. A person without a partner has no partner's occupation. If you impute a value there, or count the case as a non-response, you misdescribe the data.
+
+A third situation deserves separate thought. On attitude items, "don't know" may be a substantive position: the respondent has no opinion. Whether to treat it as missing depends on the research question, and the decision should be written down.
+
+**2. The three mechanisms**
+
+| Mechanism | Definition | Survey example | Complete-case analysis |
+|---|---|---|---|
+| MCAR (missing completely at random) | The probability that a value is missing is unrelated to any variable, observed or not | A page of a paper questionnaire is lost in transit | Unbiased, but less precise |
+| MAR (missing at random) | The probability depends only on observed variables | Older respondents skip an internet-use item more often; age is known | Generally biased, unless the analysis conditions on the variables that drive missingness |
+| MNAR (missing not at random) | The probability depends on the unobserved value itself | People with very high or very low income decline to state it | Biased; no purely statistical remedy without further assumptions |
+
+The names are unhelpful. "Missing at random" does not mean haphazard; it means that, once you account for what you observed, missingness carries no further information about the missing value.
+
+**3. What you can and cannot learn from the data**
+
+You can test whether missingness is related to observed variables. Create an indicator that equals 1 where the item is missing, and compare groups:
+
+```python
+clean['income_missing'] = clean['hinctnta'].isna().astype(int)
+print(clean.groupby('agegroup')['income_missing'].mean().round(3))
+```
+
+If the missing share differs clearly between age groups, MCAR is not credible. What you cannot do is distinguish MAR from MNAR using the observed data alone, because the comparison you would need involves the values you do not have. The choice between them is an argument from subject knowledge: is there a reason for people with particular values to withhold them?
+
+**4. Consequences for inference**
+
+- **Under MCAR**, deleting incomplete cases costs precision only.
+- **Under MAR**, deleting incomplete cases changes the composition of the analysed sample in a way related to your variables. Estimates shift. Methods that use the observed predictors of missingness, such as multiple imputation, can correct this.
+- **Under MNAR**, no standard method recovers unbiased estimates. The honest course is to state the likely direction of bias and, where it matters, to show how conclusions change under different assumptions.
+
+Listwise deletion is the default in most software. In `pandas`, `dropna()` does it explicitly, and many model functions do it silently. Either way, an assumption about the mechanism has been made on your behalf. Lesson 2.4 returns to this.
+
+**5. Missing data and weights**
+
+ESS weights adjust for unit non-response: people who did not take part at all. They do not adjust for item non-response. When you drop cases with a missing item and keep the original weights, the weighted sample no longer matches the population margins the weights were built to reproduce. For small amounts of missingness the effect is minor. For items such as income, where a large share may be missing, it is not, and you should say so.
+
+**6. A documentation template**
+
+Record one entry per analysis variable. An entry of this kind is expected in the module assignment.
+
+> **Variable:** `hinctnta` (household income decile).
+> **Missing:** 18.4% in total. Refusal 12.1%, don't know 5.9%, no answer 0.4%. Not applicable: none.
+> **Pattern:** missing share rises with age (9% under 30, 26% aged 70 and over) and is higher among respondents not in paid work.
+> **Assumed mechanism:** not MCAR. MAR given age and employment status is plausible; MNAR cannot be excluded, since refusal may be related to income itself.
+> **Decision:** the item is kept. Descriptive results are reported for respondents with valid answers, with the missing share stated. The variable is flagged as a candidate for imputation.
+> **Consequence:** estimates involving income are likely to under-represent older respondents.
+
+The figures in this example are illustrative. Yours will come from your own country file.
+
+**7. Summary**
+
+Count missing values by type. Separate "not asked" from "not answered". Test whether missingness is related to observed variables. State the mechanism you assume and why. Report what you did with incomplete cases and what that implies.
+
+## Practice (10 min)
+
+Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
+
+{{< practice m1-l1-3 >}}
+
+## Lab M1L3 — Country Data Profile, First Draft (50 min)
+
+{{< notebook notebooks/m1/M1L3.ipynb >}}
+
+**Research problem.** You are preparing a short data profile of one ESS country for colleagues who will analyse political trust there. They need to know who is in the sample, what is missing and why, and how far weighting changes the basic distributions. This notebook is the **prototype of the module assignment** at the end of the module.
+
+**Data.** `ess_clean_step1.parquet` from Lab M1L2 (if you did not complete that lab, the catch-up notebook described in the Data Annex rebuilds this file from your own ESS download). **Libraries:** `pandas`, `numpy`, `missingno`, `seaborn`, `ydata-profiling` (optional). **Runtime:** CPU.
+
+### Tasks
+
+1. Select one country and describe the achieved sample: number of respondents, gender, and age-group distribution, unweighted.
+2. Tabulate missing values for six analysis variables by type, using the flag columns.
+3. Plot the missingness matrix and state in one sentence whether gaps co-occur.
+4. Test whether missingness on one variable is related to age group.
+5. Compute the distribution of `stfdem` unweighted and weighted with `anweight`, side by side.
+6. Write the documentation entry for one variable, following the template in Reading R1.3.
+
+**Completion check.** The notebook contains the missing-by-type table, the weighted and unweighted comparison with a written explanation, and one complete documentation entry; it passes *Restart and run all*.
+
+<details class="answer-key">
+<summary>Answer key (open after you have tried the tasks)</summary>
+
+- Task 2: each row sums to the total missing share for the variable. Attitude items typically show more "don't know" than refusal; exact figures depend on the country.
+- Task 4: `c['trstplt'].isna()`. If the missing share differs between age groups by more than a few percentage points, state that MCAR is not credible.
+- Task 5: `weighted_pct(c, 'stfdem', 'anweight')`. Differences of a fraction of a percentage point to a few points per category are usual. The note should link the direction of the difference to the over- or under-representation of a group, which can be checked by repeating the comparison for education.
+- Task 6: the entry follows the six-part template (variable, missing, pattern, assumed mechanism, decision, consequence) and distinguishes types of missingness.
+
+</details>

@@ -1,0 +1,17 @@
+<script>
+// Replaces a video link with the embedded player only after a click.
+// Without JavaScript, the link opens the player in the same tab.
+document.querySelectorAll('.video-facade').forEach(function (box) {
+  var link = box.querySelector('a');
+  if (!link) return;
+  link.addEventListener('click', function (event) {
+    event.preventDefault();
+    var frame = document.createElement('iframe');
+    frame.src = box.dataset.embed;
+    frame.title = 'Video: ' + box.dataset.title;
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+    frame.allowFullscreen = true;
+    box.replaceChildren(frame);
+  });
+});
+</script>

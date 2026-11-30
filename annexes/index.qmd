@@ -1,0 +1,12 @@
+---
+title: "Annexes"
+---
+
+The annexes hold information that changes faster than the videos can be re-recorded: the ESS round used in the course, library versions, AI models, and documentation standards. Each entry carries the date on which it was last verified. Videos and readings refer to the annexes instead of naming versions.
+
+| Annex | Contents | Review cycle |
+|---|---|---|
+| [Data Annex](data-annex.qmd) | The ESS round used in the course, files and variables for each lab, reference values for replication, known differences between rounds | every 6 months |
+| [Library Versions](library-versions.qmd) | Python library versions checked in Colab, Binder, and a local installation; known incompatibilities | every 3 months |
+| [Model Registry](model-registry.qmd) | Recommended open-weights models with hardware requirements, free hosted endpoints, date of verification | every 3 months |
+| [AI Documentation Card](ai-documentation-card.qmd) | The template for documenting the use of AI, with the current state of publication guidelines | every 12 months |

@@ -1,0 +1,16 @@
+_site/
+.quarto/
+/.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# ESS data must never enter the repository (CLAUDE.md O4)
+*.sav
+*.dta
+*.por
+data/raw/
+data/clean/
+ESS*.csv
+ESS*.zip
+
+/.quarto/

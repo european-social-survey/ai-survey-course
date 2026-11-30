@@ -1,0 +1,225 @@
+---
+title: "Lesson 1.5 — Visualising Survey Data"
+module: 1
+lesson: "1.5"
+time-minutes: 98
+objectives:
+  - "Construct a publication-quality chart that meets accessibility requirements and displays the uncertainty of estimates correctly"
+---
+
+::: {.callout-note appearance="simple"}
+## Learning objectives · Estimated time: 1 h 38 min
+
+- **Construct** a publication-quality chart that meets accessibility requirements and displays the uncertainty of estimates correctly
+:::
+
+## Videos
+
+### Video 1.5.1 — Principles before Packages (4 min)
+
+{{< lecture m1-1-5-1 >}}
+
+#### Check your understanding
+
+You want readers to compare the distribution of answers on a five-point agreement scale across six countries. Which form serves this comparison?
+
+- **A.** Six pie charts.
+- **B.** One stacked bar per country, aligned on a common baseline at the scale midpoint.
+- **C.** A table of thirty percentages.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. Readers would have to compare angles across separate charts, and the order of categories is not visible.
+- **B.** Correct. Order is preserved and the balance of agreement and disagreement can be read across countries.
+- **C.** Incorrect as a chart choice. A table is precise but does not make the pattern visible.
+
+</details>
+
+### Video 1.5.2 — Chart Types for Survey Research (5 min)
+
+{{< lecture m1-1-5-2 >}}
+
+#### Check your understanding
+
+A country did not take part in one ESS round. How should its trend line be drawn?
+
+- **A.** As a continuous line through the neighbouring rounds.
+- **B.** With a visible break at the missing round.
+- **C.** With the missing round filled by the average of its neighbours.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. The line would imply a value that was never measured.
+- **B.** Correct. The reader sees that no measurement exists for that round.
+- **C.** Incorrect. That is an imputed value presented as an observation.
+
+</details>
+
+### Video 1.5.3 — Uncertainty, Print, and Accessibility (4 min)
+
+{{< lecture m1-1-5-3 >}}
+
+#### Check your understanding
+
+Two countries' 95% confidence intervals for mean trust overlap slightly. What can you conclude?
+
+- **A.** The two means are not significantly different.
+- **B.** Nothing definite about the difference; it has to be tested directly.
+- **C.** The two populations have the same mean.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. Intervals can overlap while a direct test of the difference is significant.
+- **B.** Correct. Non-overlap implies a significant difference, but overlap does not imply its absence.
+- **C.** Incorrect. Failing to detect a difference is not evidence of equality.
+
+</details>
+
+## Reading R1.5 — The Course Style Sheet for Figures (15 min)
+
+**What the style sheet is for**
+
+A style sheet fixes the decisions that should not vary from chart to chart: fonts, sizes, colours, line weights. You load it once, and every figure in the course starts from a state that is legible, consistent, and accessible. This reading explains each decision, so that you can depart from it knowingly when a figure requires it.
+
+**1. Loading the style**
+
+```python
+import matplotlib.pyplot as plt
+
+COURSE_STYLE = {
+    'figure.figsize': (7, 4.5),            # inches; fits a single journal column and a half
+    'figure.dpi': 110,                     # on-screen rendering
+    'savefig.dpi': 300,                    # print resolution
+    'savefig.bbox': 'tight',
+    'font.size': 10,
+    'axes.titlesize': 11,
+    'axes.titleweight': 'bold',
+    'axes.titlelocation': 'left',
+    'axes.labelsize': 10,
+    'xtick.labelsize': 9,
+    'ytick.labelsize': 9,
+    'legend.fontsize': 9,
+    'legend.frameon': False,
+    'axes.spines.top': False,
+    'axes.spines.right': False,
+    'axes.grid': True,
+    'axes.grid.axis': 'x',
+    'grid.color': '#D9D9D9',
+    'grid.linewidth': 0.6,
+    'lines.linewidth': 1.8,
+    'lines.markersize': 6,
+}
+plt.rcParams.update(COURSE_STYLE)
+
+# Okabe-Ito palette: distinguishable under the common forms of colour-vision deficiency
+PALETTE = ['#0072B2', '#E69F00', '#009E73', '#D55E00', '#CC79A7', '#56B4E9', '#F0E442', '#000000']
+MARKERS = ['o', 's', '^', 'D', 'v', 'P', 'X', '*']
+LINESTYLES = ['-', '--', '-.', ':']
+```
+
+**2. Why these choices**
+
+| Decision | Reason |
+|---|---|
+| Fixed figure size in inches | Font sizes are meaningful only relative to the final printed width. Design at the size at which the figure will appear. |
+| Title on the left, bold | Readers of left-to-right scripts start there. The title states the finding, not the variable name. |
+| No top or right spine; light grid on one axis | Lines that carry no data compete with lines that do. |
+| Okabe–Ito palette | Its colours remain distinguishable for readers with red-green colour-vision deficiency. |
+| Markers and line styles defined alongside colours | Information must never be carried by colour alone. Pair each colour with a shape or a line style, or label series directly. |
+| 300 dpi on save | The usual minimum for print. Prefer vector formats (PDF, SVG) when the publisher accepts them. |
+
+**3. Diverging palettes for ordered scales**
+
+For a five-category ordered scale, use two hues that darken towards the extremes and a neutral grey in the middle:
+
+```python
+DIVERGING_5 = ['#D55E00', '#F2B48C', '#BFBFBF', '#8DBFE0', '#0072B2']
+```
+
+Check the result in greyscale. The two extremes will have similar darkness, which is correct for a diverging scale; the side of the baseline, not the shade, tells the reader the direction.
+
+**4. A caption that stands alone**
+
+A figure should be understandable without the surrounding text. Use this template:
+
+> **Figure N. [The finding in one sentence.]** [What is plotted: statistic, variable with its scale, population.] [Weight used.] [What the intervals are.] Source: European Social Survey, [round and edition as cited in the Data Annex]; own calculations.
+
+Example of the first two elements: "**Figure 2. Mean trust in politicians differs little among the four countries.** Weighted means of `trstplt` (0 'no trust at all' to 10 'complete trust'), residents aged 15 and over. Analysis weight `anweight`. Bars show design-based 95% confidence intervals."
+
+**5. Alternative text**
+
+Alternative text is read aloud by screen readers in place of the image. It differs from a caption: it has to convey what a sighted reader would see. State the chart type, what is compared, and the main pattern, with two or three key values. For example: "Dot plot with confidence intervals of mean trust in politicians in four countries. Means range from 3.1 to 4.0 on a 0–10 scale. The intervals of the two middle countries overlap."
+
+In a notebook, put the alternative text in the Markdown cell directly below the figure, introduced by "Alt text:".
+
+**6. The greyscale test**
+
+```python
+from PIL import Image
+
+def greyscale_check(path):
+    """Display a saved figure converted to greyscale."""
+    return Image.open(path).convert('L')
+```
+
+Save the figure, run the check, and ask whether every series can still be told apart and every label read. If two series merge, add a marker, a line style, or a direct label.
+
+**7. Accessibility checklist for figures**
+
+This checklist is used in the peer-review rubric of this module.
+
+- [ ] The chart type fits the scale of the variable and the comparison intended.
+- [ ] Estimates are shown with confidence intervals, and the caption says what the intervals are.
+- [ ] No information is carried by colour alone.
+- [ ] Colours come from a colour-blind-safe palette.
+- [ ] The figure is readable after conversion to greyscale.
+- [ ] Text in the figure is no smaller than 8 points at final size, with contrast of at least 4.5:1 against the background.
+- [ ] Axes are labelled with the variable's meaning and scale, not only its name.
+- [ ] Categories are sorted in an informative order.
+- [ ] The caption states the finding, the statistic, the weight, and the source.
+- [ ] Alternative text is provided.
+
+**8. When to depart from the style sheet**
+
+A journal's house style overrides it. A figure with many panels may need smaller fonts and a larger canvas. A chart for a slide needs larger text and fewer elements than one for print. The requirements that do not change are the last seven items of the checklist.
+
+## Practice (10 min)
+
+Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
+
+{{< practice m1-l1-5 >}}
+
+## Lab M1L5 — Trust in Politicians in Central Europe (60 min)
+
+{{< notebook notebooks/m1/M1L5.ipynb >}}
+
+**Research problem.** How is trust in politicians distributed in the countries of your extract, how do the country means compare once uncertainty is shown, and how has the level changed across ESS rounds in two of them?
+
+**Data.** `ess_clean.parquet` from Lab M1L4 (if you did not complete that lab, the catch-up notebook described in the Data Annex rebuilds this file from your own ESS download); a small cumulative extract for the trend chart (one variable, two countries, all available rounds), which you download from the ESS Data Portal following the Data Annex. **Libraries:** `matplotlib`, `seaborn`, `pandas`, `samplics` (through a supplied helper). **Runtime:** CPU.
+
+### Tasks
+
+1. Load the course style sheet.
+2. Chart 1: a diverging stacked bar of `trstplt` collapsed into five bands, one bar per country, weighted.
+3. Chart 2: country means of `trstplt` with design-based 95% confidence intervals, sorted by the mean.
+4. Chart 3: the trend of mean `trstplt` across rounds for two countries, with a second visual channel besides colour and a break where a round is missing.
+5. Run the greyscale check on each saved figure.
+6. Write a caption and alternative text for each figure, using the templates in Reading R1.5.
+
+**Limits to state in the notebook.** The trend chart uses weighted means without intervals for simplicity; a difference between two rounds should not be interpreted as change without a test. If `psu` or `stratum` are not in your file, follow the Data Annex to add them before running the helper.
+
+**Completion check.** Three saved figures, each with a caption and alternative text, each passing the greyscale check; the notebook passes *Restart and run all*.
+
+<details class="answer-key">
+<summary>Answer key (open after you have tried the tasks)</summary>
+
+- Task 2: each row of `pct` sums to 100; the bars are centred so that the band "5" straddles zero. A suitable title states the finding, for example "In all three countries more respondents place their trust below the midpoint than above it" (wording depends on your data).
+- Task 3: `sort_values('mean')`. The helper returns one row per country; intervals are typically about ±0.1 to ±0.2 scale points. If two intervals overlap, the caption must not describe the countries as ranked.
+- Task 4: `linestyle=LINESTYLES[i]`. Because the index was reindexed to all rounds, Matplotlib leaves a gap where a value is `NaN`; no line crosses a missing round.
+- Task 5: in greyscale, the two trend lines remain distinguishable by marker and line style; the diverging bars remain readable by position relative to zero.
+- Task 6: each caption has the four elements (finding, what is plotted, weight, source); each alternative text names the chart type, the comparison, and two or three values.
+
+</details>

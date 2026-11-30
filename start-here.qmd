@@ -1,0 +1,39 @@
+---
+title: "Start here"
+---
+
+## How the course works
+
+The course is self-paced and has no teacher, no cohort, and no deadlines. Each lesson is one page, in a fixed order:
+
+1. **Learning objectives** and the estimated time.
+2. **Videos** of 4 to 8 minutes, each followed by a *Check your understanding* question. The answer and the feedback on every option are hidden until you open them.
+3. **Reading**: the written reference for the lesson. Code and tables live here, not in the videos, so that they can be updated.
+4. **Practice**: ungraded questions with feedback.
+5. **Lab**: a Python notebook with a research problem, tasks, and an answer key that you open after trying.
+
+Each module ends with an assignment (the capstone project in Module 3). On this website you assess your own work against the published rubric and compare it with an exemplar. A certified version, with assessed quizzes and review by other participants, may be offered separately; see the [About](about.qmd) page.
+
+## Choose a working environment
+
+Every notebook runs in three environments. Choose one in [Setup](setup/index.qmd):
+
+| Environment | Account needed | Best for |
+|---|---|---|
+| Google Colab | a free Google account | most participants; the reference environment used in the videos |
+| Binder (GESIS Notebooks) | none | participants who cannot or do not want to use Google services |
+| Local installation | none | participants who work on their own computer, or whose institution requires it |
+
+## Two rules of this course
+
+**Weights are not optional.** Every figure presented as a population estimate is weighted. Unweighted results appear only to show the difference.
+
+**ESS microdata do not leave your working environment.** Individual-level ESS records are not sent to external AI services. Sending individual-level records to a third-party service is a transfer of data to a third party. Aggregated results, metadata, and synthetic data may be sent. The rule is introduced in Lesson 1.2 and applies to every AI exercise in Module 3.
+
+## Data
+
+You download ESS data yourself from the ESS Data Portal; [Setup: ESS data](setup/ess-data.qmd) explains how. The course repository does not contain ESS microdata. It contains synthetic files with the structure of ESS data (variable names, missing-value codes, weights), used for automated testing and for the first steps in Lesson 1.1. Results computed on synthetic files have no substantive meaning.
+
+## Suggested pace
+
+About 6 hours per week gives a pace of 5 to 6 weeks for the whole course. This is indicative only. Module 1 Part A (Lessons 1.1 to 1.3) is the onboarding: if you already work in Python, skim it, but do the Lesson 1.2 lab, which builds the data file used later.

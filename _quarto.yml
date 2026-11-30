@@ -1,0 +1,99 @@
+# Shared configuration (Quarto book). Everything that depends on the owner of the repository
+# (addresses, account names, release tag) lives in the profiles:
+#   _quarto-dev.yml  working organisation (default)
+#   _quarto-ess.yml  ESS accounts (QUARTO_PROFILE=ess quarto render)
+project:
+  type: book
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "!media/"
+    - "!notebooks/"
+    - "!assessment/"
+    - "!README.md"
+    - "!MAINTAINERS.md"
+    - "!CHANGELOG.md"
+
+profile:
+  default: dev
+
+book:
+  title: "Quantitative Analysis of Survey Data in Python"
+  subtitle: "An Introduction with AI Assistance and European Social Survey Data"
+  description: "An open, self-paced introduction to the quantitative analysis of survey data in Python, with AI assistance under the researcher's supervision and with data from the European Social Survey."
+  # Cover disabled until the image exists (prompt: index.qmd, block [COVER]).
+  # cover-image: assets/images/cover.png
+  search: true
+  reader-mode: true
+  repo-actions: [issue]
+  sidebar:
+    style: docked
+    collapse-level: 1
+    border: true
+  page-footer:
+    left: "European Social Survey ERIC · open course · working version"
+    right:
+      - text: "Licence and citation"
+        href: about.qmd
+  chapters:
+    - index.qmd
+    - start-here.qmd
+    - part: setup/index.qmd
+      chapters:
+        - setup/colab.qmd
+        - setup/binder.qmd
+        - setup/local.qmd
+        - setup/ess-data.qmd
+    - part: modules/m1/index.qmd
+      chapters:
+        - modules/m1/l1-1.qmd
+        - modules/m1/l1-2.qmd
+        - modules/m1/l1-3.qmd
+        - modules/m1/l1-4.qmd
+        - modules/m1/l1-5.qmd
+        - modules/m1/l1-6.qmd
+        - modules/m1/assignment.qmd
+    - part: modules/m2/index.qmd
+      chapters:
+        - modules/m2/l2-1.qmd
+        - modules/m2/l2-2.qmd
+        - modules/m2/l2-3.qmd
+        - modules/m2/l2-4.qmd
+        - modules/m2/assignment.qmd
+    - part: modules/m3/index.qmd
+      chapters:
+        - modules/m3/l3-1.qmd
+        - modules/m3/l3-2.qmd
+        - modules/m3/l3-3.qmd
+        - modules/m3/l3-4.qmd
+        - modules/m3/l3-5.qmd
+        - modules/m3/capstone.qmd
+    # Annexes are a part, not book appendices: appendices would be relabelled
+    # "Appendix A — …", while lessons refer to them as the Data Annex, Model Registry, etc.
+    - part: annexes/index.qmd
+      chapters:
+        - annexes/data-annex.qmd
+        - annexes/library-versions.qmd
+        - annexes/model-registry.qmd
+        - annexes/ai-documentation-card.qmd
+    - about.qmd
+
+
+format:
+  html:
+    # Book layout and "japandi" palette as in the author's other Quarto books;
+    # course-specific rules (placeholders, details blocks, video facade) in course.scss.
+    # No dark mode, to keep one matte palette that is checked for contrast.
+    theme: [litera, assets/course.scss, assets/japandi.scss]
+    toc: true
+    toc-depth: 3
+    toc-title: "On this page"
+    number-sections: false
+    smooth-scroll: true
+    code-overflow: wrap
+    mainfont: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    monofont: "JetBrains Mono, 'Fira Code', 'SF Mono', Consolas, monospace"
+    code-copy: true
+    lang: en
+    link-external-newwindow: false
+    include-after-body: assets/video-facade.html

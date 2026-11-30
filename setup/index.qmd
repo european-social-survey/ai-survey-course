@@ -1,0 +1,17 @@
+---
+title: "Setup"
+---
+
+Choose one environment. All course notebooks run in each of them with the same code; only the first cell, which sets the storage paths, differs.
+
+- [Google Colab](colab.qmd): free Google account; the reference environment.
+- [Binder (GESIS Notebooks)](binder.qmd): no account; sessions are temporary.
+- [Local installation](local.qmd): no account; Python on your own computer.
+
+Then download the data: [ESS data](ess-data.qmd).
+
+The library versions for which the notebooks have been checked are listed in the [Library Versions annex](../annexes/library-versions.qmd).
+
+## Which environment for Module 3
+
+The AI exercises in Module 3 have three paths: (A) an open-weights model run locally, which needs a GPU; (B) a free hosted endpoint, which needs an account with that service; (C) saved model outputs supplied with the course, which need neither. Colab can offer a free GPU for Path A. Binder and most local installations have no GPU, so use Path C (or B) there. Path C gives full value and full marks.

@@ -1,0 +1,205 @@
+---
+title: "Lesson 3.3 — NLP for Survey Research: Coding Open-Ended Responses"
+module: 3
+lesson: "3.3"
+time-minutes: 82
+objectives:
+  - "Code open-ended responses with NLP methods and zero-shot classification, and validate the result with an intercoder agreement measure on a hand-coded subsample"
+---
+
+::: {.callout-note appearance="simple"}
+## Learning objectives · Estimated time: 1 h 22 min
+
+- **Code** open-ended responses with NLP methods and zero-shot classification, and **validate** the result with an intercoder agreement measure on a hand-coded subsample
+:::
+
+## Videos
+
+### Video 3.3.1 — Open-Ended Questions: Value and Cost (4 min)
+
+{{< lecture m3-3-3-1 >}}
+
+#### Check your understanding
+
+What must be shown before automated coding of open-ended answers is used in an analysis?
+
+- **A.** That the model is recent and large.
+- **B.** That its codes agree with human coding of a subsample, to a stated standard.
+- **C.** That it assigned a category to every answer.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. Properties of the model are not evidence about its coding of your material.
+- **B.** Correct. Agreement on hand-coded cases is the evidence.
+- **C.** Incorrect. Assigning a code to everything, including uncodable answers, is a warning sign.
+
+</details>
+
+### Video 3.3.2 — From Word Counts to Topic Models (5 min)
+
+{{< lecture m3-3-3-2 >}}
+
+#### Check your understanding
+
+Why does LDA tend to perform poorly on open-ended survey answers?
+
+- **A.** Because survey answers contain spelling errors.
+- **B.** Because the answers are very short, so each contains too few words to estimate a mixture of topics.
+- **C.** Because LDA requires a predefined coding frame.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect as the main reason. Spelling affects all word-based methods; it is not specific to LDA.
+- **B.** Correct. The model relies on word co-occurrence within documents, and short answers offer little.
+- **C.** Incorrect. LDA is unsupervised; it has no coding frame at all.
+
+</details>
+
+### Video 3.3.3 — Embeddings and Zero-Shot Coding (5 min)
+
+{{< lecture m3-3-3-3 >}}
+
+#### Check your understanding
+
+A zero-shot prompt lists five substantive categories and nothing else. What is the likely consequence?
+
+- **A.** Uncodable answers are skipped.
+- **B.** Vague, off-topic, or "don't know" answers are forced into one of the five categories, inflating some of them.
+- **C.** The model refuses to classify.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. The model returns a category for every answer it is given.
+- **B.** Correct. A residual category, with a definition, is part of a coding frame.
+- **C.** Incorrect. It will classify; the issue is that it has no legitimate place for answers that do not fit.
+
+</details>
+
+### Video 3.3.4 — Multilingual Pitfalls and Intercoder Validation (5 min)
+
+{{< lecture m3-3-3-4 >}}
+
+#### Check your understanding
+
+Automated coding agrees with human coding at alpha = 0.84 for answers in language X and 0.61 for answers in language Y. What follows for a comparison of category shares between the two countries?
+
+- **A.** The comparison is valid, because the average alpha is above 0.70.
+- **B.** Differences between the countries may reflect unequal coding quality; the comparison is not supported without improving or replacing the coding for language Y.
+- **C.** The comparison is valid if the same prompt was used in both.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. Averaging hides exactly the asymmetry that threatens the comparison.
+- **B.** Correct. Coding error that differs by language is confounded with country.
+- **C.** Incorrect. The same prompt does not imply the same accuracy across languages.
+
+</details>
+
+## Reading R3.3 — Validating Automated Coding: Agreement Measures in Practice (10 min)
+
+**The principle**
+
+An automated coder is assessed as any coder is: by comparing its codes with independent codes for the same material. This reading explains the two standard coefficients, how to design the validation subsample, and what to do with the result.
+
+**1. Why percentage agreement is not enough**
+
+Two coders who assign categories at random will agree some of the time. When one category is very common, they will agree often. If 70% of answers concern the economy, a coder who labels everything "economy" agrees with a careful coder 70% of the time. Chance-corrected coefficients ask how much better the observed agreement is than the agreement expected from the category frequencies alone.
+
+**2. Two coefficients**
+
+| | Cohen's kappa | Krippendorff's alpha |
+|---|---|---|
+| Coders | Two | Two or more |
+| Missing codes | Not handled; cases need both codes | Handled |
+| Measurement level | Nominal (weighted versions exist for ordinal) | Nominal, ordinal, interval, ratio |
+| Chance model | Each coder's own category frequencies | Pooled category frequencies |
+| Use in this course | Reported as a cross-check | The default |
+
+Both equal 1 for perfect agreement and 0 for agreement at chance level; negative values indicate systematic disagreement.
+
+```python
+import numpy as np
+import krippendorff
+from sklearn.metrics import cohen_kappa_score
+
+# Rows are coders, columns are answers; np.nan marks an answer a coder did not code
+alpha = krippendorff.alpha(reliability_data=[human_codes, model_codes],
+                           level_of_measurement='nominal')
+kappa = cohen_kappa_score(human_codes, model_codes)
+```
+
+**3. Reading the value**
+
+Conventions for alpha in content analysis treat values of about 0.80 and above as adequate for drawing conclusions and values between about 0.67 and 0.80 as acceptable for tentative conclusions only. Below that, the coded variable is not a sound basis for inference. These are conventions. The level you need depends on what rests on the codes: a rare category whose share you want to compare between countries needs higher agreement than a broad description of themes.
+
+Report the coefficient with a confidence interval where possible (a bootstrap over answers is sufficient), because a subsample of 200 leaves real uncertainty about the value.
+
+**4. Designing the validation subsample**
+
+- **Random selection** from the answers to be coded, so that the subsample represents them. A convenience selection of clear cases overstates agreement.
+- **Stratified by language** in multilingual data, with enough answers per language to estimate agreement separately.
+- **Size.** As orientation, 200 to 300 answers overall, and no fewer than about 100 per language for which a separate coefficient is reported. Rare categories need more.
+- **Independent human coding.** The human coder does not see the model's codes. Two human coders are better than one: their agreement with each other is the benchmark that the model can reasonably be held to.
+- **Fixed before tuning.** If you revise the prompt after seeing disagreements, the subsample used for revision no longer gives an unbiased estimate. Keep a second subsample for the final check.
+
+**5. Beyond the single number**
+
+Cross-tabulate human codes against model codes. The confusion table shows which categories are mixed up, which is what you need to revise the coding frame or the prompt. Two patterns deserve particular attention: answers that humans coded as uncodable and the model assigned to a substantive category; and one category that absorbs a disproportionate share of disagreements.
+
+**6. The multilingual problem and why translation procedures do not solve it**
+
+The ESS questionnaire is translated with the TRAPD team procedure, which aims at equivalent questions. That procedure concerns the questions. It does nothing for the answers: respondents write in their own language, and those answers reach the model untranslated. Models perform unequally across languages, generally better on languages with more training material. Coding accuracy can therefore differ between countries even when the questionnaire is equivalent, and that difference enters any cross-country comparison of coded shares.
+
+Three practices follow. Validate by language and report each coefficient. If agreement differs clearly between languages, do not compare the coded shares across those countries. And do not machine-translate answers into one language without validating the result in the same way, since translation adds its own language-dependent error.
+
+**7. Data protection**
+
+Open-ended answers are individual-level data and may contain identifying details. Under the course rule they are coded with a local model or not sent anywhere. The lab uses a synthetic set of answers for this reason, so that every path, including the hosted one, can be used.
+
+**8. A reporting template**
+
+> "Open-ended answers (n = …) were coded into [k] categories by a language model ([model and version], temperature 0) using the coding frame in Appendix C. A random subsample of [n] answers, stratified by language, was coded independently by [one/two] human coder[s]. Agreement between the model and human coding was alpha = … (95% CI …) overall; … for [language 1] and … for [language 2]. [Agreement between the two human coders was ….] The categories most often confused were …. [Consequence for the analysis.]"
+
+## Practice (8 min)
+
+Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
+
+{{< practice m3-l3-3 >}}
+
+## Lab M3L3 — Two Ways to Code Open-Ended Answers (45 min)
+
+{{< notebook notebooks/m3/M3L3.ipynb >}}
+
+**Research problem.** Can answers to "What is the most important problem facing the country?" be coded automatically to a standard you would accept in a publication? You will code the same answers by topic discovery and by zero-shot classification, and measure each against reference coding.
+
+**Data.** A synthetic set of open-ended answers in two languages with reference codes (`open_ended_synthetic.csv`), supplied with the course. The set is synthetic so that no individual-level survey data leave your environment on any path; this is the data rule of Lesson 1.2 applied. **Libraries:** `bertopic`, `sentence-transformers`, `krippendorff`, `scikit-learn`, `pandas`. **Runtime:** CPU is sufficient for the embedding step on this set; GPU for the zero-shot step on Path A.
+
+### Tasks
+
+1. Inspect the answers and the five-category coding frame (economy and cost of living; health and social services; migration; governance and corruption; other or uncodable).
+2. Method (a): fit a topic model on the answers. Read the topics and map each to one of the five categories, or to none.
+3. Method (b): write the zero-shot prompt with definitions and boundary rules; obtain codes (A, B) or load them (C).
+4. Compute Krippendorff's alpha against the reference codes for each method, overall and by language.
+5. Build the confusion table for method (b) and name the two most confused categories.
+6. Write a note of five sentences: at what level of agreement would you use automated coding in a publication, and does either method reach it here?
+
+**Path notes.** The embedding step runs locally on every path. On Path B only the synthetic answers are sent. On Path C the zero-shot codes are loaded with the prompt that produced them and the generation date.
+
+**Limits to state in the notebook.** The answers are synthetic, so agreement here says nothing about real ESS material. The reference coding is a single coding supplied by the course; with real data, agreement between two human coders would be measured first.
+
+**Completion check.** Topic-to-category mapping, the zero-shot prompt with definitions, agreement for both methods overall and by language, the confusion table, the note, and an updated documentation card.
+
+<details class="answer-key">
+<summary>Answer key (open after you have tried the tasks)</summary>
+
+- Task 2: topics are mapped by reading their top words and a sample of answers. Answers assigned to the outlier topic (−1) and topics that fit no category go to category 5. Agreement for this method depends on how cleanly the discovered topics match the coding frame, and is generally the lower of the two.
+- Task 3: an adequate prompt defines each category in one sentence and states at least two boundary rules (for example, "prices and wages are category 1 even when the government is blamed"; "answers such as 'everything', 'nothing', 'don't know' are category 5").
+- Task 4: `level_of_measurement='nominal'`. On Path C, the supplied zero-shot codes give a higher alpha in one language than in the other; the difference is built into the exercise and is the point of Task 6. Exact values are given in the solved notebook.
+- Task 5: the confusion table typically shows category 5 under-used by the model and confusion between categories 1 and 4 for answers that blame the government for economic conditions.
+- Task 6: an acceptable note states a threshold with a reason, reports agreement by language, and concludes that a cross-language comparison of category shares is not supported if agreement differs clearly between the languages, even when the overall coefficient looks adequate.
+
+</details>

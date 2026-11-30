@@ -1,0 +1,71 @@
+/*-- scss:defaults --*/
+// "Japandi" palette, as in the author's other Quarto books (course-ai-research):
+// warm, matte, calm. Adapted for WCAG 2.1 AA: every text colour below has a
+// contrast of at least 4.5:1 on its background (checked 2026-11-30).
+// Replace with the ESS visual identity when it is supplied (production task 0.6).
+$cream:      #F1ECE3;   // page background
+$ink:        #26211C;   // text, 13.6:1 on cream
+$sage:       #8A9A82;   // accent (borders only, never text)
+$slate:      #6B7B8C;   // accent (borders only, never text)
+$slate-dark: #4E5D6B;   // links, 5.8:1 on cream
+$muted:      #5C6670;   // secondary text, 5.0:1 on cream
+$warm:       #B08A6A;   // accent for "important" callouts (border only)
+$surface:    #EAE3D6;   // sidebar, code blocks
+$line:       #DDD4C6;   // thin rules and borders
+
+$primary:              $slate-dark;
+$body-bg:              $cream;
+$body-color:           $ink;
+$link-color:           $slate-dark;
+$link-hover-color:     #3B4752;
+$text-muted:           $muted;
+$headings-color:       $ink;
+$headings-font-weight: 500;
+$h2-font-size:         1.6rem;
+$border-color:         $line;
+$table-border-color:   $line;
+$code-color:           #5E5246;   // 5.8:1 on the inline-code background
+$light:                $surface;
+
+/*-- scss:rules --*/
+// Matte: no gradients, no hard shadows, no vignettes.
+body { background-color: $cream; }
+
+.sidebar, .sidebar-navigation, nav.sidebar {
+  background-color: $surface !important;
+  box-shadow: none !important;
+}
+.card, .sidebar { box-shadow: none !important; }
+
+h1, h2, h3, h4, h5, h6 { text-shadow: none; }
+
+div.sourceCode, pre.sourceCode {
+  background-color: $surface;
+  border: 1px solid $line;
+  border-radius: .375rem;
+}
+code:not(.sourceCode) {
+  background-color: #E8E1D3;
+  color: #5E5246;
+  padding: .1em .35em;
+  border-radius: .25rem;
+}
+
+blockquote {
+  border-left: 3px solid $sage;
+  color: #4A443D;
+}
+
+.callout { border-radius: .4rem; }
+.callout.callout-style-default > .callout-header { background-color: $surface; }
+.callout-note      { border-left-color: $slate; }
+.callout-tip       { border-left-color: $sage; }
+.callout-important { border-left-color: $warm; }
+.callout-warning   { border-left-color: #C2A86A; }
+
+// Course blocks on the cream background.
+.course-placeholder { background: $surface; border-left-color: $slate; }
+details.cyu, details.answer-key, details.transcript { border-color: $line; background: #F6F2EB; }
+
+table { border-color: $line; }
+a { text-decoration-thickness: 1px; }

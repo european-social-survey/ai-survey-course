@@ -1,0 +1,188 @@
+---
+title: "Lesson 3.5 — Synthetic Respondents and LLM-Based Simulation"
+module: 3
+lesson: "3.5"
+time-minutes: 71
+objectives:
+  - "Assess the fidelity of synthetic respondents against real data, in distribution and in variance, and formulate a justified position on their use in research"
+---
+
+::: {.callout-note appearance="simple"}
+## Learning objectives · Estimated time: 1 h 11 min
+
+- **Assess** the fidelity of synthetic respondents against real data, in distribution and in variance, and **formulate** a justified position on their use in research
+:::
+
+## Videos
+
+### Video 3.5.1 — Silicon Samples: the Idea and the Evidence (5 min)
+
+{{< lecture m3-3-5-1 >}}
+
+#### Check your understanding
+
+Validation studies often find that synthetic answers have a mean close to the real one and a much smaller variance. What does the smaller variance indicate?
+
+- **A.** That real respondents answer carelessly.
+- **B.** That the model returns the typical answer for the described profile and under-represents the diversity within the group.
+- **C.** That the synthetic sample is more reliable.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. Real dispersion reflects real differences between people.
+- **B.** Correct. A matching mean with compressed variance is the signature of answers centred on a stereotype.
+- **C.** Incorrect. Lower variance here is a distortion of the distribution, not a gain in precision.
+
+</details>
+
+### Video 3.5.2 — Defensible Uses (4 min)
+
+{{< lecture m3-3-5-2 >}}
+
+#### Check your understanding
+
+Which use of synthetic respondents is defensible under the course principle?
+
+- **A.** Estimating support for a policy in a country where no survey is available.
+- **B.** Detecting ambiguous wording in a draft question before a pretest with real respondents.
+- **C.** Adding synthetic cases to a small subgroup to increase statistical power.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. That is a claim about a population resting on simulated answers.
+- **B.** Correct. The simulation tests an instrument and is followed by a real check.
+- **C.** Incorrect. The added cases carry no information about the subgroup beyond the model's assumptions about it.
+
+</details>
+
+### Video 3.5.3 — Where Simulation Ends (4 min)
+
+{{< lecture m3-3-5-3 >}}
+
+#### Check your understanding
+
+A synthetic sample reproduces the association a researcher predicted. Why is this weak evidence for the prediction?
+
+- **A.** Because the synthetic sample was too small.
+- **B.** Because the persona descriptions and the model's training text already encode the expected association, so the result is not independent of the expectation.
+- **C.** Because associations cannot be studied with survey questions.
+
+<details class="cyu">
+<summary>Show answer and feedback</summary>
+
+- **A.** Incorrect. Size is not the issue; more synthetic cases would repeat the same pattern.
+- **B.** Correct. Evidence has to come from a source that could have contradicted the hypothesis.
+- **C.** Incorrect. They can, with real respondents.
+
+</details>
+
+## Reading R3.5 — Synthetic Respondents: an Annotated Reading Guide (10 min)
+
+**Purpose**
+
+Research on synthetic respondents is recent and moving fast, and its findings depend on which model, population, and questions were studied. This guide does not summarise results that may be outdated by the time you read it. It tells you what kinds of study exist, what each can show, and how to evaluate any validation study you encounter. A dated list of specific publications is maintained in the course annex and reviewed annually.
+
+**1. Four kinds of study**
+
+| Kind of study | Typical claim | What to check |
+|---|---|---|
+| Proposal and first demonstrations | Conditioned model output reproduces known subgroup patterns | Which country, which period, which questions; whether the comparison data could have been in the model's training material |
+| Replication of published findings with synthetic samples | Experimental or survey effects are recovered | Whether effect sizes match or only directions; whether failures to replicate are reported |
+| Systematic validation against survey data | Fidelity varies by subgroup, topic, language, and model version | Whether variances and correlations were compared, not only means |
+| Conceptual and methodological critique | Limits that follow from what a language model is | Whether the argument depends on current model performance or on the nature of the method |
+
+The proposal most often cited for the approach is the 2023 article by Argyle and colleagues that introduced the terms "silicon samples" and "algorithmic fidelity". Read it together with at least one systematic validation study and one critique.
+
+**2. A schema for evaluating a validation study**
+
+Ask these questions in order.
+
+1. **What was compared?** Means or modal answers only, or also variances, full distributions, and correlations between items? A match on means is the weakest form of agreement.
+2. **Against what?** A high-quality probability survey, or a convenience sample? From what year, relative to the model's training data?
+3. **For which population?** One country, usually a large one with abundant text online, or several? Which subgroups were examined separately?
+4. **With which model, version, and settings?** Could the study be repeated today? Were several models or versions compared?
+5. **How was the persona specified?** Which characteristics were given to the model, and could they have implied the answer?
+6. **Was the validation data possibly seen in training?** Published toplines of well-known surveys are part of the public text record.
+7. **What was the result where it mattered?** For small subgroups, for less common languages, for questions with no public discussion.
+8. **What do the authors conclude, and does it follow?** "Promising" for which use?
+
+**3. Regularities reported so far**
+
+Stated cautiously, as patterns that recur across studies and that you can test yourself in the lab:
+
+- **Compressed variance.** Synthetic answers cluster around the typical answer for the profile.
+- **Inflated consistency.** Associations between attitudes, and between demographics and attitudes, are stronger than in real data.
+- **Uneven fidelity.** Deviations from survey benchmarks are larger for smaller subgroups and for countries and languages less represented in training text.
+- **Directional deviation on political items.** On questions of political attitude, synthetic answers have been found to depart from survey benchmarks consistently in one ideological direction. Direction and size differ between models and versions, so the deviation has to be measured for the model actually used; it cannot be assumed, and it cannot be removed by a fixed correction.
+- **Sensitivity to wording and version.** Results change with small changes in the prompt and between versions of a model.
+
+These are measured deviations between two distributions, synthetic and observed. The explanation offered in Lesson 3.5 is that a model reproduces the distribution of texts about groups; that explanation is an interpretation of the regularities, open to revision.
+
+**4. Uses, sorted by what rests on them**
+
+| Use | What rests on the synthetic output | Position of this course |
+|---|---|---|
+| Testing draft question wording | A decision about what to pretest | Defensible; followed by a pretest with respondents |
+| Pretesting experimental materials | A decision about materials | Defensible; followed by a pilot |
+| Test data for a pipeline | Nothing substantive | Defensible |
+| Exploring which hypotheses to test | A choice of hypotheses | Defensible if the hypotheses are then tested on real data |
+| Imputing or augmenting small subgroups | Estimates for those subgroups | Not defensible: the added cases contain the model's assumptions, not information |
+| Estimating a population quantity | A claim about a population | Not defensible |
+
+**5. A template for the methodological note in the lab**
+
+> **Persona.** [Profile given to the model, and where it came from.]
+> **Generation.** [Model, version, settings, number of answers, date; or the supplied file.]
+> **Benchmark.** [Real data: country, segment, weighted n.]
+> **Comparison of location.** [Weighted real mean and synthetic mean, per item.]
+> **Comparison of dispersion.** [Standard deviations; ratio of synthetic to real variance.]
+> **Comparison of distributions.** [Share per answer category; a distance measure; test result with its limitation.]
+> **Comparison of structure.** [Correlations between items, real and synthetic.]
+> **Assessment.** [What this simulation could be used for, what it could not, and why.]
+
+**6. The rule**
+
+Synthetic answers can test a research instrument. They cannot replace data in a claim about a population.
+
+## Practice (8 min)
+
+Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
+
+{{< practice m3-l3-5 >}}
+
+## Lab M3L5 — A Synthetic Persona against Real Data (40 min)
+
+{{< notebook notebooks/m3/M3L5.ipynb >}}
+
+**Research problem.** If a language model is asked to answer social trust questions as a typical member of one of the attitude segments you found in Lesson 2.3, how do its answers compare with those of the real members of that segment?
+
+**Data.** `segments_checkpoint.json` from Lab M2L3 (aggregated segment profiles) and the working ESS dataset with segment membership, used locally for the benchmark. If you did not complete Lab M2L3, the catch-up notebook described in the Data Annex produces both from your own ESS download. Only the aggregated profile is given to the model, on every path. **Libraries:** as in Lab M3L1, plus `scipy`, `matplotlib`, `numpy`, `pandas`. **Runtime:** GPU for Path A only.
+
+### Tasks
+
+1. Choose one segment. Build a persona description from its median profile on the six immigration items and its modal demographic characteristics.
+2. Generate 200 synthetic answers to `ppltrust`, `pplfair`, and `pplhlp` (A, B), or load the supplied set (C).
+3. Compare location: weighted real means against synthetic means, per item.
+4. Compare dispersion: standard deviations and the ratio of synthetic to real variance.
+5. Compare distributions: shares per answer category in a chart, the total variation distance, and a two-sample Kolmogorov–Smirnov test.
+6. Compare structure: correlations among the three items, real and synthetic.
+7. Write the methodological note following the template in Reading R3.5.
+
+**Path notes.** A temperature of 1.0 is used so that the model's own dispersion is expressed; with temperature 0 every answer would be identical, which is recorded on the documentation card. On Path B only the persona text and the question wording are sent. On Path C the 200 answers are supplied with the persona, prompt, model record, and date.
+
+**Limits to state in the notebook.** The benchmark segment was itself produced by a clustering with limited stability (Lesson 2.3). One persona per segment ignores variation within the segment by design; richer conditioning would change the result and is part of what a validation study has to report. The comparison concerns one model at one date.
+
+**Completion check.** The comparison table with variance ratios and distances, the chart with a caption and alternative text, both correlation matrices, the methodological note, and an updated documentation card.
+
+<details class="answer-key">
+<summary>Answer key (open after you have tried the tasks)</summary>
+
+- Task 1: the persona is written from medians and modal categories only, in plain words (for example, "you think few immigrants of a different ethnic group should be allowed; you see immigration as slightly bad for the economy"). It contains no individual record. It must not mention trust, the outcome being simulated.
+- Task 4: `w_var(real[item], real['anweight'])`. On Path C, the supplied synthetic set has variance ratios well below 1 for all three items: the answers concentrate on two or three adjacent values. This is the central observation of the lab.
+- Task 5: the total variation distance ranges from 0 (identical distributions) to 1. The Kolmogorov–Smirnov test will usually reject equality. State its limitations here: it assumes continuous data, so with eleven discrete values and many ties its p-value is approximate, and it treats the real sample as unweighted. The chart and the distance carry the comparison; the test is supporting evidence.
+- Task 6: correlations among the synthetic items are typically higher than among the real ones.
+- Task 7: an acceptable note reports all four comparisons, states that a similar mean does not make the synthetic answers a substitute for the segment, and assigns the simulation to a use in which nothing about the population rests on it, or to no use.
+
+</details>

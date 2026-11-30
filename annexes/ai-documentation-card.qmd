@@ -1,0 +1,13 @@
+---
+title: "AI Documentation Card"
+---
+
+::: {.course-placeholder}
+**In preparation.** This annex will contain: The template introduced in Reading R3.1a for documenting each use of a language model in an analysis, and the publication guidelines it follows.
+:::
+
+## Change log
+
+| Date | Change | Verified by |
+|---|---|---|
+| — | — | — |

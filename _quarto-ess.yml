@@ -1,0 +1,12 @@
+# Target profile: ESS accounts. Used for v1.0 and later:
+#   QUARTO_PROFILE=ess quarto render
+# Placeholders are filled after decisions P-01 and P-02.
+book:
+  site-url: "https://ESS-SUBDOMAIN"
+  repo-url: "https://github.com/ESS-ORG/ai-survey-course"
+course:
+  gh-owner: "ESS-ORG"
+  gh-repo: "ai-survey-course"
+  release: "v1.0"
+  binder-host: "https://notebooks.gesis.org/binder"
+  status: ""

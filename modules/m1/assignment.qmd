@@ -1,0 +1,49 @@
+---
+title: "Module 1 assignment — ESS Country Data Profile"
+module: 1
+time-minutes: 60
+---
+
+::: {.callout-note appearance="simple"}
+## Two ways to use this assignment
+
+**Open path.** Complete the work, then assess it yourself with the rubric below and the self-assessment checklist at the end of this page. Compare your work with the exemplar when it is published. Nothing is submitted or recorded.
+
+**Certified path.** If a certified version of the course is available, the same task and the same rubric are used there, with review by other participants. See *Get a certificate* on the About page.
+:::
+
+**Assignment prompt**
+
+Prepare a notebook that profiles one ESS country of your choice. The notebook brings together what you produced in Labs M1L2 to M1L6; the task is to integrate and justify, not to do new technical work. It must contain four components:
+
+1. **Cleaning pipeline.** Missing-value codes recoded with the type of missingness preserved, and a documentation entry for at least two variables that follows the template in Reading R1.3.
+2. **Weighted cross-tabulation.** Two categorical variables, weighted row percentages, one measure of association, and one or two sentences of interpretation. State which weight you used and why.
+3. **Publication-quality chart.** One chart of estimates with confidence intervals, with a caption and alternative text, meeting the checklist in Reading R1.5.
+4. **Hypothesis test.** One test with a design-based standard error, an effect size, and a statement of what the size of the effect means.
+
+**Format of the finished work.** A notebook (Colab, Binder, or local) with the outputs of all cells visible, and a PDF export of the same notebook. On the certified path this is what you submit. Reviewers assess what they can see; they do not run your code. Do not include or link to ESS data files.
+
+**Rubric (4 criteria, 0–3 points each)**
+
+| Criterion | 3 points | 2 points | 1 point | 0 points |
+|---|---|---|---|---|
+| Pipeline and missing data | Missing codes recoded with the type preserved; decisions documented and justified | Recoding correct, but type not preserved **or** decisions not justified | Missing values deleted or ignored without documentation | Not enough information to assess how missing data were handled |
+| Weighting | Weights applied to every population estimate, and the choice of weight justified | Weights applied, choice not justified | An unweighted analysis presented as a population estimate | No information about weights |
+| Publication-quality chart | Suitable chart type; confidence intervals; accessibility checklist met; caption stands alone | Suitable type with intervals; minor shortcomings (for example, no greyscale check or no alternative text) | No uncertainty shown **or** a chart type unsuited to the data | No chart, or chart unreadable |
+| Hypothesis test | Test suits the variables; standard error reflects the design; effect size computed and interpreted in substance | Test and effect size correct; standard errors naive, with the limitation acknowledged | Naive test with no reference to the sample design **or** interpretation by p-value alone | No test, or test cannot be interpreted |
+
+**Instructions for reviewers** (certified path; use them also when you assess your own work). For every score below 3, point to the specific place in the notebook that led to your score. A score without a reason can be reported by the author.
+
+## Self-assessment checklist
+
+Before you consider the work finished, check each item. Answer from what is visible in your notebook, without rerunning it.
+
+- [ ] For every rubric criterion, I can point to the place in my notebook that a reviewer would use to give 3 points.
+- [ ] Every population estimate is weighted, and the choice of weight is stated.
+- [ ] The notebook passes *Restart and run all*, and the outputs of all cells are visible.
+- [ ] No ESS data file is included or linked.
+- [ ] Where I scored myself below 3 on a criterion, I have written down what would raise the score.
+
+## Exemplar
+
+An exemplar, prepared on data not used elsewhere in the course, will be published here together with its scoring against the rubric.
