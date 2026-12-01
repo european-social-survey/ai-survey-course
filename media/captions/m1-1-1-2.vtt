@@ -1,0 +1,204 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.175
+A notebook can display a correct result
+and still be broken.
+
+2
+00:00:05.425 --> 00:00:11.123
+This happens when the result depends on a
+cell that was run earlier,
+
+3
+00:00:11.123 --> 00:00:13.050
+then edited or deleted.
+
+4
+00:00:13.300 --> 00:00:19.675
+The output on screen remembers a state
+that the code can no longer recreate.
+
+5
+00:00:19.925 --> 00:00:24.755
+To avoid this you need to understand one
+thing about notebooks:
+
+6
+00:00:24.755 --> 00:00:30.888
+the order in which cells were executed
+matters more than the order in which they
+
+7
+00:00:30.888 --> 00:00:31.425
+appear.
+
+8
+00:00:32.025 --> 00:00:35.150
+A notebook has two kinds of cells.
+
+9
+00:00:35.400 --> 00:00:41.950
+Text cells, written in a simple formatting
+language called Markdown, explain.
+
+10
+00:00:42.200 --> 00:00:45.075
+Here is a heading and a sentence.
+
+11
+00:00:45.325 --> 00:00:49.225
+When I run the cell, the formatting is
+applied.
+
+12
+00:00:49.475 --> 00:00:51.800
+Code cells compute.
+
+13
+00:00:52.050 --> 00:00:57.625
+This one adds two numbers, and the result
+appears directly below.
+
+14
+00:00:57.875 --> 00:01:03.257
+That is the whole structure: explanation
+and computation alternate,
+
+15
+00:01:03.257 --> 00:01:07.675
+and each result sits next to the code that
+produced it.
+
+16
+00:01:07.925 --> 00:01:13.607
+What is not visible is the most important
+part, and that is the kernel:
+
+17
+00:01:13.607 --> 00:01:19.850
+the process that runs the code and keeps
+everything it has computed in memory.
+
+18
+00:01:20.250 --> 00:01:23.200
+Watch what the kernel remembers.
+
+19
+00:01:23.450 --> 00:01:29.025
+I define a variable, threshold, equal to
+five, and run the cell.
+
+20
+00:01:29.275 --> 00:01:31.800
+In the next cell I print it.
+
+21
+00:01:32.050 --> 00:01:33.750
+Five.
+
+22
+00:01:34.000 --> 00:01:36.650
+Now I delete the first cell.
+
+23
+00:01:36.900 --> 00:01:40.500
+The code that created the variable is
+gone.
+
+24
+00:01:40.750 --> 00:01:44.975
+I run the print cell again, and it still
+prints five.
+
+25
+00:01:45.225 --> 00:01:51.311
+The kernel still holds the variable,
+because it keeps whatever was executed,
+
+26
+00:01:51.311 --> 00:01:54.675
+regardless of what the notebook now shows.
+
+27
+00:01:55.275 --> 00:02:00.379
+The number in square brackets beside each
+cell records when it ran,
+
+28
+00:02:00.379 --> 00:02:01.750
+not where it sits.
+
+29
+00:02:02.000 --> 00:02:07.466
+A notebook whose numbers jump around,
+three, then nine, then four,
+
+30
+00:02:07.466 --> 00:02:14.175
+was run out of order, and its results may
+depend on code that is no longer there.
+
+31
+00:02:14.575 --> 00:02:19.075
+Text cells are where the analytical record
+is kept.
+
+32
+00:02:19.325 --> 00:02:24.711
+A useful text cell answers three
+questions: what was done, why,
+
+33
+00:02:24.711 --> 00:02:28.900
+and what alternative was considered and
+rejected.
+
+34
+00:02:29.150 --> 00:02:35.875
+The third is the one most often missing,
+and the one a reviewer most often needs.
+
+35
+00:02:36.125 --> 00:02:40.925
+"Respondents under eighteen excluded" is a
+description.
+
+36
+00:02:41.175 --> 00:02:46.677
+Adding that the alternative would have
+inflated the share of missing answers
+
+37
+00:02:46.677 --> 00:02:50.225
+turns it into an argument that someone can
+check.
+
+38
+00:02:50.475 --> 00:02:53.225
+Write these notes as you go.
+
+39
+00:02:53.475 --> 00:03:00.225
+Reconstructing reasons afterwards produces
+justifications, not records.
+
+40
+00:03:01.425 --> 00:03:07.280
+From now on, a notebook counts as working
+only if it passes one test:
+
+41
+00:03:07.280 --> 00:03:13.050
+restart the runtime and run all cells from
+the top without an error.
+
+42
+00:03:13.650 --> 00:03:17.650
+We will apply this test at the end of
+every lab.
+
+43
+00:03:17.900 --> 00:03:24.425
+Next, we set up the course project:
+storage, packages, and a folder layout.

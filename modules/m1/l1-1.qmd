@@ -2,13 +2,13 @@
 title: "Lesson 1.1 — Working Environment: Notebooks for Social Researchers"
 module: 1
 lesson: "1.1"
-time-minutes: 81
+time-minutes: 80
 objectives:
   - "Configure a reproducible working environment (Google Colab, Binder, or a local installation) and document an analysis in a notebook that passes *Restart and run all*"
 ---
 
 ::: {.callout-note appearance="simple"}
-## Learning objectives · Estimated time: 1 h 21 min
+## Learning objectives · Estimated time: 1 h 20 min
 
 - **Configure** a reproducible working environment (Google Colab, Binder, or a local installation) and **document** an analysis in a notebook that passes *Restart and run all*
 :::
@@ -36,7 +36,7 @@ Your Colab session disconnects overnight. Which of the following is lost?
 
 </details>
 
-### Video 1.1.2 — Anatomy of a Notebook (4 min)
+### Video 1.1.2 — Anatomy of a Notebook (3 min)
 
 {{< lecture m1-1-1-2 >}}
 

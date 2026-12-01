@@ -1,7 +1,7 @@
 ---
 title: "Module 1 — Survey Data and Quantitative Analysis in Python"
 module: 1
-time-minutes: 657
+time-minutes: 656
 ---
 
 This module takes you from an empty notebook (in Google Colab, Binder, or a local installation) to a correctly weighted, statistically tested, publication-ready analysis of European Social Survey data. Part A (Lessons 1.1–1.3) builds the working environment: a reproducible notebook, an understanding of how the ESS is designed and documented, a first download of real data, a careful treatment of missing-value codes, and a systematic exploration of one country. Part B (Lessons 1.4–1.6) turns to analysis: data wrangling and weighted descriptive statistics in `pandas` and `numpy`, publication-quality charts, and hypothesis tests that respect the complex sample design.
@@ -29,7 +29,7 @@ By the end of this module, you will be able to:
 
 **Part A — Onboarding**
 
-- [Lesson 1.1 — Working Environment: Notebooks for Social Researchers](l1-1.qmd) · 1 h 21 min
+- [Lesson 1.1 — Working Environment: Notebooks for Social Researchers](l1-1.qmd) · 1 h 20 min
 - [Lesson 1.2 — The European Social Survey as a Comparative Data Standard](l1-2.qmd) · 1 h 44 min
 - [Lesson 1.3 — Exploratory Data Analysis for Survey Data](l1-3.qmd) · 1 h 31 min
 
@@ -43,4 +43,4 @@ Then: [Module assignment](assignment.qmd).
 
 ## Estimated workload
 
-About 10 h 57 min on the open path (lessons plus assignment). This is an estimate; the published figure will come from beta-test measurement.
+About 10 h 56 min on the open path (lessons plus assignment). This is an estimate; the published figure will come from beta-test measurement.
