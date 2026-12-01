@@ -82,10 +82,14 @@ local function lecture(args, kwargs, meta)
   end
   local title, mins, yt, doi = str(v["title"]), str(v["minutes"]), str(v["youtube"]), str(v["doi"])
   local blocks = {}
+  local tr = str(v["transcript"])
+  local has_tr = tr ~= "" and exists(tr)
   if yt == "" then
+    local msg = has_tr
+      and ("Video " .. title .. ", about " .. mins .. " minutes, will be published here. Its transcript is available below.")
+      or ("Video " .. title .. ", about " .. mins .. " minutes. The transcript will be published on this page together with the video.")
     table.insert(blocks, note({
-      pandoc.Strong("Video in production."), pandoc.Space(),
-      pandoc.Str("Video " .. title .. ", about " .. mins .. " minutes. The transcript will be published on this page together with the video.")
+      pandoc.Strong("Video in production."), pandoc.Space(), pandoc.Str(msg)
     }))
   else
     -- Click-to-load facade: no request to the video service before the click.
@@ -96,13 +100,17 @@ local function lecture(args, kwargs, meta)
       '<a href="' .. embed .. '">Play video: ' .. title .. ' (' .. mins .. ' min). ' ..
       'The player is loaded from YouTube only after you click.</a></div>'))
   end
-  local tr = str(v["transcript"])
   local links = {}
-  if tr ~= "" and exists(tr) then
+  if has_tr then
     table.insert(blocks, pandoc.RawBlock("html", '<details class="transcript"><summary>Transcript</summary>'))
     local f = io.open(project_dir() .. "/" .. tr, "r")
     local text = f:read("a"); f:close()
-    for _, b in ipairs(md(text)) do table.insert(blocks, b) end
+    -- The transcript file starts with the video title as a level-1 heading; the lesson
+    -- page already shows the title above the video, and a second <h1> would break the
+    -- heading hierarchy (CLAUDE.md 7.3). Drop it.
+    for i, b in ipairs(md(text)) do
+      if not (i == 1 and b.t == "Header" and b.level == 1) then table.insert(blocks, b) end
+    end
     table.insert(blocks, pandoc.RawBlock("html", '</details>'))
   end
   if doi ~= "" then

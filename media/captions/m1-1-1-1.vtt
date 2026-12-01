@@ -1,0 +1,214 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.175
+Think of an analysis you finished half a
+year ago.
+
+2
+00:00:04.425 --> 00:00:08.350
+Could you produce exactly the same table
+today?
+
+3
+00:00:08.600 --> 00:00:12.866
+Which cases did you exclude, which weight
+did you apply,
+
+4
+00:00:12.866 --> 00:00:15.075
+in what order did you recode?
+
+5
+00:00:15.325 --> 00:00:20.375
+If the answers live in a sequence of menu
+clicks, they are gone.
+
+6
+00:00:20.625 --> 00:00:26.350
+Not because you were careless, but because
+the software never wrote them down.
+
+7
+00:00:26.750 --> 00:00:33.405
+In this course every analysis lives in a
+notebook: a document that holds the code,
+
+8
+00:00:33.405 --> 00:00:37.300
+the results, and your reasons for each
+decision.
+
+9
+00:00:37.550 --> 00:00:41.875
+A notebook is a record that someone else
+can run.
+
+10
+00:00:42.125 --> 00:00:46.950
+The text explains why you excluded a group
+of respondents.
+
+11
+00:00:47.200 --> 00:00:50.500
+The code below it does the exclusion.
+
+12
+00:00:50.750 --> 00:00:54.550
+The output shows how many cases remain.
+
+13
+00:00:54.800 --> 00:00:59.700
+If a reviewer doubts a decision, they do
+not have to ask you.
+
+14
+00:00:59.950 --> 00:01:03.900
+They can read the reason, see the code,
+and run it.
+
+15
+00:01:04.150 --> 00:01:09.267
+This is the practical meaning of
+reproducibility in this course:
+
+16
+00:01:09.267 --> 00:01:11.745
+not a principle you agree with,
+
+17
+00:01:11.745 --> 00:01:18.141
+but a file that produces the same table
+every time it is run from the first cell
+
+18
+00:01:18.141 --> 00:01:19.100
+to the last.
+
+19
+00:01:19.700 --> 00:01:23.550
+You can run the course notebooks in three
+places.
+
+20
+00:01:23.800 --> 00:01:29.907
+Google Colab runs in a browser, needs
+nothing installed, and costs nothing,
+
+21
+00:01:29.907 --> 00:01:32.350
+but it needs a Google account.
+
+22
+00:01:32.600 --> 00:01:39.237
+Binder, provided for this course through
+GESIS Notebooks, needs no account at all;
+
+23
+00:01:39.237 --> 00:01:43.850
+it starts a temporary session from the
+course repository.
+
+24
+00:01:44.100 --> 00:01:47.795
+A local installation needs no account
+either,
+
+25
+00:01:47.795 --> 00:01:53.625
+and keeps everything on your own disk, at
+the cost of a one-time setup.
+
+26
+00:01:53.875 --> 00:01:58.650
+The videos use Colab, because it is the
+quickest to start.
+
+27
+00:01:58.900 --> 00:02:02.000
+The code is the same in all three.
+
+28
+00:02:02.250 --> 00:02:08.140
+Where an environment needs a different
+line, for example where files are stored,
+
+29
+00:02:08.140 --> 00:02:13.000
+the notebook detects the environment and
+chooses the line for you.
+
+30
+00:02:13.400 --> 00:02:16.699
+Free online environments come with limits,
+
+31
+00:02:16.699 --> 00:02:21.725
+and it is better to know them before they
+cost you an afternoon.
+
+32
+00:02:21.975 --> 00:02:23.567
+Sessions time out,
+
+33
+00:02:23.567 --> 00:02:29.050
+after a period of inactivity and after a
+maximum running time.
+
+34
+00:02:29.300 --> 00:02:35.872
+When the session disconnects, the runtime
+forgets everything it held in memory:
+
+35
+00:02:35.872 --> 00:02:39.200
+every variable, every loaded data frame.
+
+36
+00:02:39.450 --> 00:02:45.600
+Memory is finite, which matters once you
+load a full multi-country file.
+
+37
+00:02:45.850 --> 00:02:52.267
+And any file you saved inside the session,
+rather than to persistent storage,
+
+38
+00:02:52.267 --> 00:02:53.850
+disappears with it.
+
+39
+00:02:54.100 --> 00:02:59.050
+None of these limits is a reason to avoid
+the environments.
+
+40
+00:02:59.300 --> 00:03:03.200
+They are reasons to work in a particular
+way.
+
+41
+00:03:04.400 --> 00:03:10.635
+Free online environments have a price:
+sessions end, memory is limited,
+
+42
+00:03:10.635 --> 00:03:14.850
+and anything stored only in the session is
+lost.
+
+43
+00:03:15.100 --> 00:03:20.992
+We will work with these limits by writing
+notebooks that rebuild their own state
+
+44
+00:03:20.992 --> 00:03:21.950
+from scratch.
+
+45
+00:03:22.550 --> 00:03:28.150
+In the next video we open a notebook and
+look at how it is put together.
