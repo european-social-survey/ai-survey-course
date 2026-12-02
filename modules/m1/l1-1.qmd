@@ -183,7 +183,7 @@ The analysis code is the same everywhere; keep the folder layout from Section 4.
 
 | Symptom | Likely cause | Action |
 |---|---|---|
-| `ModuleNotFoundError` | In Colab: the runtime restarted and installed packages were lost. Locally: the course environment is not active | Colab: run the setup cell again. Locally: activate the environment (see Setup) |
+| `ModuleNotFoundError` | In Colab: the session ended (a disconnect or a time-out), and the installed packages ended with it. Locally: the course environment is not active | Colab: run the setup cell again. Locally: activate the environment (see Setup) |
 | `FileNotFoundError` for a data file | Drive is not mounted (Colab), the file was not uploaded in this session (Binder), or it is in a different folder | Run the setup cell; print `list(RAW.iterdir())` to see what is there |
 | `NameError: name ... is not defined` | A cell that defines the variable has not been run in this session | Run all cells from the top |
 | The session stops responding during a large operation | Memory limit reached | Restart the runtime; load only the columns you need (shown in Lesson 1.2) |
