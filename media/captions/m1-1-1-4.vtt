@@ -1,0 +1,203 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.450
+A notebook that only you can open is a
+private note.
+
+2
+00:00:04.700 --> 00:00:10.539
+In this course, assignments are assessed
+from the outputs you leave visible,
+
+3
+00:00:10.539 --> 00:00:14.687
+without running your code: by you, against
+the rubric,
+
+4
+00:00:14.687 --> 00:00:18.375
+and on the certified path by other
+participants.
+
+5
+00:00:18.625 --> 00:00:23.575
+So sharing with outputs is a skill you
+need from the first week.
+
+6
+00:00:23.975 --> 00:00:27.564
+This video covers sharing, keeping
+versions,
+
+7
+00:00:27.564 --> 00:00:33.925
+and the alternatives if you cannot use
+Google services where you live or work.
+
+8
+00:00:34.175 --> 00:00:36.547
+Share the notebook as view-only,
+
+9
+00:00:36.547 --> 00:00:42.032
+and then check what a reader sees by
+opening the link in a private browser
+
+10
+00:00:42.032 --> 00:00:44.700
+window, where you are not signed in.
+
+11
+00:00:44.950 --> 00:00:49.225
+Tables, charts, and printed results must
+be there.
+
+12
+00:00:49.825 --> 00:00:54.922
+If outputs are missing, the reader sees
+code and nothing else,
+
+13
+00:00:54.922 --> 00:00:59.525
+and an assessment against the rubric
+becomes impossible.
+
+14
+00:00:59.775 --> 00:01:05.025
+One more check: the notebook must not
+contain ESS data.
+
+15
+00:01:05.625 --> 00:01:10.692
+A link to your notebook is not a way to
+share the data file,
+
+16
+00:01:10.692 --> 00:01:15.675
+which every user downloads under the ESS
+conditions of use.
+
+17
+00:01:16.075 --> 00:01:18.800
+A shared notebook changes.
+
+18
+00:01:19.050 --> 00:01:23.775
+You fix a recode, add a weight, respond to
+a reviewer.
+
+19
+00:01:24.025 --> 00:01:26.225
+Keep the versions.
+
+20
+00:01:26.825 --> 00:01:30.900
+Colab keeps a revision history
+automatically.
+
+21
+00:01:31.150 --> 00:01:35.991
+For a durable record, save a copy to a
+GitHub repository:
+
+22
+00:01:35.991 --> 00:01:42.275
+each saved version is kept with its date
+and a short note on what changed.
+
+23
+00:01:42.525 --> 00:01:47.006
+And when you submit work, export it to
+HTML or PDF,
+
+24
+00:01:47.006 --> 00:01:54.123
+which freezes code and outputs together in
+a file that will look the same in five
+
+25
+00:01:54.123 --> 00:01:54.650
+years.
+
+26
+00:01:54.900 --> 00:02:01.575
+None of this requires knowledge of version
+control beyond the course instructions.
+
+27
+00:02:01.975 --> 00:02:06.116
+If you cannot or do not want to use a
+Google account,
+
+28
+00:02:06.116 --> 00:02:08.850
+you have two complete alternatives.
+
+29
+00:02:09.100 --> 00:02:11.635
+Binder, through GESIS Notebooks,
+
+30
+00:02:11.635 --> 00:02:16.625
+opens the course notebooks in your browser
+without any account.
+
+31
+00:02:16.875 --> 00:02:18.667
+Sessions are temporary,
+
+32
+00:02:18.667 --> 00:02:24.200
+so download your notebook and your clean
+data before you close the tab.
+
+33
+00:02:24.800 --> 00:02:32.010
+A local installation keeps everything on
+your own computer and works offline once
+
+34
+00:02:32.010 --> 00:02:32.900
+installed.
+
+35
+00:02:33.150 --> 00:02:39.057
+In both, two things change: where files
+are stored, and how packages arrive,
+
+36
+00:02:39.057 --> 00:02:43.875
+from the course requirements file rather
+than an install line.
+
+37
+00:02:44.125 --> 00:02:47.575
+The code of the analysis does not change.
+
+38
+00:02:48.575 --> 00:02:51.025
+The videos use Colab.
+
+39
+00:02:51.275 --> 00:02:56.980
+Every notebook is also tested
+automatically in the environment that
+
+40
+00:02:56.980 --> 00:03:02.004
+Binder uses, and the code runs in any
+Jupyter installation;
+
+41
+00:03:02.004 --> 00:03:05.325
+the setup reading lists what to adjust.
+
+42
+00:03:05.575 --> 00:03:11.263
+In the lab you will build your course
+project folder and run your first
+
+43
+00:03:11.263 --> 00:03:13.025
+reproducibility check.
