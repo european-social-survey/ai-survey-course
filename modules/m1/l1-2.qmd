@@ -123,7 +123,7 @@ The variables `psu` (primary sampling unit) and `stratum` describe the clusterin
 
 **3. Questionnaire translation: TRAPD**
 
-The source questionnaire is written in British English and translated into every language spoken as a first language by at least five per cent of a country's population. Translation follows the TRAPD team procedure: **T**ranslation by at least two independent translators, **R**eview, **A**djudication of disagreements, **P**retesting, and **D**ocumentation of each decision. The procedure replaced back-translation, which tends to reward literal wording over equivalent meaning.
+The source questionnaire is written in British English and translated into every language spoken as a first language by at least five per cent of a country's population. Translation follows the TRAPD team procedure: **T**ranslation by at least two independent translators, **R**eview, **A**djudication of disagreements, **P**retesting, and **D**ocumentation of each decision. The ESS uses this procedure instead of back-translation, which tends to reward literal wording over equivalent meaning.
 
 TRAPD reduces translation problems; it does not prove that a question measures the same thing in every country. That has to be tested with the data, and Module 2 shows how.
 

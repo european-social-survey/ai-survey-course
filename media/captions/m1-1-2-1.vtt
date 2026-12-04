@@ -1,0 +1,293 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.712
+Suppose average trust in parliament is
+five point one in one country
+
+2
+00:00:05.712 --> 00:00:08.400
+and four point three in another.
+
+3
+00:00:08.650 --> 00:00:13.582
+Before that difference tells you anything
+about the two societies,
+
+4
+00:00:13.582 --> 00:00:15.675
+several things have to hold.
+
+5
+00:00:15.925 --> 00:00:20.175
+The question must mean the same in both
+languages.
+
+6
+00:00:20.425 --> 00:00:25.250
+The samples must represent the same kind
+of population.
+
+7
+00:00:25.500 --> 00:00:30.175
+The interviews must have been conducted to
+the same standard.
+
+8
+00:00:30.425 --> 00:00:35.410
+The European Social Survey is built around
+these conditions,
+
+9
+00:00:35.410 --> 00:00:38.900
+and it documents how far each one was met.
+
+10
+00:00:39.150 --> 00:00:45.400
+That documentation is the reason we use
+the ESS in this course.
+
+11
+00:00:45.800 --> 00:00:52.950
+The ESS is designed for comparison from
+the start, not harmonised afterwards.
+
+12
+00:00:53.200 --> 00:00:57.300
+Every country fields the same source
+questionnaire.
+
+13
+00:00:57.550 --> 00:01:01.971
+Every country samples the same target
+population:
+
+14
+00:01:01.971 --> 00:01:07.384
+people aged fifteen and over who live in
+private households,
+
+15
+00:01:07.384 --> 00:01:12.075
+regardless of nationality, citizenship, or
+language.
+
+16
+00:01:12.325 --> 00:01:16.127
+And fieldwork follows common
+specifications:
+
+17
+00:01:16.127 --> 00:01:21.572
+face-to-face or other approved modes,
+minimum response targets,
+
+18
+00:01:21.572 --> 00:01:27.275
+rules for contacting sampled people and
+for training interviewers.
+
+19
+00:01:27.525 --> 00:01:31.750
+None of this makes national samples
+identical.
+
+20
+00:01:32.000 --> 00:01:36.786
+It makes their differences deliberate,
+limited, and recorded,
+
+21
+00:01:36.786 --> 00:01:39.375
+which is what a comparison needs.
+
+22
+00:01:39.775 --> 00:01:45.975
+In every participating country the sample
+is a probability sample.
+
+23
+00:01:46.225 --> 00:01:51.953
+Each member of the target population has a
+known chance of selection,
+
+24
+00:01:51.953 --> 00:01:55.025
+and that chance is greater than zero.
+
+25
+00:01:55.625 --> 00:01:58.950
+The chances do not have to be equal.
+
+26
+00:01:59.200 --> 00:02:01.660
+In many countries they are not,
+
+27
+00:02:01.660 --> 00:02:05.947
+for example when one person is selected
+per household,
+
+28
+00:02:05.947 --> 00:02:10.550
+so that people in larger households have a
+smaller chance.
+
+29
+00:02:10.800 --> 00:02:14.189
+What the ESS excludes is quota sampling,
+
+30
+00:02:14.189 --> 00:02:20.882
+where interviewers fill categories with
+whoever is available, and substitution,
+
+31
+00:02:20.882 --> 00:02:24.525
+where a refusal is replaced by a
+neighbour.
+
+32
+00:02:24.775 --> 00:02:28.600
+Both make selection probabilities unknown.
+
+33
+00:02:28.850 --> 00:02:35.017
+Known probabilities are what later allow
+two things you will use throughout the
+
+34
+00:02:35.017 --> 00:02:38.998
+course: weights that correct for unequal
+selection,
+
+35
+00:02:38.998 --> 00:02:43.525
+and standard errors that describe sampling
+error honestly.
+
+36
+00:02:43.925 --> 00:02:50.350
+A common questionnaire is only common if
+its translations mean the same thing.
+
+37
+00:02:50.600 --> 00:02:57.150
+The ESS uses a team procedure known by its
+initials, T-R-A-P-D.
+
+38
+00:02:57.400 --> 00:03:00.900
+Two translators work independently.
+
+39
+00:03:01.150 --> 00:03:04.850
+A reviewer compares their versions with
+them.
+
+40
+00:03:05.100 --> 00:03:07.750
+An adjudicator decides.
+
+41
+00:03:08.000 --> 00:03:14.525
+The result is pretested with respondents,
+and every decision is documented.
+
+42
+00:03:14.775 --> 00:03:19.757
+The ESS uses this procedure instead of
+back-translation,
+
+43
+00:03:19.757 --> 00:03:25.450
+where a text is translated and then
+translated back to check it.
+
+44
+00:03:25.700 --> 00:03:30.175
+Back-translation rewards literal
+correspondence.
+
+45
+00:03:30.425 --> 00:03:36.228
+A phrase can survive the round trip intact
+and still sound unnatural,
+
+46
+00:03:36.228 --> 00:03:42.200
+or carry a different connotation, to the
+people who actually answer it.
+
+47
+00:03:42.600 --> 00:03:48.657
+What distinguishes the ESS from many
+surveys is not that it is free of
+
+48
+00:03:48.657 --> 00:03:52.550
+problems, but that its problems are
+reported.
+
+49
+00:03:52.800 --> 00:03:58.121
+For each country and each round you can
+read how the sample was drawn,
+
+50
+00:03:58.121 --> 00:04:01.694
+how fieldwork went, what the response rate
+was,
+
+51
+00:04:01.694 --> 00:04:05.875
+and where the country departed from the
+specifications.
+
+52
+00:04:06.125 --> 00:04:11.935
+Since the survey became a European
+Research Infrastructure Consortium,
+
+53
+00:04:11.935 --> 00:04:17.828
+this documentation is maintained as part
+of a permanent infrastructure,
+
+54
+00:04:17.828 --> 00:04:20.650
+not a series of separate projects.
+
+55
+00:04:20.900 --> 00:04:25.652
+For you, this means that when a comparison
+looks surprising,
+
+56
+00:04:25.652 --> 00:04:31.750
+you can check whether the explanation lies
+in the societies or in the survey.
+
+57
+00:04:32.750 --> 00:04:38.325
+A conclusion cannot be more reliable than
+the measurement it rests on.
+
+58
+00:04:38.925 --> 00:04:46.000
+The ESS does not guarantee comparability;
+it gives you the evidence to judge it.
+
+59
+00:04:46.250 --> 00:04:50.750
+In Module 2 you will test comparability
+directly.
+
+60
+00:04:51.000 --> 00:04:55.326
+First you need to find the data and the
+documentation,
+
+61
+00:04:55.326 --> 00:04:58.450
+which is the subject of the next video.
