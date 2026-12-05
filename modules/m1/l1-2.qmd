@@ -2,13 +2,13 @@
 title: "Lesson 1.2 — The European Social Survey as a Comparative Data Standard"
 module: 1
 lesson: "1.2"
-time-minutes: 104
+time-minutes: 103
 objectives:
   - "Retrieve data from the ESS Data Portal, interpret the codebook, and recode technical missing-value codes to `NaN` while preserving the type of missingness"
 ---
 
 ::: {.callout-note appearance="simple"}
-## Learning objectives · Estimated time: 1 h 44 min
+## Learning objectives · Estimated time: 1 h 43 min
 
 - **Retrieve** data from the ESS Data Portal, **interpret** the codebook, and **recode** technical missing-value codes to `NaN` while preserving the type of missingness
 :::
@@ -36,7 +36,7 @@ Why does the ESS require probability sampling in every participating country?
 
 </details>
 
-### Video 1.2.2 — Navigating the ESS Data Portal (5 min)
+### Video 1.2.2 — Navigating the ESS Data Portal (4 min)
 
 {{< lecture m1-1-2-2 >}}
 
@@ -230,7 +230,7 @@ Ungraded questions with feedback on every option. They do not count towards anyt
 
 ### Tasks
 
-1. Register at the ESS Data Portal and download the extract described in the Data Annex, with the codebook. Place the file in `data/raw`.
+1. Register at the ESS Data Portal and download the integrated file of the round named in the Data Annex, in SPSS format, with the codebook. Place the file in `data/raw`.
 2. Read the SAV file with `pyreadstat`, keeping the original numeric codes, and inspect the metadata.
 3. Read the CSV version of the same extract and state in a Markdown cell what information is absent.
 4. Build a dictionary that lists, for each analysis variable, its missing-value codes and their meaning.

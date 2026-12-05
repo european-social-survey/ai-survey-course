@@ -1,0 +1,286 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.216
+You need three things from the ESS Data
+Portal: the data file,
+
+2
+00:00:05.216 --> 00:00:10.433
+the codebook that says what each variable
+and each code means,
+
+3
+00:00:10.433 --> 00:00:13.125
+and the weighting documentation.
+
+4
+00:00:13.375 --> 00:00:17.938
+I will describe the steps in terms of what
+you are choosing,
+
+5
+00:00:17.938 --> 00:00:22.425
+because the layout of the portal changes
+from time to time.
+
+6
+00:00:22.675 --> 00:00:25.661
+The Data Annex gives the current path,
+
+7
+00:00:25.661 --> 00:00:29.825
+and it names the round that the course
+notebooks use.
+
+8
+00:00:30.225 --> 00:00:35.650
+Downloading ESS data requires a free
+registration.
+
+9
+00:00:35.900 --> 00:00:38.775
+Registration does two things.
+
+10
+00:00:39.025 --> 00:00:42.547
+It lets the ESS know who uses the data,
+
+11
+00:00:42.547 --> 00:00:47.875
+which matters for an infrastructure funded
+by public money.
+
+12
+00:00:48.125 --> 00:00:53.150
+And it is the moment at which you accept
+the conditions of use.
+
+13
+00:00:53.400 --> 00:00:55.900
+Read them once, properly.
+
+14
+00:00:56.150 --> 00:00:57.233
+They are short,
+
+15
+00:00:57.233 --> 00:01:02.939
+and in the last video of this lesson we
+will go through what they mean for your
+
+16
+00:01:02.939 --> 00:01:03.300
+work.
+
+17
+00:01:03.550 --> 00:01:08.400
+Registration is the only account this
+course requires.
+
+18
+00:01:08.650 --> 00:01:13.778
+Everything else, including the AI
+exercises in Module 3,
+
+19
+00:01:13.778 --> 00:01:16.800
+has a path that needs no account.
+
+20
+00:01:17.200 --> 00:01:20.750
+The download is a sequence of choices.
+
+21
+00:01:21.000 --> 00:01:23.175
+First, the round.
+
+22
+00:01:23.425 --> 00:01:26.996
+ESS rounds are fielded every two years,
+
+23
+00:01:26.996 --> 00:01:31.575
+and the Data Annex names the one this
+course uses.
+
+24
+00:01:31.825 --> 00:01:34.075
+Second, countries.
+
+25
+00:01:34.325 --> 00:01:38.026
+For the course, take all countries in the
+round;
+
+26
+00:01:38.026 --> 00:01:43.191
+filtering is something you will do in
+code, where it is documented,
+
+27
+00:01:43.191 --> 00:01:46.275
+not in a download form, where it is not.
+
+28
+00:01:46.525 --> 00:01:48.925
+Third, variables.
+
+29
+00:01:49.175 --> 00:01:53.250
+You can download the complete file or a
+selection.
+
+30
+00:01:53.500 --> 00:01:57.250
+The course uses the complete integrated
+file,
+
+31
+00:01:57.250 --> 00:02:01.000
+so that every lab works from the same
+source.
+
+32
+00:02:01.250 --> 00:02:03.500
+Fourth, the format.
+
+33
+00:02:03.750 --> 00:02:06.050
+Choose SPSS.
+
+34
+00:02:06.300 --> 00:02:11.433
+It keeps variable labels and value labels,
+which you will need,
+
+35
+00:02:11.433 --> 00:02:15.425
+and the course reads it with a dedicated
+library.
+
+36
+00:02:15.675 --> 00:02:20.127
+Save the file into the raw data folder of
+your project,
+
+37
+00:02:20.127 --> 00:02:22.475
+and leave it there unchanged.
+
+38
+00:02:22.875 --> 00:02:27.175
+Next to the data you will find the
+documentation.
+
+39
+00:02:27.425 --> 00:02:30.750
+Four documents matter for this course.
+
+40
+00:02:31.000 --> 00:02:37.248
+The codebook lists every variable with its
+question wording and the meaning of each
+
+41
+00:02:37.248 --> 00:02:37.700
+value.
+
+42
+00:02:37.950 --> 00:02:43.450
+The data protocol explains how the
+integrated file was built.
+
+43
+00:02:43.700 --> 00:02:48.950
+The weighting guide explains which weight
+to use for which analysis.
+
+44
+00:02:49.200 --> 00:02:56.000
+And the country documentation reports how
+each national sample was drawn and how
+
+45
+00:02:56.000 --> 00:02:57.275
+fieldwork went.
+
+46
+00:02:57.525 --> 00:03:02.858
+You will open the codebook in almost every
+lab, so download it now,
+
+47
+00:03:02.858 --> 00:03:07.475
+together with the data, and keep it in the
+project folder.
+
+48
+00:03:07.875 --> 00:03:11.075
+The portal offers two kinds of file.
+
+49
+00:03:11.325 --> 00:03:16.780
+A single-round file holds one round for
+all participating countries,
+
+50
+00:03:16.780 --> 00:03:19.026
+with the full questionnaire,
+
+51
+00:03:19.026 --> 00:03:24.000
+including the rotating modules that appear
+only in that round.
+
+52
+00:03:24.250 --> 00:03:27.700
+This is what most labs in this course use.
+
+53
+00:03:27.950 --> 00:03:34.000
+A cumulative file stacks several rounds
+and is built for change over time.
+
+54
+00:03:34.250 --> 00:03:40.843
+It is convenient, but convenience has a
+cost: question wording, response scales,
+
+55
+00:03:40.843 --> 00:03:46.200
+and the set of participating countries can
+differ between rounds.
+
+56
+00:03:46.450 --> 00:03:52.900
+Before you draw a trend line, check each
+round you cross in its own documentation.
+
+57
+00:03:53.500 --> 00:03:57.150
+Lesson 1.5 returns to this.
+
+58
+00:03:58.150 --> 00:04:03.025
+You now know what to download and where
+the documentation is.
+
+59
+00:04:03.275 --> 00:04:06.928
+Download the codebook together with the
+data;
+
+60
+00:04:06.928 --> 00:04:10.175
+you will consult it in almost every lab.
+
+61
+00:04:10.775 --> 00:04:15.882
+Next, we look inside the file: formats,
+weights, identifiers,
+
+62
+00:04:15.882 --> 00:04:19.650
+and the codes that stand for missing
+answers.
