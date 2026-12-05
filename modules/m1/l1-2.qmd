@@ -63,18 +63,18 @@ You want to know what the value 3 means on the variable `vote`. Where do you loo
 
 #### Check your understanding
 
-A respondent has the code 66 on a question about their partner's occupation. What does this most plausibly mean?
+A respondent has the code 6 on a question about their partner's employment relation (employee, self-employed, or working for a family business). What does this most plausibly mean?
 
 - **A.** The respondent refused to answer.
 - **B.** The question did not apply and was not asked.
-- **C.** The respondent chose category 66.
+- **C.** The respondent chose category 6.
 
 <details class="cyu">
 <summary>Show answer and feedback</summary>
 
-- **A.** Incorrect. Refusal is coded 77 on a two-digit item.
+- **A.** Incorrect. Refusal is coded 7 on a one-digit item.
 - **B.** Correct. Codes 6 and 66 mark "not applicable", usually the result of a filter question. This is structural missingness, not non-response.
-- **C.** Incorrect. Check the codebook: the valid range of the item does not include 66.
+- **C.** Incorrect. Check the codebook: the valid categories of the item are 1 to 3.
 
 </details>
 

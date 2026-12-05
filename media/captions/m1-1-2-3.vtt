@@ -1,0 +1,311 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.096
+Here is a mean trust in parliament of
+almost nine out of ten,
+
+2
+00:00:05.096 --> 00:00:09.775
+in a country where most respondents answer
+four or five.
+
+3
+00:00:10.025 --> 00:00:13.350
+Nothing is wrong with the arithmetic.
+
+4
+00:00:13.600 --> 00:00:18.381
+The file stores "refusal" as
+seventy-seven, "don't know" as
+
+5
+00:00:18.381 --> 00:00:22.027
+eighty-eight, and "no answer" as
+ninety-nine,
+
+6
+00:00:22.027 --> 00:00:25.025
+and the mean treated them as answers.
+
+7
+00:00:25.275 --> 00:00:29.875
+Every ESS variable carries codes like
+these.
+
+8
+00:00:30.125 --> 00:00:32.244
+Before you compute anything,
+
+9
+00:00:32.244 --> 00:00:38.450
+you have to know which numbers are answers
+and which stand for the absence of one.
+
+10
+00:00:38.850 --> 00:00:42.625
+ESS files come in several formats.
+
+11
+00:00:42.875 --> 00:00:48.751
+SPSS and Stata files carry the numbers
+together with their labels:
+
+12
+00:00:48.751 --> 00:00:53.025
+what the variable is, and what each value
+means.
+
+13
+00:00:53.275 --> 00:00:57.175
+A CSV file carries the numbers only.
+
+14
+00:00:57.425 --> 00:01:02.000
+The course reads the SPSS file with
+pyreadstat.
+
+15
+00:01:02.250 --> 00:01:08.116
+It returns two objects: the data, and the
+metadata with all the labels,
+
+16
+00:01:08.116 --> 00:01:12.825
+so the codebook is partly available inside
+your notebook.
+
+17
+00:01:13.075 --> 00:01:15.675
+One option matters here.
+
+18
+00:01:15.925 --> 00:01:18.500
+With user missing set to true,
+
+19
+00:01:18.500 --> 00:01:25.454
+codes such as seventy-seven stay in the
+data as numbers instead of being silently
+
+20
+00:01:25.454 --> 00:01:27.600
+converted to empty cells.
+
+21
+00:01:27.850 --> 00:01:31.225
+That sounds like the less convenient
+choice.
+
+22
+00:01:31.475 --> 00:01:36.598
+It is the safer one, because you decide
+what each code becomes,
+
+23
+00:01:36.598 --> 00:01:38.550
+and you keep the reason.
+
+24
+00:01:38.950 --> 00:01:44.400
+Three groups of variables are structural
+rather than substantive.
+
+25
+00:01:44.650 --> 00:01:50.175
+Identifiers: the country, the round, and
+the respondent number.
+
+26
+00:01:50.425 --> 00:01:55.680
+A respondent number is unique only within
+a country and round,
+
+27
+00:01:55.680 --> 00:01:58.900
+so all three together identify a case.
+
+28
+00:01:59.150 --> 00:02:00.875
+Weights.
+
+29
+00:02:01.125 --> 00:02:06.225
+The design weight corrects for unequal
+selection probabilities.
+
+30
+00:02:06.475 --> 00:02:12.905
+The post-stratification weight does that
+and also aligns the sample with the
+
+31
+00:02:12.905 --> 00:02:17.050
+population on age, gender, education, and
+region.
+
+32
+00:02:17.300 --> 00:02:23.926
+The population size weight accounts for
+the fact that a small country and a large
+
+33
+00:02:23.926 --> 00:02:26.625
+one have samples of similar size.
+
+34
+00:02:26.875 --> 00:02:32.204
+The analysis weight, anweight, is the
+product of the last two,
+
+35
+00:02:32.204 --> 00:02:35.900
+and the ESS recommends it for all
+analyses.
+
+36
+00:02:36.150 --> 00:02:42.450
+Finally, the design variables: the primary
+sampling unit and the stratum.
+
+37
+00:02:42.700 --> 00:02:46.216
+You will not use them until Lesson 1.6,
+
+38
+00:02:46.216 --> 00:02:51.175
+but they are what make honest standard
+errors possible.
+
+39
+00:02:51.575 --> 00:02:53.792
+The codes follow a pattern,
+
+40
+00:02:53.792 --> 00:02:58.800
+and the pattern depends on how many digits
+the variable uses.
+
+41
+00:02:59.050 --> 00:03:05.029
+On a one-digit item, such as a scale from
+one to four, refusal is seven,
+
+42
+00:03:05.029 --> 00:03:08.600
+don't know is eight, and no answer is
+nine.
+
+43
+00:03:08.850 --> 00:03:14.961
+On a two-digit item, the same reasons
+become seventy-seven, eighty-eight,
+
+44
+00:03:14.961 --> 00:03:16.300
+and ninety-nine.
+
+45
+00:03:16.550 --> 00:03:21.410
+An eleven-point scale from zero to ten
+needs two digits,
+
+46
+00:03:21.410 --> 00:03:24.100
+so it uses the two-digit codes.
+
+47
+00:03:24.350 --> 00:03:30.975
+Wider fields, such as year of birth, use
+four sevens, four eights, and four nines,
+
+48
+00:03:30.975 --> 00:03:35.500
+and some, such as age, use nine hundred
+and ninety-nine.
+
+49
+00:03:35.750 --> 00:03:40.375
+Six, sixty-six, and so on mean "not
+applicable".
+
+50
+00:03:40.625 --> 00:03:44.050
+The pattern helps you read a file quickly.
+
+51
+00:03:44.300 --> 00:03:49.125
+The codebook remains the authority for
+every single item.
+
+52
+00:03:49.725 --> 00:03:54.550
+"Not applicable" usually comes from a
+filter question.
+
+53
+00:03:54.800 --> 00:04:01.419
+A respondent who does not live with a
+partner is never asked about the partner's
+
+54
+00:04:01.419 --> 00:04:01.750
+job.
+
+55
+00:04:02.000 --> 00:04:06.800
+The empty answer is structural: there was
+nothing to answer.
+
+56
+00:04:07.050 --> 00:04:13.195
+A respondent who does live with a partner
+and declines to say is a case of
+
+57
+00:04:13.195 --> 00:04:14.275
+non-response.
+
+58
+00:04:14.525 --> 00:04:18.528
+Both end up without a value, but they are
+different facts,
+
+59
+00:04:18.528 --> 00:04:21.150
+and they call for different treatment.
+
+60
+00:04:21.400 --> 00:04:25.825
+The first is not a data quality problem at
+all.
+
+61
+00:04:26.075 --> 00:04:31.525
+The second may be, if it is related to the
+answer that was withheld.
+
+62
+00:04:32.525 --> 00:04:39.359
+Three kinds of variable are present in
+every ESS file: identifiers, weights,
+
+63
+00:04:39.359 --> 00:04:44.125
+and substantive items with their
+missing-value codes.
+
+64
+00:04:44.375 --> 00:04:49.637
+Recode the codes to missing, and record
+why each value is missing,
+
+65
+00:04:49.637 --> 00:04:54.500
+because a refusal and a skipped question
+are different facts.
+
+66
+00:04:55.100 --> 00:05:01.500
+The last video of this lesson covers what
+you may and may not do with the data.
