@@ -21,7 +21,7 @@ objectives:
 
 #### Check your understanding
 
-For which variable is the arithmetic mean of the raw codes a defensible summary?
+For which variable is the arithmetic mean of the codes a defensible summary, once missing-value codes are set to missing?
 
 - **A.** `domicil` (type of place of residence, five categories).
 - **B.** `trstprl` (trust in parliament, 0–10).

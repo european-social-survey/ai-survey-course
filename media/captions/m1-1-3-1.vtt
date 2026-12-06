@@ -1,0 +1,214 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.700
+The first command most tutorials teach is
+describe.
+
+2
+00:00:04.950 --> 00:00:09.200
+Run it on an ESS file and it will tell you
+
+3
+00:00:09.200 --> 00:00:13.525
+that the mean place of residence is two
+point nine.
+
+4
+00:00:13.775 --> 00:00:20.800
+The variable has five categories, from big
+city to farm in the countryside.
+
+5
+00:00:21.050 --> 00:00:24.725
+The mean of their codes describes nothing.
+
+6
+00:00:24.975 --> 00:00:31.150
+General-purpose exploration treats every
+column as a measurement.
+
+7
+00:00:31.400 --> 00:00:36.541
+In survey data every column is an answer
+to a question,
+
+8
+00:00:36.541 --> 00:00:39.625
+on a scale that someone designed.
+
+9
+00:00:39.875 --> 00:00:47.200
+Exploring survey data means reading the
+numbers together with what they stand for.
+
+10
+00:00:47.800 --> 00:00:52.250
+Every survey variable arrives with meaning
+attached.
+
+11
+00:00:52.500 --> 00:00:58.750
+There is the question wording, which tells
+you what respondents were actually asked.
+
+12
+00:00:59.000 --> 00:01:04.075
+There is the response scale, which tells
+you what options they had.
+
+13
+00:01:04.325 --> 00:01:09.800
+And there are the value labels, which tell
+you what each number stands for.
+
+14
+00:01:10.050 --> 00:01:15.025
+Exploration starts here, in the codebook,
+not in the numbers.
+
+15
+00:01:15.625 --> 00:01:21.369
+Two items that look alike in a data frame,
+both running from zero to ten,
+
+16
+00:01:21.369 --> 00:01:27.270
+may differ in what the endpoints mean, in
+whether the midpoint has a label,
+
+17
+00:01:27.270 --> 00:01:31.125
+or in whether the question was asked of
+everyone.
+
+18
+00:01:31.525 --> 00:01:37.800
+Summary statistics mislead on survey
+scales in three typical ways.
+
+19
+00:01:38.050 --> 00:01:43.989
+With categorical codes, such as place of
+residence, the numbers are names,
+
+20
+00:01:43.989 --> 00:01:49.125
+or at most a loose order, and arithmetic
+on them is meaningless.
+
+21
+00:01:49.375 --> 00:01:54.993
+With short ordinal scales, such as
+political interest from one to four,
+
+22
+00:01:54.993 --> 00:01:58.950
+the order is meaningful but the distances
+are not.
+
+23
+00:01:59.200 --> 00:02:05.434
+A mean of two point seven assumes that the
+step from "very" to "quite" interested
+
+24
+00:02:05.434 --> 00:02:08.975
+equals the step from "hardly" to "not at
+all".
+
+25
+00:02:09.225 --> 00:02:15.156
+With eleven-point scales whose endpoints
+are labelled and whose middle is not,
+
+26
+00:02:15.156 --> 00:02:20.250
+it is common practice to treat the scale
+as approximately interval.
+
+27
+00:02:20.500 --> 00:02:24.065
+That is a defensible convention, not a
+fact,
+
+28
+00:02:24.065 --> 00:02:29.250
+and it should be accompanied by a look at
+the full distribution.
+
+29
+00:02:29.850 --> 00:02:34.425
+For survey data, exploration follows a
+sequence.
+
+30
+00:02:34.675 --> 00:02:39.737
+First, who is in the sample: how many
+respondents per country,
+
+31
+00:02:39.737 --> 00:02:43.575
+and how they are distributed by age and
+gender.
+
+32
+00:02:43.825 --> 00:02:50.350
+Second, what is missing and why: refusals,
+don't knows, questions not asked.
+
+33
+00:02:50.600 --> 00:02:57.075
+Third, how each variable is distributed,
+as a labelled frequency table.
+
+34
+00:02:57.325 --> 00:03:00.625
+Fourth, how the weights change the
+picture.
+
+35
+00:03:00.875 --> 00:03:03.150
+The order matters.
+
+36
+00:03:03.400 --> 00:03:09.183
+A distribution computed before you have
+dealt with missing codes is wrong,
+
+37
+00:03:09.183 --> 00:03:14.340
+and a distribution read without weights
+describes the respondents,
+
+38
+00:03:14.340 --> 00:03:15.825
+not the population.
+
+39
+00:03:16.425 --> 00:03:21.625
+The next two videos take the second and
+the fourth step in detail.
+
+40
+00:03:22.025 --> 00:03:28.412
+For each variable, ask what the question
+was, what the response options were,
+
+41
+00:03:28.412 --> 00:03:31.150
+and what kind of scale they form.
+
+42
+00:03:31.400 --> 00:03:38.075
+Then look at a labelled frequency table
+before any summary statistic.
+
+43
+00:03:38.675 --> 00:03:43.697
+The next video deals with the first thing
+such tables reveal:
+
+44
+00:03:43.697 --> 00:03:46.250
+the answers that are not there.
