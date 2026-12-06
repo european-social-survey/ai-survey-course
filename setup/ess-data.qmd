@@ -15,9 +15,10 @@ Lesson 1.2 and its lab walk through these steps in detail.
 
 ## Conditions of use, in short
 
-- Cite the data in any output, as the ESS requires.
-- Do not redistribute the files. Do not share them with other participants or upload them to public places.
-- Do not attempt to identify respondents.
+- Cite the data in any output, with the edition and DOI, as the ESS requires.
+- Use the data for non-commercial purposes only. ESS data are licensed under CC BY-NC-SA 4.0.
+- Do not post the data files elsewhere, not even a cleaned extract: the ESS recommends linking to its portal instead, and this course follows that recommendation. Do not share the files with other participants; each participant downloads them.
+- Do not attempt to identify respondents. The files are anonymised, and research ethics rule out undoing that.
 - Course rule: individual-level ESS records are not sent to external AI services (see [Start here](../start-here.qmd)).
 
 ## If you skipped a lab

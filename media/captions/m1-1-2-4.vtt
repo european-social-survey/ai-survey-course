@@ -1,0 +1,258 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.800
+ESS data cost nothing to download.
+
+2
+00:00:04.050 --> 00:00:09.225
+They still come with conditions, which you
+accept when you register.
+
+3
+00:00:09.475 --> 00:00:15.625
+You must cite the data, and you may use
+them only for non-commercial purposes.
+
+4
+00:00:15.875 --> 00:00:20.217
+The ESS asks you not to post the files
+elsewhere,
+
+5
+00:00:20.217 --> 00:00:27.750
+and the files are anonymised for a reason:
+nobody should try to identify respondents.
+
+6
+00:00:28.000 --> 00:00:33.510
+This course adds one working rule that
+follows from the same logic,
+
+7
+00:00:33.510 --> 00:00:38.690
+and I want to state it now, well before we
+reach the AI module:
+
+8
+00:00:38.690 --> 00:00:44.200
+individual-level ESS records do not leave
+your working environment.
+
+9
+00:00:44.800 --> 00:00:48.275
+Three conditions shape everyday work.
+
+10
+00:00:48.525 --> 00:00:50.650
+First, use.
+
+11
+00:00:50.900 --> 00:00:57.075
+The data are licensed for non-commercial
+use, such as research and teaching.
+
+12
+00:00:57.325 --> 00:00:59.700
+Second, citation.
+
+13
+00:00:59.950 --> 00:01:07.238
+Every output that uses ESS data cites the
+data set with its edition and DOI,
+
+14
+00:01:07.238 --> 00:01:11.650
+the persistent identifier given on the
+portal.
+
+15
+00:01:11.900 --> 00:01:17.737
+The DOI matters because the ESS releases
+corrected editions;
+
+16
+00:01:17.737 --> 00:01:23.575
+the citation tells a reader exactly which
+file you analysed.
+
+17
+00:01:23.825 --> 00:01:25.950
+Third, sharing.
+
+18
+00:01:26.200 --> 00:01:30.575
+You may share your code, your tables, and
+your figures.
+
+19
+00:01:30.825 --> 00:01:36.799
+The data files themselves are not posted,
+not even a cleaned extract:
+
+20
+00:01:36.799 --> 00:01:41.041
+the ESS recommends linking to its portal
+instead,
+
+21
+00:01:41.041 --> 00:01:44.850
+and this course follows that
+recommendation.
+
+22
+00:01:45.100 --> 00:01:50.573
+Anyone who wants to reproduce your work
+downloads the data themselves,
+
+23
+00:01:50.573 --> 00:01:52.450
+in the edition you cite.
+
+24
+00:01:52.850 --> 00:01:57.675
+The ESS file contains no names or
+addresses.
+
+25
+00:01:57.925 --> 00:02:02.300
+That does not make re-identification
+impossible.
+
+26
+00:02:02.550 --> 00:02:09.563
+Each detailed variable narrows the group a
+respondent belongs to: a region,
+
+27
+00:02:09.563 --> 00:02:14.800
+an exact age, a country of birth, an
+unusual occupation.
+
+28
+00:02:15.050 --> 00:02:19.975
+Combine enough of them and the group may
+contain one person.
+
+29
+00:02:20.225 --> 00:02:24.775
+Nobody in this course will try to do that
+deliberately.
+
+30
+00:02:25.025 --> 00:02:29.349
+The rule also rules out the accidental
+version:
+
+31
+00:02:29.349 --> 00:02:36.800
+publishing a table so detailed that a cell
+describes one identifiable respondent.
+
+32
+00:02:37.050 --> 00:02:43.825
+When a cell in your table holds very few
+cases, merge categories or suppress it.
+
+33
+00:02:44.425 --> 00:02:46.775
+Now the workshop rule.
+
+34
+00:02:47.025 --> 00:02:54.345
+Sending individual-level records to an
+external AI service is a transfer of data
+
+35
+00:02:54.345 --> 00:02:55.900
+to a third party.
+
+36
+00:02:56.150 --> 00:02:59.878
+You do not control what happens to them
+there,
+
+37
+00:02:59.878 --> 00:03:06.039
+and anonymised data protect respondents
+only as long as they stay in careful
+
+38
+00:03:06.039 --> 00:03:06.525
+hands.
+
+39
+00:03:06.775 --> 00:03:14.025
+So in this course, ESS microdata are not
+sent to external AI services.
+
+40
+00:03:14.625 --> 00:03:20.150
+Not a sample of rows, not rows without the
+identifier column.
+
+41
+00:03:20.400 --> 00:03:25.051
+What may be sent is what contains no
+individual records:
+
+42
+00:03:25.051 --> 00:03:31.363
+aggregated results you computed, such as a
+table of country means; metadata,
+
+43
+00:03:31.363 --> 00:03:35.017
+such as variable names and question
+wording;
+
+44
+00:03:35.017 --> 00:03:41.329
+and synthetic data that imitate the
+structure of the file without containing
+
+45
+00:03:41.329 --> 00:03:42.575
+any respondent.
+
+46
+00:03:42.825 --> 00:03:47.206
+This is a rule of data governance, not a
+technicality,
+
+47
+00:03:47.206 --> 00:03:53.696
+and you will meet it again whenever an
+exercise involves a model running outside
+
+48
+00:03:53.696 --> 00:03:55.400
+your own environment.
+
+49
+00:03:56.400 --> 00:04:00.950
+Keep the rule in mind as a matter of data
+governance.
+
+50
+00:04:01.200 --> 00:04:06.678
+A table of country means may be shared
+with an external service;
+
+51
+00:04:06.678 --> 00:04:09.075
+rows of respondents may not.
+
+52
+00:04:09.675 --> 00:04:14.700
+In Module 3 every exercise is built to
+respect this.
+
+53
+00:04:14.950 --> 00:04:18.462
+Now read the two short guides that follow,
+
+54
+00:04:18.462 --> 00:04:22.225
+then download your first ESS file in the
+lab.
