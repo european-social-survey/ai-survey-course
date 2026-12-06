@@ -1,0 +1,273 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.188
+Ask ten thousand people for their
+household income and a substantial share
+
+2
+00:00:06.188 --> 00:00:07.275
+will decline.
+
+3
+00:00:07.525 --> 00:00:09.450
+Who are they?
+
+4
+00:00:09.700 --> 00:00:16.135
+If refusals are more common at the top and
+the bottom of the income distribution,
+
+5
+00:00:16.135 --> 00:00:21.775
+then the incomes you did observe are not a
+fair picture of all incomes.
+
+6
+00:00:22.025 --> 00:00:27.454
+The answers that are missing carry
+information about the ones that are
+
+7
+00:00:27.454 --> 00:00:28.075
+present.
+
+8
+00:00:28.325 --> 00:00:34.022
+Before you analyse a variable, you need to
+know how much of it is missing,
+
+9
+00:00:34.022 --> 00:00:38.950
+for what recorded reason, and whether the
+gaps follow a pattern.
+
+10
+00:00:39.550 --> 00:00:44.593
+The statistical literature distinguishes
+three mechanisms,
+
+11
+00:00:44.593 --> 00:00:47.375
+and each has a survey intuition.
+
+12
+00:00:47.625 --> 00:00:50.035
+Missing completely at random:
+
+13
+00:00:50.035 --> 00:00:56.350
+whether a value is missing has nothing to
+do with anything, observed or not.
+
+14
+00:00:56.600 --> 00:00:59.900
+A questionnaire page lost in the post.
+
+15
+00:01:00.150 --> 00:01:04.025
+This is the comfortable case, and the rare
+one.
+
+16
+00:01:04.275 --> 00:01:10.250
+Missing at random: missingness depends on
+variables you did observe.
+
+17
+00:01:10.500 --> 00:01:15.567
+Older respondents skip questions about
+internet use more often,
+
+18
+00:01:15.567 --> 00:01:18.222
+but among people of the same age,
+
+19
+00:01:18.222 --> 00:01:23.450
+skipping is unrelated to how much they
+actually use the internet.
+
+20
+00:01:23.700 --> 00:01:27.725
+Because age is in the data, you can
+account for it.
+
+21
+00:01:27.975 --> 00:01:33.811
+Missing not at random: missingness depends
+on the missing value itself,
+
+22
+00:01:33.811 --> 00:01:37.675
+even after you account for everything
+observed.
+
+23
+00:01:37.925 --> 00:01:44.475
+People with very high incomes decline to
+state their income because it is high.
+
+24
+00:01:44.725 --> 00:01:48.725
+This case cannot be repaired from the data
+alone.
+
+25
+00:01:49.325 --> 00:01:55.100
+Now the audit itself, on the file you
+cleaned in the previous lab.
+
+26
+00:01:55.350 --> 00:02:03.400
+In that lab you recoded missing values but
+kept the reason in a separate flag column.
+
+27
+00:02:03.650 --> 00:02:06.650
+That decision pays off now.
+
+28
+00:02:06.900 --> 00:02:10.140
+Instead of one count of empty cells,
+
+29
+00:02:10.140 --> 00:02:15.000
+we get a table by variable and by type of
+missingness.
+
+30
+00:02:15.250 --> 00:02:20.300
+The two trust items and satisfaction with
+democracy lose between
+
+31
+00:02:20.300 --> 00:02:27.050
+one and a half and three and a half per
+cent each, mostly as don't know.
+
+32
+00:02:27.300 --> 00:02:34.825
+Household income stands out: twenty-one
+per cent missing, most of it refusals.
+
+33
+00:02:35.075 --> 00:02:40.475
+A count of empty cells would have told you
+the size of the problem.
+
+34
+00:02:40.725 --> 00:02:44.375
+The table by type tells you its nature.
+
+35
+00:02:44.975 --> 00:02:51.300
+Two plots from the missingno library show
+patterns that a table cannot.
+
+36
+00:02:51.550 --> 00:02:58.373
+The matrix draws every respondent as a row
+and every variable as a column,
+
+37
+00:02:58.373 --> 00:03:01.600
+with gaps where values are missing.
+
+38
+00:03:01.850 --> 00:03:07.107
+The gaps in the two trust items often fall
+in the same rows,
+
+39
+00:03:07.107 --> 00:03:11.225
+while the gaps in income mostly fall
+elsewhere.
+
+40
+00:03:11.475 --> 00:03:14.352
+The heatmap puts a number on that:
+
+41
+00:03:14.352 --> 00:03:21.375
+the correlation between being missing on
+one variable and being missing on another.
+
+42
+00:03:21.625 --> 00:03:25.075
+A high value suggests a common cause,
+
+43
+00:03:25.075 --> 00:03:31.975
+such as a respondent who disengaged from a
+whole section of the interview.
+
+44
+00:03:32.225 --> 00:03:36.375
+That is a lead for the mechanism, not a
+proof.
+
+45
+00:03:36.975 --> 00:03:40.825
+One distinction deserves its own warning.
+
+46
+00:03:41.075 --> 00:03:47.003
+A respondent who was not asked about their
+partner, because they have none,
+
+47
+00:03:47.003 --> 00:03:48.900
+is not a non-respondent.
+
+48
+00:03:49.150 --> 00:03:52.975
+A respondent who was asked and refused is.
+
+49
+00:03:53.225 --> 00:03:57.324
+If both become the same empty cell without
+a record,
+
+50
+00:03:57.324 --> 00:04:03.157
+the missing share on that item mixes a
+structural fact with a data quality
+
+51
+00:04:03.157 --> 00:04:06.625
+signal, and you can no longer separate
+them.
+
+52
+00:04:06.875 --> 00:04:11.975
+This is why the course recodes to missing
+and keeps the reason.
+
+53
+00:04:13.175 --> 00:04:19.450
+You can show from the data that
+missingness depends on observed variables.
+
+54
+00:04:19.700 --> 00:04:25.930
+You cannot show from the data alone that
+it does not depend on the missing value
+
+55
+00:04:25.930 --> 00:04:26.475
+itself.
+
+56
+00:04:26.725 --> 00:04:31.750
+So the mechanism is an assumption that you
+state and defend.
+
+57
+00:04:32.350 --> 00:04:36.200
+In this module we diagnose and document.
+
+58
+00:04:36.450 --> 00:04:42.250
+In Module 2 we treat missing data with
+multiple imputation.
