@@ -1,0 +1,198 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.150
+I am going to compute the same
+distribution twice.
+
+2
+00:00:04.400 --> 00:00:08.775
+Same variable, same country, same
+respondents.
+
+3
+00:00:09.025 --> 00:00:13.125
+The first version counts every respondent
+once.
+
+4
+00:00:13.375 --> 00:00:17.025
+The second uses the analysis weight.
+
+5
+00:00:17.275 --> 00:00:19.775
+The percentages differ.
+
+6
+00:00:20.025 --> 00:00:23.875
+Neither calculation contains an error.
+
+7
+00:00:24.125 --> 00:00:30.605
+They answer different questions: the first
+describes the people who were interviewed,
+
+8
+00:00:30.605 --> 00:00:34.950
+the second estimates the population they
+were drawn from.
+
+9
+00:00:35.550 --> 00:00:42.275
+This is the first of three demonstrations
+in this module of what weights do.
+
+10
+00:00:42.525 --> 00:00:49.200
+Satisfaction with democracy is measured on
+a scale from zero to ten.
+
+11
+00:00:49.450 --> 00:00:54.700
+To make the table readable, I group it
+into five bands.
+
+12
+00:00:54.950 --> 00:01:00.425
+The unweighted distribution counts each
+respondent once.
+
+13
+00:01:00.675 --> 00:01:04.575
+Twenty-eight point eight per cent of
+respondents
+
+14
+00:01:04.575 --> 00:01:07.825
+place themselves between eight and ten.
+
+15
+00:01:08.075 --> 00:01:11.900
+This is a correct description of the
+sample.
+
+16
+00:01:12.150 --> 00:01:16.175
+It is not yet a statement about the
+country.
+
+17
+00:01:16.775 --> 00:01:19.675
+Now the same table with anweight.
+
+18
+00:01:19.925 --> 00:01:24.125
+Each respondent counts in proportion to
+their weight.
+
+19
+00:01:24.375 --> 00:01:28.100
+Here are the two distributions side by
+side.
+
+20
+00:01:28.350 --> 00:01:34.950
+The largest shift is in the six to seven
+band: three point one percentage points.
+
+21
+00:01:35.200 --> 00:01:39.617
+How far a distribution moves depends on
+the variable,
+
+22
+00:01:39.617 --> 00:01:42.200
+and the next segment shows why.
+
+23
+00:01:42.800 --> 00:01:47.800
+The difference comes from groups that are
+over- or under-represented
+
+24
+00:01:47.800 --> 00:01:49.400
+among respondents.
+
+25
+00:01:49.650 --> 00:01:51.925
+Look at education.
+
+26
+00:01:52.175 --> 00:01:57.900
+Among respondents, forty-eight point four
+per cent have higher education.
+
+27
+00:01:58.150 --> 00:02:02.425
+Weighted, the share is thirty-six point
+six per cent.
+
+28
+00:02:02.675 --> 00:02:07.707
+People with higher education more often
+agree to an interview,
+
+29
+00:02:07.707 --> 00:02:10.061
+so they are over-represented,
+
+30
+00:02:10.061 --> 00:02:14.850
+and the post-stratification weight reduces
+their influence.
+
+31
+00:02:15.100 --> 00:02:21.826
+Any variable related to education, and
+satisfaction with democracy is one,
+
+32
+00:02:21.826 --> 00:02:24.825
+inherits part of that correction.
+
+33
+00:02:25.075 --> 00:02:30.650
+Variables unrelated to the groups used in
+weighting barely move.
+
+34
+00:02:31.850 --> 00:02:34.925
+What would it mean to ignore the
+difference?
+
+35
+00:02:35.175 --> 00:02:41.387
+It would mean presenting a statement about
+respondents as a statement about a
+
+36
+00:02:41.387 --> 00:02:42.275
+population.
+
+37
+00:02:42.525 --> 00:02:45.894
+When weighted and unweighted results
+differ,
+
+38
+00:02:45.894 --> 00:02:52.020
+the difference tells you that the achieved
+sample departs from the population on
+
+39
+00:02:52.020 --> 00:02:54.700
+something related to your variable.
+
+40
+00:02:54.950 --> 00:03:00.750
+Report population estimates with weights,
+and say which weight you used.
+
+41
+00:03:01.350 --> 00:03:08.350
+In the last video of this lesson we look
+at oddities specific to survey responses
+
+42
+00:03:08.350 --> 00:03:11.375
+and at automated profiling reports.
