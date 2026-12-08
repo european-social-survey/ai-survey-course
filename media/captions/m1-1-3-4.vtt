@@ -1,0 +1,231 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.175
+One respondent answered five to all ten
+items in a battery about trust.
+
+2
+00:00:06.425 --> 00:00:09.700
+Perhaps that is a considered view.
+
+3
+00:00:09.950 --> 00:00:13.975
+Perhaps the respondent wanted the
+interview to end.
+
+4
+00:00:14.225 --> 00:00:20.281
+A single case cannot tell you which, but
+the share of such cases in a country,
+
+5
+00:00:20.281 --> 00:00:26.725
+or for a particular interviewer or mode,
+can tell you something about data quality.
+
+6
+00:00:26.975 --> 00:00:31.114
+Survey data have their own
+typical irregularities,
+
+7
+00:00:31.114 --> 00:00:35.750
+and a general-purpose data check will not
+look for them.
+
+8
+00:00:36.350 --> 00:00:41.925
+Identical answers across a battery are
+called straightlining.
+
+9
+00:00:42.175 --> 00:00:45.884
+Counting it is simple:
+for each respondent,
+
+10
+00:00:45.884 --> 00:00:51.750
+check whether all answered items in the
+battery have the same value.
+
+11
+00:00:52.000 --> 00:00:57.103
+Restrict the count to respondents who
+answered every item,
+
+12
+00:00:57.103 --> 00:01:03.350
+otherwise someone with one valid answer
+would count as a straightliner.
+
+13
+00:01:03.950 --> 00:01:10.950
+Shares differ between countries, here from
+zero point seven to twelve per cent.
+
+14
+00:01:11.200 --> 00:01:17.200
+Treat this as a signal to examine, not as
+proof of carelessness.
+
+15
+00:01:17.800 --> 00:01:25.600
+On a battery where all items measure one
+attitude, consistent answers are expected.
+
+16
+00:01:25.850 --> 00:01:31.314
+The signal is stronger where items point
+in different directions,
+
+17
+00:01:31.314 --> 00:01:36.525
+or where the share concentrates among
+particular interviewers.
+
+18
+00:01:36.925 --> 00:01:42.600
+On zero-to-ten scales, answers often pile
+up at five.
+
+19
+00:01:42.850 --> 00:01:49.025
+Here, twenty-six point six per cent of
+answers are exactly five.
+
+20
+00:01:49.275 --> 00:01:53.400
+Some of this is genuine moderate opinion.
+
+21
+00:01:53.650 --> 00:01:58.467
+Some of it is a way of saying
+"I have no particular view"
+
+22
+00:01:58.467 --> 00:02:00.875
+without saying "don't know".
+
+23
+00:02:01.125 --> 00:02:07.200
+Heaping at the midpoint reduces variance
+and weakens correlations,
+
+24
+00:02:07.200 --> 00:02:11.250
+so it matters for every analysis
+downstream.
+
+25
+00:02:11.500 --> 00:02:18.475
+It is also a reason to look at the full
+distribution rather than the mean alone.
+
+26
+00:02:19.075 --> 00:02:22.750
+A third kind of irregularity is a value
+
+27
+00:02:22.750 --> 00:02:27.650
+that is valid in format
+but implausible in substance.
+
+28
+00:02:27.900 --> 00:02:32.625
+An age below the lower limit of the target
+population.
+
+29
+00:02:32.875 --> 00:02:37.050
+A household with an implausible number of
+members.
+
+30
+00:02:37.300 --> 00:02:43.825
+Such values can be data entry errors, or
+they can be correct and unusual.
+
+31
+00:02:44.075 --> 00:02:46.775
+Do not correct them silently.
+
+32
+00:02:47.025 --> 00:02:50.928
+Check the codebook and the documentation,
+decide,
+
+33
+00:02:50.928 --> 00:02:56.025
+and record the decision in a text cell, as
+you would any recode.
+
+34
+00:02:56.625 --> 00:03:03.279
+Automated profiling reports, such as the
+one produced by fg-data-profiling,
+
+35
+00:03:03.279 --> 00:03:06.650
+give a quick overview of a whole file.
+
+36
+00:03:06.900 --> 00:03:12.400
+I am running it here on the synthetic
+course data, before recoding.
+
+37
+00:03:12.650 --> 00:03:19.300
+In a minute it produces distributions,
+correlations, and a list of warnings.
+
+38
+00:03:19.550 --> 00:03:23.050
+Look at the trust in parliament variable.
+
+39
+00:03:23.300 --> 00:03:28.838
+The report flags extreme values, and it is
+right that they are extreme:
+
+40
+00:03:28.838 --> 00:03:33.050
+they are seventy-seven, eighty-eight, and
+ninety-nine.
+
+41
+00:03:33.300 --> 00:03:36.850
+The report has no access to the codebook.
+
+42
+00:03:37.850 --> 00:03:41.537
+Automated reports are useful
+for a first overview
+
+43
+00:03:41.537 --> 00:03:45.225
+and for catching what you
+did not think to check.
+
+44
+00:03:45.475 --> 00:03:48.335
+They read numbers without the codebook,
+
+45
+00:03:48.335 --> 00:03:53.175
+so they will happily report eighty-eight
+as a frequent high value.
+
+46
+00:03:53.425 --> 00:03:56.660
+Use them after recoding missing values,
+
+47
+00:03:56.660 --> 00:04:00.475
+and treat their output as a list of
+questions.
+
+48
+00:04:01.075 --> 00:04:06.200
+In the lab you will build a full data
+profile for one country.

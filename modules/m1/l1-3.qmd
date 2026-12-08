@@ -176,7 +176,7 @@ Ungraded questions with feedback on every option. They do not count towards anyt
 
 **Research problem.** You are preparing a short data profile of one ESS country for colleagues who will analyse political trust there. They need to know who is in the sample, what is missing and why, and how far weighting changes the basic distributions. This notebook is the **prototype of the module assignment** at the end of the module.
 
-**Data.** `ess_clean_step1.parquet` from Lab M1L2 (if you did not complete that lab, the catch-up notebook described in the Data Annex rebuilds this file from your own ESS download). **Libraries:** `pandas`, `numpy`, `missingno`, `seaborn`, `ydata-profiling` (optional). **Runtime:** CPU.
+**Data.** `ess_clean_step1.parquet` from Lab M1L2 (if you did not complete that lab, the catch-up notebook described in the Data Annex rebuilds this file from your own ESS download). **Libraries:** `pandas`, `numpy`, `missingno`, `seaborn`, `fg-data-profiling` (optional). **Runtime:** CPU.
 
 ### Tasks
 
