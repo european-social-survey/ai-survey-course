@@ -217,6 +217,9 @@ edu_map = {1: 'lower', 2: 'lower', 3: 'medium', 4: 'medium',
            5: 'higher', 6: 'higher', 7: 'higher'}          # 0 and 55 become missing
 df['edu3'] = pd.Categorical(df['eisced'].map(edu_map),
                             categories=['lower', 'medium', 'higher'], ordered=True)
+# Check: every old code in exactly one new category, or in missing.
+# The new variable as object, not category, so that crosstab keeps the missing column.
+pd.crosstab(df['eisced'], df['edu3'].astype(object), dropna=False)
 
 # Turnout: 1 voted, 0 did not vote; 'not eligible' (3) becomes missing
 df['vote_bin'] = df['vote'].map({1: 1, 2: 0})
@@ -277,7 +280,7 @@ Ungraded questions with feedback on every option. They do not count towards anyt
 <details class="answer-key">
 <summary>Answer key (open after you have tried the tasks)</summary>
 
-- Task 1: every cross-tabulation of old against new shows each original code in exactly one new category; `vote` value 3 appears under missing in `vote_bin`.
+- Task 1: every cross-tabulation of old against new shows each original code in exactly one new category or under missing; `vote` value 3 appears under missing in `vote_bin`, and `eisced` code 55 under missing in `edu3`. For a categorical new variable, `pd.crosstab(..., dropna=False)` shows no missing column; convert it with `.astype(object)` first, as in the reading.
 - Task 2: `np.sum(w[ok] * x[ok]) / np.sum(w[ok])`. Both assertions pass.
 - Task 3: `counts.sum(axis=1)`. Each row of `row_pct` sums to 100. Reading: compare the share in "high (7–10)" across the three education rows.
 - Task 4: Cramér's V in ESS country files is typically small for this table (roughly 0.05 to 0.15); gamma is positive where trust rises with education. Acceptable interpretation: "The association is weak in absolute terms; higher education goes with somewhat higher trust in the legal system." The chi-square p-value on rescaled weighted counts is not design-based and is not reported as a test here.

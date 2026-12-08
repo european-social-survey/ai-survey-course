@@ -1,0 +1,305 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.700
+Suppose you add up six items about
+immigration to form an index.
+
+2
+00:00:05.950 --> 00:00:10.625
+On some of them a high number means a
+favourable view.
+
+3
+00:00:10.875 --> 00:00:15.175
+On others a high number means a
+restrictive view.
+
+4
+00:00:15.425 --> 00:00:20.910
+The sum will be computed without
+complaint, and it will mean nothing,
+
+5
+00:00:20.910 --> 00:00:25.600
+because agreement on one item cancels
+agreement on another.
+
+6
+00:00:25.850 --> 00:00:30.225
+Mixed polarity is common in ESS batteries.
+
+7
+00:00:30.475 --> 00:00:34.239
+It is the single most
+damaging recoding error,
+
+8
+00:00:34.239 --> 00:00:37.675
+because nothing downstream will reveal it.
+
+9
+00:00:38.275 --> 00:00:42.600
+The most common recode
+collapses categories.
+
+10
+00:00:42.850 --> 00:00:47.925
+The harmonised education variable has
+seven levels.
+
+11
+00:00:48.175 --> 00:00:53.825
+A dictionary maps them onto three: lower,
+medium, higher.
+
+12
+00:00:54.075 --> 00:01:00.392
+Codes not in the dictionary, here zero and
+fifty-five, become missing,
+
+13
+00:01:00.392 --> 00:01:06.800
+which is what we want, and the result is
+stored as an ordered category.
+
+14
+00:01:07.050 --> 00:01:10.000
+Turnout works the same way.
+
+15
+00:01:10.250 --> 00:01:17.180
+"Voted" becomes one, "did not vote"
+becomes zero, and "not eligible to vote",
+
+16
+00:01:17.180 --> 00:01:19.700
+code three, becomes missing.
+
+17
+00:01:19.950 --> 00:01:25.525
+Leaving it in would count people who could
+not vote as abstainers.
+
+18
+00:01:25.775 --> 00:01:32.725
+Each recode is followed by a crosstab of
+the old variable against the new one.
+
+19
+00:01:32.975 --> 00:01:39.710
+Every old code should appear in exactly
+one new category, or in missing,
+
+20
+00:01:39.710 --> 00:01:41.300
+and nowhere else.
+
+21
+00:01:41.900 --> 00:01:46.075
+Continuous variables are often grouped.
+
+22
+00:01:46.325 --> 00:01:50.700
+pd.cut uses boundaries you choose.
+
+23
+00:01:50.950 --> 00:01:58.363
+Age groups fifteen to twenty-nine, thirty
+to forty-nine, fifty to sixty-nine,
+
+24
+00:01:58.363 --> 00:01:60.000
+seventy and over.
+
+25
+00:02:00.250 --> 00:02:06.375
+Fixed boundaries keep the groups
+comparable across countries and rounds.
+
+26
+00:02:06.625 --> 00:02:12.463
+pd.qcut takes the boundaries from the
+quantiles of the data,
+
+27
+00:02:12.463 --> 00:02:17.425
+here quarters of years of
+education in one country.
+
+28
+00:02:17.675 --> 00:02:22.582
+Because many respondents report the same
+number of years,
+
+29
+00:02:22.582 --> 00:02:26.800
+the groups are only as
+equal as these ties allow.
+
+30
+00:02:27.050 --> 00:02:31.590
+And the boundaries differ
+from one country to another,
+
+31
+00:02:31.590 --> 00:02:37.475
+so a "top quarter" in one country is not
+the same thing as in another.
+
+32
+00:02:37.725 --> 00:02:41.138
+Use fixed boundaries when you compare;
+
+33
+00:02:41.138 --> 00:02:45.000
+quantiles when you
+describe one population.
+
+34
+00:02:45.600 --> 00:02:49.900
+Now polarity, using two immigration items.
+
+35
+00:02:50.150 --> 00:02:56.628
+The first asks whether immigration is bad
+or good for the country's economy,
+
+36
+00:02:56.628 --> 00:02:59.100
+from zero, bad, to ten, good.
+
+37
+00:02:59.350 --> 00:03:02.025
+Higher means more favourable.
+
+38
+00:03:02.275 --> 00:03:08.362
+The second asks how many people of the
+same ethnic group as the majority the
+
+39
+00:03:08.362 --> 00:03:14.369
+country should allow to come and live
+there, from one, allow many, to four,
+
+40
+00:03:14.369 --> 00:03:15.250
+allow none.
+
+41
+00:03:15.500 --> 00:03:18.225
+Higher means more restrictive.
+
+42
+00:03:18.475 --> 00:03:24.350
+Before these two can enter one index, one
+of them has to be reversed.
+
+43
+00:03:24.600 --> 00:03:30.125
+The formula is the maximum plus the
+minimum, minus the value.
+
+44
+00:03:30.375 --> 00:03:36.232
+For a scale from one to four, that is five
+minus x: one becomes four,
+
+45
+00:03:36.232 --> 00:03:37.675
+four becomes one.
+
+46
+00:03:37.925 --> 00:03:43.625
+Check it with a crosstab of the original
+against the reversed variable.
+
+47
+00:03:43.875 --> 00:03:47.112
+The counts should sit
+on a single diagonal,
+
+48
+00:03:47.112 --> 00:03:50.575
+running from the top
+right to the bottom left.
+
+49
+00:03:50.825 --> 00:03:54.525
+Any count off that diagonal is an error.
+
+50
+00:03:55.125 --> 00:03:58.591
+Different scale lengths
+are a separate matter:
+
+51
+00:03:58.591 --> 00:04:02.734
+before combining a four-point and an
+eleven-point item,
+
+52
+00:04:02.734 --> 00:04:06.200
+you also have to bring
+them to a common range.
+
+53
+00:04:06.600 --> 00:04:10.525
+Three conventions keep recoding traceable.
+
+54
+00:04:10.775 --> 00:04:17.962
+Every derived variable gets a new name,
+with a suffix that says what happened:
+
+55
+00:04:17.962 --> 00:04:25.425
+_r for reversed, a number for the count of
+categories, _bin for a binary version.
+
+56
+00:04:25.675 --> 00:04:29.061
+The original stays in the file, untouched,
+
+57
+00:04:29.061 --> 00:04:32.850
+so that every recode can
+be checked against it.
+
+58
+00:04:33.100 --> 00:04:39.218
+And every recode is described in a text
+cell: which variable, which rule,
+
+59
+00:04:39.218 --> 00:04:41.900
+which direction the result runs.
+
+60
+00:04:42.900 --> 00:04:46.775
+Three habits prevent most recoding errors.
+
+61
+00:04:47.025 --> 00:04:50.675
+Give every derived variable a new name.
+
+62
+00:04:50.925 --> 00:04:57.875
+Check each recode with a cross-tabulation
+of the old variable against the new one.
+
+63
+00:04:58.125 --> 00:05:01.975
+Write down the direction
+of every scale you use.
+
+64
+00:05:02.225 --> 00:05:06.651
+With clean, consistently
+coded variables in place,
+
+65
+00:05:06.651 --> 00:05:09.750
+we can compute
+weighted statistics.
