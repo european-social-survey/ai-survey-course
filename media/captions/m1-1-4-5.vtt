@@ -1,0 +1,236 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.575
+Here is a table of education by trust in
+the legal system.
+
+2
+00:00:05.825 --> 00:00:11.900
+I can ask what share of highly educated
+respondents report high trust.
+
+3
+00:00:12.150 --> 00:00:18.075
+I can also ask what share of high-trust
+respondents are highly educated.
+
+4
+00:00:18.325 --> 00:00:20.744
+The cell counts are identical;
+
+5
+00:00:20.744 --> 00:00:24.775
+the percentages and the
+conclusions are different.
+
+6
+00:00:25.175 --> 00:00:29.075
+pd.crosstab builds the table.
+
+7
+00:00:29.325 --> 00:00:32.700
+By default it counts respondents.
+
+8
+00:00:32.950 --> 00:00:37.948
+To weight it, pass the weight as values
+and ask for the sum:
+
+9
+00:00:37.948 --> 00:00:43.362
+each cell then holds the sum of weights of
+the respondents in it,
+
+10
+00:00:43.362 --> 00:00:49.609
+a number proportional to the population in
+that cell rather than a count of
+
+11
+00:00:49.609 --> 00:00:50.525
+interviews.
+
+12
+00:00:50.775 --> 00:00:58.825
+normalize set to index turns each row into
+percentages that add up to one hundred.
+
+13
+00:00:59.075 --> 00:01:03.250
+Multiply by a hundred for readability.
+
+14
+00:01:03.500 --> 00:01:06.710
+Among those with higher education,
+
+15
+00:01:06.710 --> 00:01:14.451
+seventeen point nine per cent report high
+trust; among those with lower education,
+
+16
+00:01:14.451 --> 00:01:17.000
+sixteen point two per cent.
+
+17
+00:01:17.400 --> 00:01:23.988
+The convention is to compute percentages
+within the categories of the variable you
+
+18
+00:01:23.988 --> 00:01:29.050
+treat as explanatory, and then compare
+across those categories.
+
+19
+00:01:29.650 --> 00:01:33.372
+Here education is treated as explanatory,
+
+20
+00:01:33.372 --> 00:01:40.000
+so percentages run within each education
+level and we compare the levels.
+
+21
+00:01:40.250 --> 00:01:44.825
+Nothing in the data says
+which variable explains which.
+
+22
+00:01:45.075 --> 00:01:50.250
+That is a decision you make on theoretical
+grounds and state.
+
+23
+00:01:50.650 --> 00:01:53.550
+Percentages show the pattern.
+
+24
+00:01:53.800 --> 00:01:58.900
+A measure of association puts its strength
+in one number.
+
+25
+00:01:59.150 --> 00:02:04.350
+The chi-square test asks whether there is
+any association at all.
+
+26
+00:02:04.600 --> 00:02:11.525
+With large samples, the answer is almost
+always yes, so on its own it says little.
+
+27
+00:02:12.125 --> 00:02:17.825
+Cramér's V measures strength for nominal
+tables, from zero to one.
+
+28
+00:02:18.075 --> 00:02:24.069
+When both variables are ordinal, as
+education and trust bands are here,
+
+29
+00:02:24.069 --> 00:02:27.699
+Goodman and Kruskal's
+gamma uses the order:
+
+30
+00:02:27.699 --> 00:02:34.452
+it compares pairs of respondents and asks
+whether the one higher on education is
+
+31
+00:02:34.452 --> 00:02:36.225
+also higher on trust.
+
+32
+00:02:36.475 --> 00:02:39.450
+Here gamma is zero point one.
+
+33
+00:02:39.700 --> 00:02:41.266
+One technical note:
+
+34
+00:02:41.266 --> 00:02:47.860
+compute these measures on weighted counts
+rescaled to the number of valid cases,
+
+35
+00:02:47.860 --> 00:02:49.261
+as the lab shows,
+
+36
+00:02:49.261 --> 00:02:55.525
+so that the weights change the proportions
+but not the apparent sample size.
+
+37
+00:02:55.925 --> 00:03:02.650
+For two variables with many values,
+correlation coefficients do the same job.
+
+38
+00:03:02.900 --> 00:03:09.353
+Pearson's coefficient measures linear
+association between two interval
+
+39
+00:03:09.353 --> 00:03:10.275
+variables.
+
+40
+00:03:10.525 --> 00:03:16.725
+Spearman's uses ranks, so it suits ordinal
+or strongly skewed variables.
+
+41
+00:03:16.975 --> 00:03:24.256
+Kendall's also uses ranks and handles the
+many ties typical of short survey scales
+
+42
+00:03:24.256 --> 00:03:24.700
+well.
+
+43
+00:03:24.950 --> 00:03:29.900
+In pandas, all three are one argument of
+the same method.
+
+44
+00:03:30.900 --> 00:03:33.317
+Percentages show the pattern,
+
+45
+00:03:33.317 --> 00:03:40.067
+and a measure of association summarises
+its strength in one number chosen to suit
+
+46
+00:03:40.067 --> 00:03:41.400
+the scale types.
+
+47
+00:03:41.650 --> 00:03:43.127
+Keep one caution:
+
+48
+00:03:43.127 --> 00:03:49.992
+a significance test computed on weighted
+counts does not account for the sample
+
+49
+00:03:49.992 --> 00:03:50.600
+design.
+
+50
+00:03:51.200 --> 00:03:57.372
+In the lab you will build the clean
+dataset for the rest of the course and
+
+51
+00:03:57.372 --> 00:04:00.125
+replicate a published ESS figure.
