@@ -1,0 +1,234 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.950
+Pandas will compute the mean of any column
+that contains numbers.
+
+2
+00:00:06.200 --> 00:00:10.825
+It will not ask whether the numbers
+measure anything.
+
+3
+00:00:11.075 --> 00:00:16.919
+In an ESS file, political interest is
+coded one to four,
+
+4
+00:00:16.919 --> 00:00:20.050
+and one means very interested.
+
+5
+00:00:20.300 --> 00:00:24.600
+Place of residence is coded one to five.
+
+6
+00:00:24.850 --> 00:00:27.350
+Age is in years.
+
+7
+00:00:27.600 --> 00:00:30.315
+All three are stored as numbers;
+
+8
+00:00:30.315 --> 00:00:35.150
+only one of them supports a mean without
+further thought.
+
+9
+00:00:35.400 --> 00:00:39.600
+The software cannot make this distinction
+for you.
+
+10
+00:00:40.200 --> 00:00:44.850
+Two structures carry almost everything in
+this course.
+
+11
+00:00:45.100 --> 00:00:49.330
+A Series is one column
+of values with an index,
+
+12
+00:00:49.330 --> 00:00:55.000
+the row labels that keep each value
+attached to its respondent.
+
+13
+00:00:55.250 --> 00:01:00.750
+A DataFrame is a table of Series that
+share that index.
+
+14
+00:01:01.000 --> 00:01:05.700
+Single square brackets with a name give
+you a Series.
+
+15
+00:01:05.950 --> 00:01:11.175
+Double brackets with a list give you a
+smaller DataFrame.
+
+16
+00:01:11.425 --> 00:01:16.127
+And loc selects rows
+and columns together: here,
+
+17
+00:01:16.127 --> 00:01:19.850
+the age of respondents in one country.
+
+18
+00:01:20.100 --> 00:01:23.275
+The index is what makes this safe.
+
+19
+00:01:23.875 --> 00:01:28.467
+When you compute something on a selection
+and put it back,
+
+20
+00:01:28.467 --> 00:01:32.425
+each value returns to the respondent it
+came from.
+
+21
+00:01:32.825 --> 00:01:38.749
+The distinction you need is the classic
+one between levels of measurement,
+
+22
+00:01:38.749 --> 00:01:40.750
+applied to a survey file.
+
+23
+00:01:41.000 --> 00:01:47.750
+Nominal variables name categories:
+country, type of place of residence.
+
+24
+00:01:48.000 --> 00:01:54.598
+Ordinal variables have an order but no
+fixed distances: political interest,
+
+25
+00:01:54.598 --> 00:01:57.325
+the harmonised education level.
+
+26
+00:01:57.575 --> 00:02:03.936
+The eleven-point scales of the ESS are
+treated as approximately interval,
+
+27
+00:02:03.936 --> 00:02:09.775
+by convention, with the caveat we
+discussed in the previous lesson.
+
+28
+00:02:10.025 --> 00:02:18.000
+And ratio variables have equal distances
+and a true zero: age, years of education.
+
+29
+00:02:18.250 --> 00:02:21.650
+You know this classification already.
+
+30
+00:02:21.900 --> 00:02:25.975
+What is new is that the file does not
+record it.
+
+31
+00:02:26.225 --> 00:02:30.450
+Every one of these variables is stored as
+a number.
+
+32
+00:02:31.050 --> 00:02:36.475
+The level of measurement decides which
+statistics are permissible.
+
+33
+00:02:36.725 --> 00:02:42.300
+For nominal variables: the mode and the
+percentage distribution.
+
+34
+00:02:42.550 --> 00:02:47.350
+For ordinal variables,
+add the median and percentiles.
+
+35
+00:02:47.600 --> 00:02:53.650
+For interval and ratio variables, add the
+mean and standard deviation.
+
+36
+00:02:53.900 --> 00:02:59.150
+Each level permits everything available to
+the levels before it.
+
+37
+00:02:59.750 --> 00:03:06.711
+In pandas, this maps onto a handful of
+functions: value counts for distributions,
+
+38
+00:03:06.711 --> 00:03:13.500
+quantile for medians and percentiles, mean
+and standard deviation for the rest.
+
+39
+00:03:13.750 --> 00:03:18.812
+The level of measurement decides which
+statistics are permissible,
+
+40
+00:03:18.812 --> 00:03:20.500
+and that is your call.
+
+41
+00:03:21.100 --> 00:03:26.125
+You can record the level of measurement in
+the data itself.
+
+42
+00:03:26.375 --> 00:03:31.050
+Converting political interest to an
+ordered category,
+
+43
+00:03:31.050 --> 00:03:33.608
+with labels from low to high,
+
+44
+00:03:33.608 --> 00:03:40.400
+stops pandas from computing a mean and
+keeps the order for tables and charts.
+
+45
+00:03:40.650 --> 00:03:46.850
+Before you summarise a variable, decide
+what kind of variable it is.
+
+46
+00:03:47.450 --> 00:03:53.862
+The reference card in this lesson's
+reading maps each level of measurement to
+
+47
+00:03:53.862 --> 00:03:58.275
+the statistics and the pandas functions
+that suit it.
+
+48
+00:03:58.525 --> 00:04:05.791
+Next we turn to the three operations
+behind almost every comparative table:
+
+49
+00:04:05.791 --> 00:04:09.375
+filtering, grouping, and aggregating.
