@@ -1,0 +1,256 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+We are about to write a
+function for the weighted mean.
+
+2
+00:00:04.250 --> 00:00:06.700
+It is three lines long.
+
+3
+00:00:06.950 --> 00:00:09.300
+How do you know it is right?
+
+4
+00:00:09.550 --> 00:00:15.048
+Running it on tens of thousands of
+respondents will produce a plausible
+
+5
+00:00:15.048 --> 00:00:18.300
+number whether or not the code is correct.
+
+6
+00:00:18.550 --> 00:00:24.875
+So we test it first on four values, where
+the answer can be worked out by hand.
+
+7
+00:00:25.275 --> 00:00:30.046
+This habit, verifying on a small case with
+a known result,
+
+8
+00:00:30.046 --> 00:00:36.050
+will matter again in Module 3, when the
+code comes from a language model.
+
+9
+00:00:36.300 --> 00:00:40.575
+First, a reminder of which
+statistic to compute.
+
+10
+00:00:40.825 --> 00:00:47.074
+For skewed variables, such as income, the
+mean is pulled towards the long tail,
+
+11
+00:00:47.074 --> 00:00:50.950
+and the median describes
+the typical case better.
+
+12
+00:00:51.200 --> 00:00:57.700
+For ordinal scales, the median and the
+distribution are the defensible summaries.
+
+13
+00:00:57.950 --> 00:01:02.158
+For spread: the standard deviation goes
+with the mean,
+
+14
+00:01:02.158 --> 00:01:05.275
+the interquartile range with the median.
+
+15
+00:01:05.875 --> 00:01:10.950
+Pandas and NumPy operate
+on whole columns at once.
+
+16
+00:01:11.200 --> 00:01:16.718
+Subtracting the mean from a column
+subtracts it from every value;
+
+17
+00:01:16.718 --> 00:01:18.925
+there is no loop to write.
+
+18
+00:01:19.175 --> 00:01:24.200
+Dividing by the standard
+deviation gives z-scores.
+
+19
+00:01:24.450 --> 00:01:26.774
+And the check is immediate:
+
+20
+00:01:26.774 --> 00:01:32.800
+the result should have a mean of zero and
+a standard deviation of one.
+
+21
+00:01:33.050 --> 00:01:39.525
+These whole-column operations are what the
+weighted functions are built from.
+
+22
+00:01:39.925 --> 00:01:44.364
+The weighted mean is the
+sum of weight times value,
+
+23
+00:01:44.364 --> 00:01:46.975
+divided by the sum of weights.
+
+24
+00:01:47.225 --> 00:01:52.200
+One line in the function
+matters more than the formula.
+
+25
+00:01:52.450 --> 00:01:59.725
+Before computing, we keep only cases where
+both the value and the weight are present.
+
+26
+00:02:00.325 --> 00:02:05.735
+If a value is missing but its weight stays
+in the denominator,
+
+27
+00:02:05.735 --> 00:02:09.400
+the mean is pulled towards zero, silently.
+
+28
+00:02:09.650 --> 00:02:11.850
+Now the test.
+
+29
+00:02:12.100 --> 00:02:16.650
+Four values: two, four,
+six, and one missing.
+
+30
+00:02:16.900 --> 00:02:19.875
+Weights one, one, two, five.
+
+31
+00:02:20.125 --> 00:02:24.763
+By hand: two plus four
+plus twelve is eighteen,
+
+32
+00:02:24.763 --> 00:02:29.500
+divided by one plus one
+plus two, which is four.
+
+33
+00:02:29.750 --> 00:02:32.075
+Four point five.
+
+34
+00:02:32.325 --> 00:02:37.700
+The fourth weight must not count, because
+its value is missing.
+
+35
+00:02:37.950 --> 00:02:41.500
+The function returns four point five.
+
+36
+00:02:41.750 --> 00:02:45.899
+A weighted proportion
+needs no new function:
+
+37
+00:02:45.899 --> 00:02:51.275
+it is the weighted mean of a variable
+coded zero and one.
+
+38
+00:02:51.525 --> 00:02:53.013
+In this country,
+
+39
+00:02:53.013 --> 00:03:00.638
+the weighted share of eligible respondents
+who report having voted is eighty-seven
+
+40
+00:03:00.638 --> 00:03:01.475
+per cent.
+
+41
+00:03:01.875 --> 00:03:03.385
+A second check:
+
+42
+00:03:03.385 --> 00:03:10.836
+compare with an established library.
+DescrStatsW from statsmodels computes
+
+43
+00:03:10.836 --> 00:03:12.850
+weighted statistics.
+
+44
+00:03:13.100 --> 00:03:20.375
+Given the same valid cases, it returns the
+same weighted mean as our function.
+
+45
+00:03:20.625 --> 00:03:25.794
+The two printed results differ only in
+their last digits,
+
+46
+00:03:25.794 --> 00:03:29.875
+a rounding difference
+of computer arithmetic.
+
+47
+00:03:30.125 --> 00:03:38.250
+That is why the lab compares them with
+np.isclose, not with a double equals sign.
+
+48
+00:03:38.500 --> 00:03:45.200
+Two independent routes to the same number
+is what verification means here.
+
+49
+00:03:46.400 --> 00:03:52.959
+A weighted mean is the sum of weight times
+value, divided by the sum of weights,
+
+50
+00:03:52.959 --> 00:03:56.075
+over cases where the value is present.
+
+51
+00:03:56.325 --> 00:04:01.450
+You have verified it on a known result and
+against a library.
+
+52
+00:04:01.700 --> 00:04:05.822
+Note what it leaves out:
+it gives a point estimate,
+
+53
+00:04:05.822 --> 00:04:08.975
+with no correct measure of uncertainty.
+
+54
+00:04:09.225 --> 00:04:12.450
+That comes in Lesson 1.6.
+
+55
+00:04:12.700 --> 00:04:16.800
+Next, relationships between two variables.
