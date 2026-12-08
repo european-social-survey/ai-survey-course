@@ -240,7 +240,7 @@ Check the codebook of the round you use before relying on any mapping; category 
 | Task | Syntax |
 |---|---|
 | Select columns | `df[['cntry', 'trstprl']]` |
-| Filter rows | `df[df['cntry'].isin(['CZ', 'HU', 'PL'])]` |
+| Filter rows | `df[df['cntry'].isin(['HU', 'PL', 'SI'])]` |
 | Combine conditions | `df[(df['agea'] >= 18) & (df['gndr'] == 2)]` |
 | Group and aggregate | `df.groupby('cntry')['trstprl'].agg(['count', 'mean', 'std'])` |
 | Two grouping keys | `df.groupby(['cntry', 'essround'])['trstprl'].mean().unstack()` |

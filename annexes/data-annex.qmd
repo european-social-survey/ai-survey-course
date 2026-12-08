@@ -3,7 +3,7 @@ title: "Data Annex"
 ---
 
 ::: {.course-placeholder}
-**In preparation.** This annex will contain: The round of the ESS used in the course, the files and variables used in each lab, the reference value for the replication in Lab M1L4, the handling of strata with a single primary sampling unit, and the catch-up notebooks.
+**In preparation.** This annex will contain: The round of the ESS used in the course, the files and variables used in each lab, the multi-round (cumulative) file used for country-by-round tables in Lesson 1.4, the reference value for the replication in Lab M1L4, the handling of strata with a single primary sampling unit, and the catch-up notebooks.
 :::
 
 ## Analysis weight `anweight` in the synthetic data

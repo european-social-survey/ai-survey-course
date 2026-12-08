@@ -1,0 +1,242 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.625
+Almost every table in comparative survey
+research is built in three steps.
+
+2
+00:00:06.875 --> 00:00:09.500
+Select the cases you need.
+
+3
+00:00:09.750 --> 00:00:15.425
+Split them into groups, usually countries,
+often countries and rounds.
+
+4
+00:00:15.675 --> 00:00:18.450
+Compute something for each group.
+
+5
+00:00:18.700 --> 00:00:21.410
+Pandas has one tool for each step,
+
+6
+00:00:21.410 --> 00:00:27.628
+and once you can combine them you can
+produce most descriptive tables you will
+
+7
+00:00:27.628 --> 00:00:28.425
+ever need.
+
+8
+00:00:28.675 --> 00:00:33.325
+I will show each step on the cleaned file
+from the last lesson.
+
+9
+00:00:33.725 --> 00:00:38.550
+Filtering keeps the rows for which a
+condition is true.
+
+10
+00:00:38.800 --> 00:00:46.514
+Inside the square brackets is a comparison
+that produces true or false for every
+
+11
+00:00:46.514 --> 00:00:47.575
+respondent.
+
+12
+00:00:47.825 --> 00:00:51.950
+Here: respondents aged eighteen and over.
+
+13
+00:00:52.200 --> 00:00:59.500
+Conditions combine with the ampersand for
+"and" and the vertical bar for "or".
+
+14
+00:00:59.750 --> 00:01:03.672
+Each condition goes in its own
+parentheses;
+
+15
+00:01:03.672 --> 00:01:10.514
+without them Python evaluates the
+expression in the wrong order and reports
+
+16
+00:01:10.514 --> 00:01:13.250
+an error that is hard to read.
+
+17
+00:01:13.500 --> 00:01:18.725
+For a list of values, isin is clearer than
+a chain of "or".
+
+18
+00:01:18.975 --> 00:01:22.925
+Here, four Central European countries.
+
+19
+00:01:23.175 --> 00:01:26.800
+The counts confirm that each is present.
+
+20
+00:01:27.050 --> 00:01:33.386
+Checking the result of a filter with a
+count is a habit worth keeping:
+
+21
+00:01:33.386 --> 00:01:39.450
+a typo in a country code produces an empty
+selection, not an error.
+
+22
+00:01:40.050 --> 00:01:45.375
+Grouping follows a pattern known as split,
+apply, combine.
+
+23
+00:01:45.625 --> 00:01:49.125
+groupby splits the file by country.
+
+24
+00:01:49.375 --> 00:01:55.650
+Selecting a column and calling mean
+applies the function to each group.
+
+25
+00:01:55.900 --> 00:02:02.750
+Pandas then combines the results into one
+table, one row per country.
+
+26
+00:02:03.000 --> 00:02:08.750
+To compute several statistics at once, use
+agg with a list.
+
+27
+00:02:09.000 --> 00:02:14.043
+Here: the number of valid answers, the
+mean, the median,
+
+28
+00:02:14.043 --> 00:02:16.475
+and the standard deviation.
+
+29
+00:02:16.725 --> 00:02:20.475
+The count column is not decoration.
+
+30
+00:02:20.725 --> 00:02:25.469
+It tells you how many respondents each
+figure rests on,
+
+31
+00:02:25.469 --> 00:02:30.300
+and a figure that rests on few should be
+read with care.
+
+32
+00:02:30.900 --> 00:02:34.423
+Group by two keys, country and round,
+
+33
+00:02:34.423 --> 00:02:39.850
+and the result has a two-level index
+called a MultiIndex.
+
+34
+00:02:40.100 --> 00:02:44.828
+Each value is identified by a pair:
+this country,
+
+35
+00:02:44.828 --> 00:02:51.775
+that round. loc with a country code
+returns all rounds for that country.
+
+36
+00:02:52.025 --> 00:02:59.214
+unstack moves the second level into
+columns and gives you the familiar layout:
+
+37
+00:02:59.214 --> 00:03:02.625
+countries in rows, rounds in columns.
+
+38
+00:03:02.875 --> 00:03:05.425
+Look at the empty cells.
+
+39
+00:03:05.675 --> 00:03:10.475
+They mark rounds in which a country did
+not take part.
+
+40
+00:03:10.725 --> 00:03:16.425
+They are not zeros, and a trend line
+should not be drawn through them.
+
+41
+00:03:17.025 --> 00:03:21.750
+We return to that in the lesson on
+visualisation.
+
+42
+00:03:22.150 --> 00:03:25.075
+One caution before we move on.
+
+43
+00:03:25.325 --> 00:03:31.365
+Every mean in this video was unweighted.
+groupby followed by mean counts each
+
+44
+00:03:31.365 --> 00:03:34.425
+respondent once, whatever their weight.
+
+45
+00:03:34.675 --> 00:03:38.950
+The tables are correct descriptions
+of the samples.
+
+46
+00:03:39.200 --> 00:03:44.900
+They are not population estimates, and
+they should not be reported as such.
+
+47
+00:03:46.100 --> 00:03:50.875
+Filter, group, aggregate: keep that
+sequence in mind.
+
+48
+00:03:51.125 --> 00:03:53.800
+And keep one caution with it.
+
+49
+00:03:54.050 --> 00:03:59.700
+The built-in mean of a grouped table
+counts every respondent equally.
+
+50
+00:04:00.300 --> 00:04:04.201
+For a population estimate you need a
+weighted mean,
+
+51
+00:04:04.201 --> 00:04:08.025
+which we will write ourselves
+two videos from now.
+
+52
+00:04:08.275 --> 00:04:10.550
+First, recoding.
