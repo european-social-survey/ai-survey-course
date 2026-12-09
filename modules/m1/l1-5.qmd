@@ -186,6 +186,15 @@ This checklist is used in the peer-review rubric of this module.
 
 A journal's house style overrides it. A figure with many panels may need smaller fonts and a larger canvas. A chart for a slide needs larger text and fewer elements than one for print. The requirements that do not change are the last seven items of the checklist.
 
+**References**
+
+The principles in Video 1.5.1 are drawn from these works; the ranking of perceptual tasks comes from the experiments of Cleveland and McGill.
+
+- Cairo, A. (2016). *The Truthful Art: Data, Charts, and Maps for Communication*. New Riders.
+- Cleveland, W. S., & McGill, R. (1984). Graphical perception: Theory, experimentation, and application to the development of graphical methods. *Journal of the American Statistical Association*, 79(387), 531–554.
+- Tufte, E. R. (2001). *The Visual Display of Quantitative Information* (2nd ed.). Graphics Press.
+- Wilke, C. O. (2019). *Fundamentals of Data Visualization*. O'Reilly Media.
+
 ## Practice (10 min)
 
 Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.

@@ -1,0 +1,271 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.387
+This is a pie chart of answers on a zero-
+to-ten scale: eleven slices,
+
+2
+00:00:06.387 --> 00:00:07.775
+eleven colours.
+
+3
+00:00:08.025 --> 00:00:13.500
+Try to say whether more people answered
+above the midpoint or below it.
+
+4
+00:00:13.750 --> 00:00:14.637
+You cannot,
+
+5
+00:00:14.637 --> 00:00:20.844
+because the chart has thrown away the one
+property that defines the variable,
+
+6
+00:00:20.844 --> 00:00:21.650
+its order.
+
+7
+00:00:21.900 --> 00:00:27.200
+The same numbers as ordered bars answer
+the question at a glance.
+
+8
+00:00:27.600 --> 00:00:31.500
+A chart exists to make
+one comparison easy.
+
+9
+00:00:31.750 --> 00:00:35.817
+Decide which comparison you want the
+reader to make,
+
+10
+00:00:35.817 --> 00:00:42.231
+and choose the form that places the things
+to be compared side by side on a common
+
+11
+00:00:42.231 --> 00:00:42.700
+scale.
+
+12
+00:00:43.300 --> 00:00:48.975
+The reason is perceptual, and it
+has been tested experimentally.
+
+13
+00:00:49.225 --> 00:00:55.954
+People judge position along a common axis
+more accurately than length or angle,
+
+14
+00:00:55.954 --> 00:01:01.575
+and length or angle more accurately than
+area or colour intensity.
+
+15
+00:01:01.825 --> 00:01:05.800
+A pie chart asks readers
+to compare angles.
+
+16
+00:01:06.050 --> 00:01:09.875
+A bar chart asks them
+to compare positions.
+
+17
+00:01:10.125 --> 00:01:13.311
+When the difference you
+want to show is small,
+
+18
+00:01:13.311 --> 00:01:17.050
+that choice decides whether the reader
+sees it at all.
+
+19
+00:01:17.450 --> 00:01:23.924
+Four principles recur in the books on
+statistical graphics by Edward Tufte,
+
+20
+00:01:23.924 --> 00:01:26.600
+Alberto Cairo, and Claus Wilke.
+
+21
+00:01:26.850 --> 00:01:30.400
+Show the data, not a decoration of it.
+
+22
+00:01:31.000 --> 00:01:36.919
+Remove what carries no information: heavy
+gridlines, frames, shading,
+
+23
+00:01:36.919 --> 00:01:39.150
+three-dimensional effects.
+
+24
+00:01:39.750 --> 00:01:43.076
+Label directly, next to the line or bar,
+
+25
+00:01:43.076 --> 00:01:47.650
+instead of making the reader match colours
+to a legend.
+
+26
+00:01:48.250 --> 00:01:54.856
+And start bar axes at zero, because a bar
+encodes a quantity by its length,
+
+27
+00:01:54.856 --> 00:01:59.700
+and a truncated axis changes
+the ratio between lengths.
+
+28
+00:01:59.950 --> 00:02:03.727
+Points and lines do not
+carry that obligation;
+
+29
+00:02:03.727 --> 00:02:07.175
+their axes can start where the data start.
+
+30
+00:02:07.575 --> 00:02:12.875
+Pie charts fail on ordered response scales
+for three reasons.
+
+31
+00:02:13.125 --> 00:02:17.800
+The order of categories
+is lost around the circle.
+
+32
+00:02:18.050 --> 00:02:21.304
+Adjacent categories cannot be compared,
+
+33
+00:02:21.304 --> 00:02:25.225
+because their slices
+start at different angles.
+
+34
+00:02:25.475 --> 00:02:29.450
+And several countries
+cannot be compared at all:
+
+35
+00:02:29.450 --> 00:02:36.157
+two pies side by side ask the reader to
+remember eleven angles from one and match
+
+36
+00:02:36.157 --> 00:02:38.475
+them to eleven in the other.
+
+37
+00:02:38.725 --> 00:02:44.026
+An ordered bar chart, with countries
+aligned on a common axis,
+
+38
+00:02:44.026 --> 00:02:47.275
+makes the same comparison in one look.
+
+39
+00:02:47.675 --> 00:02:50.675
+Now the packages, in that order.
+
+40
+00:02:50.925 --> 00:02:54.050
+Matplotlib is the foundation.
+
+41
+00:02:54.300 --> 00:02:59.164
+It is verbose, but it controls every
+element of a figure,
+
+42
+00:02:59.164 --> 00:03:02.150
+which is what publication requires.
+
+43
+00:03:02.400 --> 00:03:07.886
+Seaborn sits on top of it and produces
+statistical plots quickly,
+
+44
+00:03:07.886 --> 00:03:09.911
+which suits exploration;
+
+45
+00:03:09.911 --> 00:03:14.975
+any Seaborn figure can be
+finished with Matplotlib commands.
+
+46
+00:03:15.225 --> 00:03:18.336
+Plotly produces interactive figures,
+
+47
+00:03:18.336 --> 00:03:23.175
+where readers hover to see
+values and zoom into regions.
+
+48
+00:03:23.425 --> 00:03:26.325
+That is useful when you explore.
+
+49
+00:03:26.575 --> 00:03:28.902
+In a report it has a cost:
+
+50
+00:03:28.902 --> 00:03:34.987
+information shown on hover is hidden from
+anyone who does not hover,
+
+51
+00:03:34.987 --> 00:03:38.925
+and it disappears
+entirely in print and PDF.
+
+52
+00:03:39.175 --> 00:03:44.300
+This course uses Matplotlib for every
+figure you hand in.
+
+53
+00:03:45.300 --> 00:03:52.250
+Here is a test for any chart: can a reader
+state its main comparison in one sentence?
+
+54
+00:03:52.850 --> 00:03:57.350
+Choose the comparison first
+and the package second.
+
+55
+00:03:57.600 --> 00:04:01.593
+Matplotlib gives control,
+Seaborn gives speed,
+
+56
+00:04:01.593 --> 00:04:06.975
+and interactive charts suit exploration
+more than publication.
+
+57
+00:04:07.225 --> 00:04:13.651
+In the next video we go through the chart
+types that fit survey data and the mistake
+
+58
+00:04:13.651 --> 00:04:14.875
+each one avoids.
