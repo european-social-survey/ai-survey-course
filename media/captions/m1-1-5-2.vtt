@@ -1,0 +1,252 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.443
+Most charts in survey reports
+show one of four things:
+
+2
+00:00:04.443 --> 00:00:08.393
+how answers are distributed
+on an ordered scale,
+
+3
+00:00:08.393 --> 00:00:11.849
+how two groups differ within each country,
+
+4
+00:00:11.849 --> 00:00:15.470
+how a pattern repeats
+across many countries,
+
+5
+00:00:15.470 --> 00:00:18.350
+or how a value changes over rounds.
+
+6
+00:00:18.600 --> 00:00:21.550
+Each has a chart type that fits it.
+
+7
+00:00:21.800 --> 00:00:26.547
+For each one I will show the type, say
+when it is appropriate,
+
+8
+00:00:26.547 --> 00:00:32.825
+and show the common substitute together
+with the error that substitute introduces.
+
+9
+00:00:33.225 --> 00:00:38.225
+For an ordered response scale, use a
+diverging stacked bar.
+
+10
+00:00:38.825 --> 00:00:43.850
+The usual substitute is
+grouped bars, five per country.
+
+11
+00:00:44.100 --> 00:00:48.942
+Every category is visible, but the overall
+balance is not:
+
+12
+00:00:48.942 --> 00:00:53.701
+to see whether a country leans towards
+trust or distrust,
+
+13
+00:00:53.701 --> 00:00:57.375
+the reader has to add
+up bars in their head.
+
+14
+00:00:57.625 --> 00:01:04.219
+In a diverging bar the negative categories
+extend to the left of a central line and
+
+15
+00:01:04.219 --> 00:01:10.575
+the positive ones to the right, with the
+neutral category straddling the centre.
+
+16
+00:01:10.825 --> 00:01:16.500
+The balance of each country is now its
+position relative to the line.
+
+17
+00:01:16.750 --> 00:01:21.352
+Ordered colours, from orange for distrust
+to blue for trust,
+
+18
+00:01:21.352 --> 00:01:23.653
+run from one end to the other,
+
+19
+00:01:23.653 --> 00:01:29.865
+and the labels on the first row tell a
+reader without colour vision which band is
+
+20
+00:01:29.865 --> 00:01:30.325
+which.
+
+21
+00:01:30.725 --> 00:01:36.169
+When each country has two values, such as
+two groups or two rounds,
+
+22
+00:01:36.169 --> 00:01:41.125
+and the message is the gap between them,
+use a dumbbell plot.
+
+23
+00:01:41.725 --> 00:01:46.425
+Paired bars, the usual
+substitute, emphasise height.
+
+24
+00:01:46.675 --> 00:01:49.807
+The reader's eye goes to the tallest bars,
+
+25
+00:01:49.807 --> 00:01:55.400
+which are the countries with the highest
+level, not the largest difference.
+
+26
+00:01:55.650 --> 00:02:00.957
+A dumbbell plot shows the two values as
+points on a common scale,
+
+27
+00:02:00.957 --> 00:02:04.550
+connected by a line
+whose length is the gap.
+
+28
+00:02:04.800 --> 00:02:09.741
+Sorted by that length, the chart answers
+the question directly:
+
+29
+00:02:09.741 --> 00:02:12.250
+where is the difference largest?
+
+30
+00:02:12.500 --> 00:02:17.700
+The two groups are distinguished by marker
+shape as well as colour.
+
+31
+00:02:18.100 --> 00:02:21.800
+For many countries, use small multiples.
+
+32
+00:02:22.400 --> 00:02:25.979
+The substitute is one
+chart with twenty lines,
+
+33
+00:02:25.979 --> 00:02:30.725
+which no one can read beyond the two or
+three that stand out.
+
+34
+00:02:30.975 --> 00:02:37.285
+Small multiples repeat the same small
+chart for each country, in a grid,
+
+35
+00:02:37.285 --> 00:02:38.950
+with the same axes.
+
+36
+00:02:39.200 --> 00:02:44.950
+The eye compares shapes across panels
+without decoding any legend.
+
+37
+00:02:45.200 --> 00:02:49.150
+In Seaborn, FacetGrid builds the grid.
+
+38
+00:02:49.400 --> 00:02:54.175
+The one setting that must not change is
+the shared axes.
+
+39
+00:02:54.425 --> 00:03:00.209
+If each panel scales itself, every country
+looks equally variable,
+
+40
+00:03:00.209 --> 00:03:02.575
+and the comparison is lost.
+
+41
+00:03:02.975 --> 00:03:08.100
+Trends across ESS rounds
+have one rule of their own.
+
+42
+00:03:08.350 --> 00:03:11.825
+Countries do not take part in every round.
+
+43
+00:03:12.075 --> 00:03:18.127
+A line drawn through a missing round
+implies a value that was never measured,
+
+44
+00:03:18.127 --> 00:03:23.550
+and it smooths over exactly the kind of
+change you are trying to see.
+
+45
+00:03:23.800 --> 00:03:29.900
+Connect only rounds in which the country
+took part, and make the gap visible.
+
+46
+00:03:30.500 --> 00:03:37.039
+The NaN in the country-by-round table from
+the last lesson does this automatically,
+
+47
+00:03:37.039 --> 00:03:40.900
+if you leave it as missing
+instead of filling it.
+
+48
+00:03:41.300 --> 00:03:48.387
+Diverging bars for scales, dumbbells for
+gaps, small multiples for many countries,
+
+49
+00:03:48.387 --> 00:03:51.325
+lines for rounds actually fielded.
+
+50
+00:03:51.575 --> 00:03:55.455
+One more decision improves
+almost every chart:
+
+51
+00:03:55.455 --> 00:04:01.275
+sort the categories by the value you are
+showing, not alphabetically.
+
+52
+00:04:01.875 --> 00:04:06.817
+What these charts still lack is any
+indication of uncertainty,
+
+53
+00:04:06.817 --> 00:04:09.925
+which is the subject of the next video.

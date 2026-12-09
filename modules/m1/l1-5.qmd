@@ -8,7 +8,7 @@ objectives:
 ---
 
 ::: {.callout-note appearance="simple"}
-## Learning objectives · Estimated time: 1 h 38 min
+## Learning objectives · Estimated time: 1 h 37 min
 
 - **Construct** a publication-quality chart that meets accessibility requirements and displays the uncertainty of estimates correctly
 :::
@@ -36,7 +36,7 @@ You want readers to compare the distribution of answers on a five-point agreemen
 
 </details>
 
-### Video 1.5.2 — Chart Types for Survey Research (5 min)
+### Video 1.5.2 — Chart Types for Survey Research (4 min)
 
 {{< lecture m1-1-5-2 >}}
 
@@ -227,7 +227,7 @@ Ungraded questions with feedback on every option. They do not count towards anyt
 
 - Task 2: each row of `pct` sums to 100; the bars are centred so that the band "5" straddles zero. A suitable title states the finding, for example "In all three countries more respondents place their trust below the midpoint than above it" (wording depends on your data).
 - Task 3: `sort_values('mean')`. The helper returns one row per country; intervals are typically about ±0.1 to ±0.2 scale points. If two intervals overlap, the caption must not describe the countries as ranked.
-- Task 4: `linestyle=LINESTYLES[i]`. Because the index was reindexed to all rounds, Matplotlib leaves a gap where a value is `NaN`; no line crosses a missing round.
+- Task 4: `linestyle=LINESTYLES[i]`. Because the index was reindexed to all rounds, Matplotlib leaves a gap where a value is `NaN`; no line crosses a missing round. The means use `pspwght`: with `anweight`, which is empty in some early rounds of the cumulative file, those rounds would appear as gaps although the country took part.
 - Task 5: in greyscale, the two trend lines remain distinguishable by marker and line style; the diverging bars remain readable by position relative to zero.
 - Task 6: each caption has the four elements (finding, what is plotted, weight, source); each alternative text names the chart type, the comparison, and two or three values.
 
