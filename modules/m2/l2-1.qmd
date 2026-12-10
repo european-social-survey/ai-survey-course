@@ -176,10 +176,27 @@ This approach accounts for weights and clustering. It does not use stratificatio
 Report average marginal effects (AME) for every logistic model.
 
 ```python
-ame = logit.get_margeff()               # average marginal effects
-print(ame.summary_frame().round(3))
+def ame(model, var, level, w, draws=4000, seed=1):
+    """Weighted average marginal effect of one category of `var` against its reference category:
+    each respondent's predicted probability with `level` minus with the reference, averaged with w.
+    95% CI from draws of the model's (cluster-robust) covariance matrix."""
+    names = model.model.exog_names
+    cols = [i for i, n in enumerate(names) if n.startswith(f'C({var}')]       # indicators of var
+    col = [i for i in cols if names[i].endswith(f'[T.{level}]')][0]          # indicator of level
+    X1, X0 = model.model.exog.copy(), model.model.exog.copy()
+    X1[:, cols], X0[:, cols] = 0, 0                                          # everyone in the reference
+    X1[:, col] = 1                                                           # everyone in level
+    prob = lambda b: 1 / (1 + np.exp(-b))
+    est = lambda b: np.average(prob(X1 @ b) - prob(X0 @ b), weights=w)
+    draws = np.random.default_rng(seed).multivariate_normal(model.params, model.cov_params(), draws)
+    return est(model.params.to_numpy()), np.percentile([est(b) for b in draws], [2.5, 97.5])
+
+est, ci = ame(logit, 'edu3', 'higher', w=dv['w'])      # higher vs lower (the reference)
+print(f'AME higher vs lower: {est:.3f}, 95% CI {ci[0]:.3f} to {ci[1]:.3f}')
 odds_ratios = np.exp(logit.params)      # may be shown in addition
 ```
+
+Why a helper instead of `logit.get_margeff()`: in the `statsmodels` versions tested for this course, `get_margeff()` averages over respondents without the weights, and by default it reports a derivative rather than the difference between two categories. With `dummy=True` it switches one indicator from 0 to 1 while leaving the other indicators of the same variable as observed, so respondents with medium education are given an impossible "medium and higher" profile. The helper computes what the AME of a category means: everyone's predicted probability with higher education minus with lower education, averaged with the analysis weight. The interval treats the coefficients as normally distributed with the cluster-robust covariance; it reflects the sampling design through that covariance.
 
 | Quantity | Reads as | Comparable across models or groups? |
 |---|---|---|
