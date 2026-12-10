@@ -37,10 +37,10 @@ By the end of this module, you will be able to:
 
 - [Lesson 1.4 — Pandas and NumPy: Data Wrangling and Descriptive Statistics](l1-4.qmd) · 2 h 1 min
 - [Lesson 1.5 — Visualising Survey Data](l1-5.qmd) · 1 h 37 min
-- [Lesson 1.6 — Hypothesis Testing in Survey Research](l1-6.qmd) · 1 h 42 min
+- [Lesson 1.6 — Hypothesis Testing in Survey Research](l1-6.qmd) · 1 h 47 min
 
 Then: [Module assignment](assignment.qmd).
 
 ## Estimated workload
 
-About 10 h 54 min on the open path (lessons plus assignment). This is an estimate; the published figure will come from beta-test measurement.
+About 10 h 59 min on the open path (lessons plus assignment). This is an estimate; the published figure will come from beta-test measurement.

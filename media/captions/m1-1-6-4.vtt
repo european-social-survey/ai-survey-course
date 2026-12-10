@@ -1,0 +1,252 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.625
+Run twenty tests in which the null
+hypothesis is true every time.
+
+2
+00:00:05.875 --> 00:00:08.013
+At the five per cent level,
+
+3
+00:00:08.013 --> 00:00:14.587
+the probability that at least one of them
+comes out significant is about sixty-four
+
+4
+00:00:14.587 --> 00:00:15.300
+per cent.
+
+5
+00:00:15.550 --> 00:00:21.307
+Exploratory survey analysis produces this
+situation constantly:
+
+6
+00:00:21.307 --> 00:00:25.237
+one outcome compared across many
+countries,
+
+7
+00:00:25.237 --> 00:00:29.075
+or many items compared between two groups.
+
+8
+00:00:29.325 --> 00:00:35.586
+If you report the comparisons that reached
+significance and stay silent about how
+
+9
+00:00:35.586 --> 00:00:38.600
+many you ran, you are reporting chance.
+
+10
+00:00:39.200 --> 00:00:44.825
+In survey work, multiplicity arises in
+four typical ways.
+
+11
+00:00:45.075 --> 00:00:52.084
+Many items: a battery of seven trust
+items, each compared between two groups,
+
+12
+00:00:52.084 --> 00:00:53.450
+is seven tests.
+
+13
+00:00:53.700 --> 00:01:00.925
+Many countries: one outcome tested in each
+of twenty-five countries is twenty-five.
+
+14
+00:01:01.175 --> 00:01:02.475
+Many subgroups:
+
+15
+00:01:02.475 --> 00:01:09.325
+cross age with gender and education and
+the number of cells multiplies quickly.
+
+16
+00:01:09.575 --> 00:01:13.783
+And pairwise comparisons after an omnibus
+test:
+
+17
+00:01:13.783 --> 00:01:18.350
+twenty countries give one hundred and
+ninety pairs.
+
+18
+00:01:18.600 --> 00:01:19.839
+Seen this way,
+
+19
+00:01:19.839 --> 00:01:26.919
+a single comparative table can easily
+contain more tests than a small experiment
+
+20
+00:01:26.919 --> 00:01:28.600
+runs in a lifetime.
+
+21
+00:01:29.000 --> 00:01:33.626
+The first approach controls the family-
+wise error rate:
+
+22
+00:01:33.626 --> 00:01:38.925
+the probability of even one false positive
+among all the tests.
+
+23
+00:01:39.175 --> 00:01:45.350
+Bonferroni's correction multiplies each
+p-value by the number of tests.
+
+24
+00:01:45.600 --> 00:01:48.125
+It is simple and strict.
+
+25
+00:01:48.375 --> 00:01:52.275
+Holm's procedure is a step-down
+refinement.
+
+26
+00:01:52.525 --> 00:01:56.525
+Sort the p-values from smallest to
+largest.
+
+27
+00:01:56.775 --> 00:02:03.317
+Multiply the smallest by the number of
+tests, the next by one fewer, and so on,
+
+28
+00:02:03.317 --> 00:02:06.050
+stopping at the first that fails.
+
+29
+00:02:06.300 --> 00:02:12.480
+It controls the same error rate and is
+never less powerful than Bonferroni,
+
+30
+00:02:12.480 --> 00:02:18.000
+so there is little reason to use
+Bonferroni when Holm is available.
+
+31
+00:02:18.600 --> 00:02:24.425
+The second approach controls something
+different: the false discovery rate.
+
+32
+00:02:24.675 --> 00:02:28.273
+Instead of the chance of any false
+positive,
+
+33
+00:02:28.273 --> 00:02:34.569
+it limits the expected share of false
+positives among the results you declare
+
+34
+00:02:34.569 --> 00:02:35.550
+significant.
+
+35
+00:02:35.800 --> 00:02:43.052
+The Benjamini–Hochberg procedure compares
+each sorted p-value with a threshold that
+
+36
+00:02:43.052 --> 00:02:44.800
+rises with its rank.
+
+37
+00:02:45.050 --> 00:02:51.375
+Everything up to the last p-value below
+the line is declared significant.
+
+38
+00:02:51.625 --> 00:02:55.239
+With a false discovery rate of five per
+cent,
+
+39
+00:02:55.239 --> 00:03:01.262
+you accept that about one in twenty of
+your reported findings may be false,
+
+40
+00:03:01.262 --> 00:03:04.475
+in exchange for considerably more power.
+
+41
+00:03:04.875 --> 00:03:07.975
+Which to use depends on purpose.
+
+42
+00:03:08.225 --> 00:03:14.647
+For a small set of confirmatory tests,
+where one false claim would be costly,
+
+43
+00:03:14.647 --> 00:03:18.400
+control the family-wise error rate with
+Holm.
+
+44
+00:03:18.650 --> 00:03:20.803
+For exploratory screening,
+
+45
+00:03:20.803 --> 00:03:26.681
+where you want to know which of many
+comparisons deserve a closer look,
+
+46
+00:03:26.681 --> 00:03:31.400
+control the false discovery rate with
+Benjamini–Hochberg.
+
+47
+00:03:31.650 --> 00:03:35.225
+One function in statsmodels does both.
+
+48
+00:03:36.225 --> 00:03:39.590
+Decide what counts as the family of tests,
+
+49
+00:03:39.590 --> 00:03:43.276
+choose a correction that matches your
+purpose,
+
+50
+00:03:43.276 --> 00:03:46.000
+and report how many tests you ran.
+
+51
+00:03:46.250 --> 00:03:50.669
+Holm for a handful of confirmatory
+comparisons;
+
+52
+00:03:50.669 --> 00:03:54.900
+Benjamini–Hochberg for exploratory
+screening.
+
+53
+00:03:55.500 --> 00:04:02.690
+In the lab you will run a naive test and a
+design-based test side by side and apply a
+
+54
+00:04:02.690 --> 00:04:05.650
+correction to a set of comparisons.

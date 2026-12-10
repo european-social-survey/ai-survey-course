@@ -8,7 +8,7 @@ objectives:
 ---
 
 ::: {.callout-note appearance="simple"}
-## Learning objectives · Estimated time: 1 h 42 min
+## Learning objectives · Estimated time: 1 h 47 min
 
 - **Select** and **carry out** a statistical test that accounts for the complex sample design, **interpret** the effect size, and **evaluate** the practical significance of the result
 :::
@@ -99,7 +99,7 @@ You compare 15 trust and satisfaction items between two birth cohorts as an expl
 
 </details>
 
-## Reading R1.6 — Design Effects in the ESS: Why Naive Standard Errors Mislead (15 min)
+## Reading R1.6 — Design Effects in the ESS: Why Naive Standard Errors Mislead (20 min)
 
 **The problem in one paragraph**
 
@@ -169,6 +169,12 @@ n_eff = ok.sum() / deff
 
 **4. From the naive test to its design-based counterpart**
 
+Three questions select a standard test: the scale of the outcome, the number of groups, and whether the groups are independent. The tree below is the map used in Video 1.6.2.
+
+![Choosing a standard test. Paired designs are not covered in detail; all standard versions assume simple random sampling.](../../assets/images/m1-test-decision-tree.svg){fig-alt="Decision tree. Interval outcome: two groups, Welch t-test (scipy.stats.ttest_ind with equal_var=False); three or more groups, one-way ANOVA (scipy.stats.f_oneway). Ordinal outcome: two groups, Mann–Whitney (scipy.stats.mannwhitneyu); three or more groups, Kruskal–Wallis (scipy.stats.kruskal). Categorical outcome: chi-square test of independence (scipy.stats.chi2_contingency) with Cramér's V." width="100%"}
+
+Every test in the tree assumes simple random sampling. The table pairs the naive version with its design-based counterpart.
+
 | Question | Naive (an error on ESS data) | Design-based |
 |---|---|---|
 | Mean and its confidence interval | `x.mean()`, `scipy.stats.sem` | `TaylorEstimator(PopParam.mean)` |
@@ -182,9 +188,38 @@ n_eff = ok.sum() / deff
 
 Passing weights to a `statsmodels` model yields weighted point estimates. Adding `cov_type='cluster'` with the PSU as the grouping variable accounts for clustering. Stratification is not used, so standard errors are, if anything, slightly conservative. Passing ESS weights as frequency weights is an error: the software then behaves as if each respondent were several identical respondents, and standard errors shrink accordingly.
 
-**6. Reporting**
+**6. Effect sizes with weights**
 
-State the weight, the design variables used, the method of variance estimation, and the design effect or effective sample size for the main estimates. If design variables were unavailable, say so and say in which direction the standard errors are likely to be wrong.
+A test says whether a difference can be told apart from zero; an effect size says how large it is. Effect sizes are point estimates, so they need the weight but not `stratum` or `psu`: the sample design changes standard errors, not point estimates. Compute them with the same weight as the test.
+
+```python
+import numpy as np
+
+def weighted_var(x, w):
+    m = np.average(x, weights=w)
+    return np.average((x - m) ** 2, weights=w)
+
+v = d.dropna(subset=['trstplt', 'gndr', 'agegroup'])
+y, w = v['trstplt'], v['anweight']
+
+# Cohen's d for two groups: difference in weighted means over the pooled weighted SD
+a, b = v['gndr'] == 1, v['gndr'] == 2
+pooled_sd = np.sqrt((weighted_var(y[a], w[a]) + weighted_var(y[b], w[b])) / 2)
+cohens_d = (np.average(y[a], weights=w[a]) - np.average(y[b], weights=w[b])) / pooled_sd
+
+# Eta-squared for several groups: share of the weighted variance that lies between groups
+grand = np.average(y, weights=w)
+between = sum(w[v['agegroup'] == k].sum()
+              * (np.average(y[v['agegroup'] == k], weights=w[v['agegroup'] == k]) - grand) ** 2
+              for k in v['agegroup'].unique())
+eta_sq = between / (w.sum() * weighted_var(y, w))
+```
+
+Cramér's V for a two-way table is computed from weighted counts rescaled to the number of respondents, as in Lesson 1.4. An eta-squared of 0.01 means that one per cent of the variance in the outcome lies between the groups and ninety-nine per cent within them. Conventional labels (small, medium, large) are a starting point. The interpretation is a sentence in the units of the variable: how many scale points or percentage points, compared with differences the reader already knows.
+
+**7. Reporting**
+
+State the weight, the design variables used, the method of variance estimation, and the design effect or effective sample size for the main estimates. Give every test with its effect size and one sentence on what that size means in the units of the variable. If design variables were unavailable, say so and say in which direction the standard errors are likely to be wrong.
 
 **Source and limits.** This reading draws on the ESS sample design documentation and on standard survey sampling theory (Kish's design effect). It does not report design effects for specific countries, because they depend on the round and the variable; you will compute your own in the lab.
 

@@ -1,0 +1,313 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.725
+I am going to test one difference twice.
+
+2
+00:00:03.975 --> 00:00:11.200
+The first test is the one every tutorial
+shows, with a function from SciPy.
+
+3
+00:00:11.450 --> 00:00:18.581
+The second uses the same data and adds
+three pieces of information: the weight,
+
+4
+00:00:18.581 --> 00:00:23.275
+the sampling stratum, and the primary
+sampling unit.
+
+5
+00:00:23.525 --> 00:00:27.625
+The estimate of the difference changes a
+little.
+
+6
+00:00:27.875 --> 00:00:32.268
+Its standard error grows by about a tenth
+here,
+
+7
+00:00:32.268 --> 00:00:36.475
+and in some ESS countries by a third or
+more.
+
+8
+00:00:36.725 --> 00:00:43.496
+The naive test behaves as if every
+respondent had been drawn independently
+
+9
+00:00:43.496 --> 00:00:45.875
+from the whole population.
+
+10
+00:00:46.125 --> 00:00:49.459
+That is not how the sample was drawn,
+
+11
+00:00:49.459 --> 00:00:54.325
+and the naive standard error is too small
+as a result.
+
+12
+00:00:54.925 --> 00:00:59.525
+Three features of the design affect the
+standard error.
+
+13
+00:00:59.775 --> 00:01:01.700
+Clustering.
+
+14
+00:01:01.950 --> 00:01:08.861
+To keep fieldwork affordable, many ESS
+samples first select sampling points,
+
+15
+00:01:08.861 --> 00:01:15.500
+such as municipalities or postal areas,
+and then respondents within them.
+
+16
+00:01:15.750 --> 00:01:21.563
+People in the same area resemble each
+other more than people chosen at random
+
+17
+00:01:21.563 --> 00:01:23.300
+from the whole country.
+
+18
+00:01:23.550 --> 00:01:29.737
+Ten interviews in one village carry less
+independent information than ten
+
+19
+00:01:29.737 --> 00:01:32.025
+interviews in ten villages.
+
+20
+00:01:32.275 --> 00:01:34.425
+Unequal weights.
+
+21
+00:01:34.675 --> 00:01:38.670
+When some respondents count much more than
+others,
+
+22
+00:01:38.670 --> 00:01:42.425
+the estimate rests effectively on fewer
+people.
+
+23
+00:01:42.675 --> 00:01:46.025
+Stratification works the other way.
+
+24
+00:01:46.275 --> 00:01:51.721
+Sampling separately within regions
+guarantees that each region is
+
+25
+00:01:51.721 --> 00:01:57.000
+represented, which usually reduces the
+standard error a little.
+
+26
+00:01:57.250 --> 00:02:01.175
+scipy.stats.ttest_ind knows none of this.
+
+27
+00:02:01.425 --> 00:02:05.650
+It treats the file as a simple random
+sample.
+
+28
+00:02:06.250 --> 00:02:10.925
+There are two established routes to a
+correct standard error.
+
+29
+00:02:11.175 --> 00:02:18.006
+Taylor series linearisation approximates
+the variance of an estimate using the
+
+30
+00:02:18.006 --> 00:02:20.283
+design variables directly:
+
+31
+00:02:20.283 --> 00:02:25.800
+the stratum and the primary sampling unit
+for every respondent.
+
+32
+00:02:26.050 --> 00:02:32.000
+It is a single computation, and the
+default in most survey software.
+
+33
+00:02:32.250 --> 00:02:35.350
+Replicate weights take a different route.
+
+34
+00:02:35.600 --> 00:02:38.923
+The statistic is re-estimated many times,
+
+35
+00:02:38.923 --> 00:02:45.083
+each time with a modified set of weights
+that drops or resamples part of the
+
+36
+00:02:45.083 --> 00:02:50.675
+sample, and the spread of those estimates
+becomes the standard error.
+
+37
+00:02:50.925 --> 00:02:53.050
+Both are valid.
+
+38
+00:02:53.300 --> 00:02:58.751
+The ESS supplies the design variables that
+linearisation needs,
+
+39
+00:02:58.751 --> 00:03:02.125
+so that is the route this course takes.
+
+40
+00:03:02.525 --> 00:03:08.300
+In Python, the samplics library implements
+linearisation.
+
+41
+00:03:08.550 --> 00:03:14.840
+The design is declared in the call: the
+outcome, the weight, the stratum,
+
+42
+00:03:14.840 --> 00:03:17.425
+and the primary sampling unit.
+
+43
+00:03:17.675 --> 00:03:24.538
+The result is a point estimate with a
+standard error and a confidence interval
+
+44
+00:03:24.538 --> 00:03:26.650
+that respect the design.
+
+45
+00:03:26.900 --> 00:03:30.247
+For subgroups, such as men and women,
+
+46
+00:03:30.247 --> 00:03:35.675
+use the domain argument instead of
+filtering the data first.
+
+47
+00:03:35.925 --> 00:03:42.723
+Filtering removes sampling units from the
+design and distorts the variance
+
+48
+00:03:42.723 --> 00:03:43.825
+calculation.
+
+49
+00:03:44.425 --> 00:03:50.715
+The two-sample test works the same way:
+same data, design declared,
+
+50
+00:03:50.715 --> 00:03:57.475
+a test that answers the question the naive
+test only appeared to answer.
+
+51
+00:03:57.875 --> 00:04:01.975
+One number summarises what the design
+costs.
+
+52
+00:04:02.225 --> 00:04:08.698
+The design effect is the ratio of the
+design-based variance to the variance you
+
+53
+00:04:08.698 --> 00:04:14.925
+would have under simple random sampling
+with the same number of respondents.
+
+54
+00:04:15.175 --> 00:04:20.975
+Divide the sample size by it and you get
+the effective sample size.
+
+55
+00:04:21.225 --> 00:04:24.547
+Here the design effect is one point three,
+
+56
+00:04:24.547 --> 00:04:31.034
+so fourteen hundred interviews carry the
+information of about eleven hundred drawn
+
+57
+00:04:31.034 --> 00:04:31.825
+at random.
+
+58
+00:04:32.225 --> 00:04:37.677
+For regression in Module 2 we will use
+statsmodels with weights and
+
+59
+00:04:37.677 --> 00:04:40.200
+cluster-robust standard errors.
+
+60
+00:04:40.450 --> 00:04:44.962
+It handles weights and clustering, not
+stratification,
+
+61
+00:04:44.962 --> 00:04:49.725
+so its standard errors are usually
+slightly conservative.
+
+62
+00:04:49.975 --> 00:04:53.200
+We will use it with that limit stated.
+
+63
+00:04:53.450 --> 00:04:58.375
+The design effect puts the cost of the
+design in one number.
+
+64
+00:04:58.625 --> 00:05:05.294
+A design effect of two means that your
+sample carries the information of a simple
+
+65
+00:05:05.294 --> 00:05:07.600
+random sample half its size.
+
+66
+00:05:07.850 --> 00:05:15.200
+In this course, a naive test on ESS data
+serves as an example of an error.
+
+67
+00:05:15.800 --> 00:05:22.525
+One issue remains before the lab: what
+happens when you run many tests at once.

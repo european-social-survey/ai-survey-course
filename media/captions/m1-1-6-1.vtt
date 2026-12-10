@@ -1,0 +1,223 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.606
+Two groups differ in their average trust
+by eight hundredths of a point on a scale
+
+2
+00:00:06.606 --> 00:00:07.975
+from zero to ten.
+
+3
+00:00:08.225 --> 00:00:12.000
+The p-value is below one in a thousand.
+
+4
+00:00:12.250 --> 00:00:14.550
+Is this a finding?
+
+5
+00:00:14.800 --> 00:00:17.387
+With fifty thousand respondents,
+
+6
+00:00:17.387 --> 00:00:23.046
+a difference that small will be
+statistically significant almost every
+
+7
+00:00:23.046 --> 00:00:23.450
+time.
+
+8
+00:00:23.700 --> 00:00:29.975
+The p-value tells you that the difference
+is unlikely to be exactly zero.
+
+9
+00:00:30.225 --> 00:00:35.375
+It says nothing about whether the
+difference is large enough to matter.
+
+10
+00:00:35.625 --> 00:00:42.125
+In survey research with large samples, the
+size of the effect is the result.
+
+11
+00:00:42.725 --> 00:00:46.375
+The mechanism is the standard error.
+
+12
+00:00:46.625 --> 00:00:50.625
+It shrinks with the square root of the
+sample size.
+
+13
+00:00:50.875 --> 00:00:53.864
+With four hundred respondents per group,
+
+14
+00:00:53.864 --> 00:00:57.900
+a difference of eight hundredths is lost
+in the noise.
+
+15
+00:00:58.150 --> 00:01:00.460
+With twenty thousand per group,
+
+16
+00:01:00.460 --> 00:01:05.900
+the interval around the same difference is
+narrow enough to exclude zero.
+
+17
+00:01:06.150 --> 00:01:09.175
+Nothing about the difference changed.
+
+18
+00:01:09.425 --> 00:01:13.125
+Only the precision with which we measured
+it.
+
+19
+00:01:13.375 --> 00:01:20.250
+A significance test answers the question:
+could this difference plausibly be zero?
+
+20
+00:01:20.500 --> 00:01:26.475
+With a large enough sample, the answer for
+almost any real difference is no.
+
+21
+00:01:26.725 --> 00:01:32.650
+That is useful to know, and it is rarely
+the question you set out to answer.
+
+22
+00:01:33.050 --> 00:01:38.375
+The answer to the question you did set out
+to ask is an effect size.
+
+23
+00:01:38.975 --> 00:01:46.075
+For two means, Cohen's d expresses the
+difference in units of standard deviation.
+
+24
+00:01:46.325 --> 00:01:48.969
+Our difference of eight hundredths,
+
+25
+00:01:48.969 --> 00:01:53.805
+on a scale where the standard deviation is
+about two and a half,
+
+26
+00:01:53.805 --> 00:01:56.525
+gives a d of about three hundredths.
+
+27
+00:01:56.775 --> 00:02:02.525
+For a crosstab, Cramér's V, which you met
+in Lesson 1.4.
+
+28
+00:02:02.775 --> 00:02:05.214
+For several groups, eta-squared:
+
+29
+00:02:05.214 --> 00:02:10.550
+the share of the variance in the outcome
+that lies between the groups.
+
+30
+00:02:10.800 --> 00:02:17.966
+An eta-squared of one per cent says that
+ninety-nine per cent of the variation lies
+
+31
+00:02:17.966 --> 00:02:19.175
+within groups.
+
+32
+00:02:19.575 --> 00:02:25.200
+Standardised effect sizes make results
+comparable across studies.
+
+33
+00:02:25.450 --> 00:02:30.275
+They do not, on their own, tell a reader
+what a difference means.
+
+34
+00:02:30.525 --> 00:02:35.116
+Translate the effect back into the units
+of the variable,
+
+35
+00:02:35.116 --> 00:02:37.854
+scale points or percentage points,
+
+36
+00:02:37.854 --> 00:02:43.250
+and place it next to differences the
+reader already has a sense of.
+
+37
+00:02:43.500 --> 00:02:43.914
+Here,
+
+38
+00:02:43.914 --> 00:02:50.375
+the gap between the youngest and oldest
+age groups is zero point eight points.
+
+39
+00:02:50.625 --> 00:02:56.298
+The gap between the most and least
+trusting countries is three point six
+
+40
+00:02:56.298 --> 00:02:56.850
+points.
+
+41
+00:02:57.100 --> 00:03:01.700
+Our eight hundredths sits at the very
+bottom of this scale.
+
+42
+00:03:01.950 --> 00:03:06.025
+That sentence, not the p-value, is the
+finding.
+
+43
+00:03:07.225 --> 00:03:08.230
+From here on,
+
+44
+00:03:08.230 --> 00:03:14.263
+a test in this course is complete only
+when it comes with an effect size and a
+
+45
+00:03:14.263 --> 00:03:19.600
+sentence that says what that size means in
+the terms of the variable.
+
+46
+00:03:20.200 --> 00:03:25.766
+Benchmarks such as small, medium, and
+large are a starting point,
+
+47
+00:03:25.766 --> 00:03:27.650
+not an interpretation.
+
+48
+00:03:27.900 --> 00:03:32.000
+Next: choosing the test that fits your
+variables.
