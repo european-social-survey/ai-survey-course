@@ -18,9 +18,17 @@ Design-based variance is estimated from the variation between primary sampling u
 
 The course helpers (Lab M1L5, task 3) pass `single_psu=SinglePSUEst.skip`: such a stratum contributes no variance. This can understate the standard error slightly. In the course file these strata hold a handful of respondents, and the confidence intervals of country means of `trstplt` change by less than 0.001 scale points compared with dropping those respondents. Two alternatives exist: `SinglePSUEst.combine` merges the stratum with another one and needs a map of strata, and `SinglePSUEst.certainty` raised an error in the `samplics` version pinned for the course. When you report design-based results, state how single-PSU strata were handled.
 
+## Two-group tests with `samplics` `Ttest`
+
+Two properties of `samplics.categorical.Ttest` (two-sample, independent groups) in the version pinned for the course were found while checking Lesson 1.6. Neither changes the conclusion of the lesson's example, but both matter when you report exact numbers.
+
+- **Group standard errors.** The standard errors that `Ttest` reports for each group are slightly smaller than those from `TaylorEstimator` with the group as a domain (`domain=`). For `trstplt` by gender in Poland: 0.092 and 0.099 from `Ttest`, 0.096 and 0.101 from `TaylorEstimator`. Domain estimation is the standard approach for subgroups of a survey sample, so report group means, standard errors and confidence intervals from `TaylorEstimator` with `domain=`, and use `Ttest` for the test of the difference.
+- **Degrees of freedom.** `Ttest` uses n − 2 degrees of freedom (1,411 in the Polish example). The usual design-based choice is the number of PSUs minus the number of strata (646 in the same example). With several hundred degrees of freedom the p-value hardly changes; in a small design, or in a subgroup that covers few PSUs, the difference can matter. Then compute the p-value from the reported t statistic with design degrees of freedom, for example `2 * scipy.stats.t.sf(abs(t), df)`, and state which degrees of freedom you used.
+
 ## Change log
 
 | Date | Change | Verified by |
 |---|---|---|
 | 2026-11-22 | Note on the scaling of `anweight` in the synthetic data | course team |
 | 2026-12-09 | Handling of strata with a single PSU (`single_psu=SinglePSUEst.skip`) | course team |
+| 2026-12-10 | Group standard errors and degrees of freedom in `samplics` `Ttest` | course team |

@@ -165,7 +165,7 @@ deff = (est.stderror / se_srs) ** 2
 n_eff = ok.sum() / deff
 ```
 
-**Practical notes.** Remove cases with a missing outcome before calling `Ttest`; in the version tested for this course, the test returns empty results when the outcome contains missing values. Estimate one country at a time, or make stratum and PSU identifiers unique across countries, since codes may repeat between countries. A stratum that contains a single PSU prevents variance estimation within that stratum; `samplics` stops with an error, and the Data Annex describes the recommended handling for the course dataset. The exact names of the design variables in your round are given in the Data Annex.
+**Practical notes.** Remove cases with a missing outcome before calling `Ttest`; in the version tested for this course, the test returns empty results when the outcome contains missing values. Estimate one country at a time, or make stratum and PSU identifiers unique across countries, since codes may repeat between countries. A stratum that contains a single PSU prevents variance estimation within that stratum; `samplics` stops with an error, and the Data Annex describes the recommended handling for the course dataset. The Data Annex also explains how `Ttest` group standard errors and degrees of freedom differ from domain estimation, and what to report. The exact names of the design variables in your round are given in the Data Annex.
 
 **4. From the naive test to its design-based counterpart**
 
