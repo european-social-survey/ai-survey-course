@@ -127,7 +127,7 @@ LINESTYLES = ['-', '--', '-.', ':']
 | Fixed figure size in inches | Font sizes are meaningful only relative to the final printed width. Design at the size at which the figure will appear. |
 | Title on the left, bold | Readers of left-to-right scripts start there. The title states the finding, not the variable name. |
 | No top or right spine; light grid on one axis | Lines that carry no data compete with lines that do. |
-| Okabe–Ito palette | Its colours remain distinguishable for readers with red-green colour-vision deficiency. |
+| Okabe–Ito palette | Its colours remain distinguishable for readers with red-green colour-vision deficiency, which affects about 8% of men and 0.4% of women of European descent (Birch, 2012). |
 | Markers and line styles defined alongside colours | Information must never be carried by colour alone. Pair each colour with a shape or a line style, or label series directly. |
 | 300 dpi on save | The usual minimum for print. Prefer vector formats (PDF, SVG) when the publisher accepts them. |
 
@@ -188,8 +188,9 @@ A journal's house style overrides it. A figure with many panels may need smaller
 
 **References**
 
-The principles in Video 1.5.1 are drawn from these works; the ranking of perceptual tasks comes from the experiments of Cleveland and McGill.
+The principles in Video 1.5.1 are drawn from these works; the ranking of perceptual tasks comes from the experiments of Cleveland and McGill. The prevalence of colour-vision deficiency in Video 1.5.3 comes from Birch's review.
 
+- Birch, J. (2012). Worldwide prevalence of red-green color deficiency. *Journal of the Optical Society of America A*, 29(3), 313–320. https://doi.org/10.1364/JOSAA.29.000313
 - Cairo, A. (2016). *The Truthful Art: Data, Charts, and Maps for Communication*. New Riders.
 - Cleveland, W. S., & McGill, R. (1984). Graphical perception: Theory, experimentation, and application to the development of graphical methods. *Journal of the American Statistical Association*, 79(387), 531–554.
 - Tufte, E. R. (2001). *The Visual Display of Quantitative Information* (2nd ed.). Graphics Press.

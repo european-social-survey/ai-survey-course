@@ -3,7 +3,7 @@ title: "Data Annex"
 ---
 
 ::: {.course-placeholder}
-**In preparation.** This annex will contain: The round of the ESS used in the course, the files and variables used in each lab, the multi-round (cumulative) file used for country-by-round tables in Lesson 1.4, the reference value for the replication in Lab M1L4, the handling of strata with a single primary sampling unit, and the catch-up notebooks.
+**In preparation.** This annex will contain: The round of the ESS used in the course, the files and variables used in each lab, the multi-round (cumulative) file used for country-by-round tables in Lesson 1.4, the reference value for the replication in Lab M1L4, and the catch-up notebooks.
 :::
 
 ## Analysis weight `anweight` in the synthetic data
@@ -12,8 +12,15 @@ In the synthetic data supplied with the course, `anweight` is computed as `pspwg
 
 In real ESS files, `anweight` is supplied in the integrated file from round 9 onwards; for earlier rounds it is computed from `pspwght` and `pweight`. Check the scaling of the variable in the documentation of the round you use.
 
+## Strata with a single primary sampling unit
+
+Design-based variance is estimated from the variation between primary sampling units (PSUs) within each stratum. In a stratum with a single PSU that variation cannot be computed, and `samplics` stops with `ValueError: Only one PSU in the following strata`. In the ESS file used in the course this happens in a few strata once respondents with a missing outcome are removed.
+
+The course helpers (Lab M1L5, task 3) pass `single_psu=SinglePSUEst.skip`: such a stratum contributes no variance. This can understate the standard error slightly. In the course file these strata hold a handful of respondents, and the confidence intervals of country means of `trstplt` change by less than 0.001 scale points compared with dropping those respondents. Two alternatives exist: `SinglePSUEst.combine` merges the stratum with another one and needs a map of strata, and `SinglePSUEst.certainty` raised an error in the `samplics` version pinned for the course. When you report design-based results, state how single-PSU strata were handled.
+
 ## Change log
 
 | Date | Change | Verified by |
 |---|---|---|
 | 2026-11-22 | Note on the scaling of `anweight` in the synthetic data | course team |
+| 2026-12-09 | Handling of strata with a single PSU (`single_psu=SinglePSUEst.skip`) | course team |
