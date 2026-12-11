@@ -7,7 +7,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 REQUIRED = ["idno", "cntry", "essround", "dweight", "pspwght", "pweight", "anweight", "stratum", "psu",
             "gndr", "agea", "eduyrs", "eisced", "polintr", "vote", "imsmetn",
-            "trstprl", "trstlgl", "trstplt", "stfdem", "ppltrust", "imbgeco"]
+            "trstprl", "trstlgl", "trstplt", "stfdem", "ppltrst", "imbgeco"]
 
 
 @pytest.fixture(scope="module")

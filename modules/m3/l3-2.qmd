@@ -63,7 +63,7 @@ Which test would reveal that a generated "weighted mean" function ignores its we
 
 #### Check your understanding
 
-A model's interpretation states: "Because trust in others fosters democratic satisfaction, policy should aim to build trust." The table contains a positive coefficient of `ppltrust` on `stfdem` from one survey round. Which checklist items apply?
+A model's interpretation states: "Because trust in others fosters democratic satisfaction, policy should aim to build trust." The table contains a positive coefficient of `ppltrst` on `stfdem` from one survey round. Which checklist items apply?
 
 - **A.** None; the statement follows from the coefficient.
 - **B.** Causal language for an association, and a claim beyond the table.

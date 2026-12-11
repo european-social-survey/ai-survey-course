@@ -24,7 +24,7 @@ COUNTRIES = ["AT", "CZ", "DE", "ES", "FI", "HU", "PL", "PT"]  # labels only; no 
 ROUNDS = [1, 2]  # synthetic rounds, not ESS round numbers
 
 # variable: (low, high, missing codes with their share of answers)
-SCALE_0_10 = ["trstprl", "trstlgl", "trstplt", "stfdem", "ppltrust", "imbgeco"]
+SCALE_0_10 = ["trstprl", "trstlgl", "trstplt", "stfdem", "ppltrst", "imbgeco"]
 MISSING_2 = {77: 0.01, 88: 0.03, 99: 0.005}
 MISSING_1 = {7: 0.01, 8: 0.02, 9: 0.005}
 

@@ -163,7 +163,7 @@ Ungraded questions with feedback on every option. They do not count towards anyt
 ### Tasks
 
 1. Choose one segment. Build a persona description from its median profile on the six immigration items and its modal demographic characteristics.
-2. Generate 200 synthetic answers to `ppltrust`, `pplfair`, and `pplhlp` (A, B), or load the supplied set (C).
+2. Generate 200 synthetic answers to `ppltrst`, `pplfair`, and `pplhlp` (A, B), or load the supplied set (C).
 3. Compare location: weighted real means against synthetic means, per item.
 4. Compare dispersion: standard deviations and the ratio of synthetic to real variance.
 5. Compare distributions: shares per answer category in a chart, the total variation distance, and a two-sample Kolmogorov–Smirnov test.

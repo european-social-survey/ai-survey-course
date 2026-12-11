@@ -137,12 +137,12 @@ import numpy as np
 import statsmodels.api as sm
 import statsmodels.formula.api as smf
 
-d = df.dropna(subset=['stfdem', 'agea', 'gndr', 'edu3', 'ppltrust', 'cntry', 'psu']).copy()
+d = df.dropna(subset=['stfdem', 'agea', 'gndr', 'edu3', 'ppltrst', 'cntry', 'psu']).copy()
 d['w'] = d['anweight'] / d['anweight'].mean()        # rescale to mean 1 within the analysis sample
 d['psu_id'] = d['cntry'] + '_' + d['psu'].astype(str)   # PSU codes can repeat between countries
 
 # Linear model: weighted least squares with cluster-robust standard errors
-ols = smf.wls('stfdem ~ agea + C(gndr) + C(edu3) + ppltrust + C(cntry)',
+ols = smf.wls('stfdem ~ agea + C(gndr) + C(edu3) + ppltrst + C(cntry)',
               data=d, weights=d['w']).fit(cov_type='cluster', cov_kwds={'groups': d['psu_id']})
 
 # Logistic model: binomial GLM with weights and cluster-robust standard errors
@@ -221,7 +221,7 @@ from statsmodels.stats.diagnostic import linear_reset
 
 X = ols.model.exog
 vif = {name: variance_inflation_factor(X, i) for i, name in enumerate(ols.model.exog_names) if name != 'Intercept'}
-reset = linear_reset(smf.ols('stfdem ~ agea + C(gndr) + C(edu3) + ppltrust', data=d).fit(), power=2, use_f=True)
+reset = linear_reset(smf.ols('stfdem ~ agea + C(gndr) + C(edu3) + ppltrst', data=d).fit(), power=2, use_f=True)
 ```
 
 The RESET test is run here on the unweighted model as a screening device; treat a rejection as a prompt to inspect the functional form, not as a formal design-based test.
@@ -263,7 +263,7 @@ Ungraded questions with feedback on every option. They do not count towards anyt
 
 1. Model 1 (one country): logistic regression of `vote_bin` on age, gender, education, and place of residence, weighted, with standard errors clustered by PSU.
 2. Report odds ratios and average marginal effects for Model 1, and write one sentence for the AME of higher education.
-3. Model 2 (all countries): linear regression of `stfdem` on age, gender, education, `ppltrust`, and `polintr`, with country indicators, weighted. Fit it with heteroskedasticity-robust errors and with errors clustered by country.
+3. Model 2 (all countries): linear regression of `stfdem` on age, gender, education, `ppltrst`, and `polintr`, with country indicators, weighted. Fit it with heteroskedasticity-robust errors and with errors clustered by country.
 4. Put both versions of Model 2 in one table with `summary_col` and compare the widths of the confidence intervals.
 5. Run the diagnostic checklist for Model 2.
 6. Write a conclusion of four to five sentences on what neglecting the data structure would have led you to claim.

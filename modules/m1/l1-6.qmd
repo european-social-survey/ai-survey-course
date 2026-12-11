@@ -242,7 +242,7 @@ Ungraded questions with feedback on every option. They do not count towards anyt
 1. Exercise 1, naive: compare `wrclmch` (1 "not at all worried" to 5 "extremely worried") between men and women in one country with `scipy.stats.ttest_ind`. Record the difference, standard error, and p-value.
 2. Exercise 1, design-based: repeat with `samplics`, using weight, stratum, and PSU.
 3. Compute a weighted Cohen's d and the design effect of the overall mean. State the effective sample size.
-4. Exercise 2: create the cohort variable from `yrbrn`. Run design-based tests for `ppltrust`, `pplfair`, and `pplhlp`.
+4. Exercise 2: create the cohort variable from `yrbrn`. Run design-based tests for `ppltrst`, `pplfair`, and `pplhlp`.
 5. Apply the Benjamini–Hochberg and Holm corrections to the three p-values.
 6. Complete the summary table "naive versus design-based" and write three sentences of conclusion.
 

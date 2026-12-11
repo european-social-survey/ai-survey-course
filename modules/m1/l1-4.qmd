@@ -132,7 +132,7 @@ Keep this page open during the labs. It answers three recurring questions: which
 |---|---|---|---|---|---|
 | Nominal | `cntry`, `gndr`, `domicil` | Mode; percentages | Share in the modal category | Chi-square test; Cramér's V | `value_counts(normalize=True)`, `pd.crosstab`, `scipy.stats.chi2_contingency`, `scipy.stats.contingency.association` |
 | Ordinal | `polintr`, `eisced`, `imsmetn`, `health` | Median; percentages | Interquartile range | Gamma; Spearman's rho; Kendall's tau | `median()`, `quantile([.25, .75])`, `corr(method='spearman')`, `corr(method='kendall')` |
-| Approximately interval | 0–10 scales: `trstprl`, `stfdem`, `ppltrust` | Mean, with the distribution shown | Standard deviation | Pearson's r | `mean()`, `std()`, `corr()` |
+| Approximately interval | 0–10 scales: `trstprl`, `stfdem`, `ppltrst` | Mean, with the distribution shown | Standard deviation | Pearson's r | `mean()`, `std()`, `corr()` |
 | Ratio | `agea`, `eduyrs` | Mean; median if skewed | Standard deviation; IQR | Pearson's r | as above |
 
 Treating eleven-point scales as interval is conventional and usually harmless. Treating a four-category item as interval is an assumption that should be stated. Whichever you choose, show the distribution; a mean of 5 can summarise a single peak at 5 or two peaks at 0 and 10.

@@ -239,7 +239,7 @@ Ungraded questions with feedback on every option. They do not count towards anyt
 
 **Research problem.** Can a five-item index of social capital be compared between three countries? You will build the index, check its structure and reliability, and then decide what the measurement evidence allows. This notebook is the **prototype of the module assignment** of this module.
 
-**Data.** The working dataset for three countries, with missing-value codes already recoded by the `CODES` dictionary of Lab M1L2. Items: `ppltrust`, `pplfair`, `pplhlp` (0–10), `sclmeet` (how often the respondent meets friends, relatives, or colleagues socially, 1–7), and `sclact` (participation in social activities compared with others of the same age, 1–5). Item availability in the reference round is confirmed in the Data Annex. A table of fit statistics for the metric and scalar models (`invariance_fit_m2l2.csv`) is supplied with the course. **Libraries:** `factor_analyzer`, `semopy`, `pingouin`, `pandas`, `numpy`. **Runtime:** CPU.
+**Data.** The working dataset for three countries, with missing-value codes already recoded by the `CODES` dictionary of Lab M1L2. Items: `ppltrst`, `pplfair`, `pplhlp` (0–10), `sclmeet` (how often the respondent meets friends, relatives, or colleagues socially, 1–7), and `sclact` (participation in social activities compared with others of the same age, 1–5). Item availability in the reference round is confirmed in the Data Annex. A table of fit statistics for the metric and scalar models (`invariance_fit_m2l2.csv`) is supplied with the course. **Libraries:** `factor_analyzer`, `semopy`, `pingouin`, `pandas`, `numpy`. **Runtime:** CPU.
 
 ### Tasks
 
