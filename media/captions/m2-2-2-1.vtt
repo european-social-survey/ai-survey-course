@@ -1,0 +1,252 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.444
+Search the ESS questionnaire for a
+question on social trust and you will find
+
+2
+00:00:06.444 --> 00:00:07.950
+none by that name.
+
+3
+00:00:08.200 --> 00:00:12.517
+You will find three: whether most people
+can be trusted,
+
+4
+00:00:12.517 --> 00:00:18.375
+whether most people try to be fair,
+whether people mostly try to be helpful.
+
+5
+00:00:18.625 --> 00:00:23.050
+Researchers combine them and report social
+trust.
+
+6
+00:00:23.300 --> 00:00:28.804
+That step, from several answers to one
+number, rests on a model:
+
+7
+00:00:28.804 --> 00:00:34.050
+that a single underlying attitude produces
+all three answers.
+
+8
+00:00:34.650 --> 00:00:40.575
+In this lesson you will build such an
+index and test the model behind it.
+
+9
+00:00:40.975 --> 00:00:46.855
+A construct is something we cannot observe
+directly: social trust,
+
+10
+00:00:46.855 --> 00:00:50.775
+political efficacy, attachment to
+democracy.
+
+11
+00:00:51.025 --> 00:00:54.475
+What we observe are answers to questions.
+
+12
+00:00:54.725 --> 00:01:00.956
+Each answer is driven partly by the
+construct and partly by other things:
+
+13
+00:01:00.956 --> 00:01:06.675
+the wording of that question, a momentary
+mood, a misunderstanding,
+
+14
+00:01:06.675 --> 00:01:10.175
+the respondent's habits in using a scale.
+
+15
+00:01:10.425 --> 00:01:16.050
+In a diagram the construct is a circle and
+the answers are squares.
+
+16
+00:01:16.300 --> 00:01:19.984
+The arrows run from the circle to the
+squares,
+
+17
+00:01:19.984 --> 00:01:25.350
+because the attitude produces the answers,
+not the other way round.
+
+18
+00:01:25.950 --> 00:01:30.052
+Each square also has its own small arrow
+from error,
+
+19
+00:01:30.052 --> 00:01:35.575
+which is everything in the answer that the
+construct does not explain.
+
+20
+00:01:35.975 --> 00:01:40.075
+Why use several questions when one would
+be cheaper?
+
+21
+00:01:40.325 --> 00:01:43.025
+The first reason is error.
+
+22
+00:01:43.275 --> 00:01:46.728
+If each answer contains some random error,
+
+23
+00:01:46.728 --> 00:01:51.250
+the errors partly cancel when the answers
+are averaged.
+
+24
+00:01:51.850 --> 00:01:55.925
+In this simulation the true attitude is
+known.
+
+25
+00:01:56.175 --> 00:02:00.875
+One item correlates with it at zero point
+seven one.
+
+26
+00:02:01.125 --> 00:02:05.400
+The mean of three items at zero point
+eight seven.
+
+27
+00:02:05.650 --> 00:02:09.150
+Six items, zero point nine four.
+
+28
+00:02:09.400 --> 00:02:12.400
+The second reason is coverage.
+
+29
+00:02:12.650 --> 00:02:16.593
+Trust in strangers, the expectation of
+fairness,
+
+30
+00:02:16.593 --> 00:02:21.850
+and the expectation of help are different
+sides of one attitude.
+
+31
+00:02:22.100 --> 00:02:25.600
+A single question captures one side.
+
+32
+00:02:25.850 --> 00:02:29.225
+Several capture more of the construct.
+
+33
+00:02:29.625 --> 00:02:34.900
+The simplest index is a sum or an average
+of the items.
+
+34
+00:02:35.150 --> 00:02:37.925
+It looks like a neutral summary.
+
+35
+00:02:38.175 --> 00:02:40.125
+It is not.
+
+36
+00:02:40.725 --> 00:02:46.475
+Adding items treats them as
+interchangeable measures of one thing.
+
+37
+00:02:46.725 --> 00:02:49.700
+That contains two assumptions.
+
+38
+00:02:49.950 --> 00:02:55.150
+First, that the items measure a single
+construct, not two.
+
+39
+00:02:55.400 --> 00:02:58.340
+Second, that each contributes equally,
+
+40
+00:02:58.340 --> 00:03:02.750
+that a point on one question is worth a
+point on another.
+
+41
+00:03:03.000 --> 00:03:10.233
+A latent-variable model writes each answer
+as an intercept plus a loading times the
+
+42
+00:03:10.233 --> 00:03:12.150
+construct, plus error.
+
+43
+00:03:12.400 --> 00:03:15.885
+Different items can have different
+loadings,
+
+44
+00:03:15.885 --> 00:03:19.450
+and the model can have one factor or
+several.
+
+45
+00:03:19.700 --> 00:03:25.500
+Both assumptions of the sum become
+questions you can answer with data.
+
+46
+00:03:26.100 --> 00:03:30.438
+The lesson follows four steps: discover
+the structure,
+
+47
+00:03:30.438 --> 00:03:36.462
+check how consistent the scores are,
+confirm the structure as a hypothesis,
+
+48
+00:03:36.462 --> 00:03:40.800
+and ask whether it holds in every country
+you compare.
+
+49
+00:03:41.050 --> 00:03:45.925
+An index is a claim that several items
+measure one thing.
+
+50
+00:03:46.525 --> 00:03:50.201
+The claim can be examined in a single
+country,
+
+51
+00:03:50.201 --> 00:03:55.156
+and it has to be examined again before
+countries are compared,
+
+52
+00:03:55.156 --> 00:04:01.150
+because a set of items can hang together
+in one country and not in another.
+
+53
+00:04:01.400 --> 00:04:05.300
+We start with the tools for discovering
+structure.
