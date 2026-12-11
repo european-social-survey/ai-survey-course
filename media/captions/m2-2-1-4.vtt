@@ -1,0 +1,236 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.375
+Python has two widely used libraries for
+regression.
+
+2
+00:00:05.625 --> 00:00:11.350
+Fit the same linear model in both and the
+coefficients agree.
+
+3
+00:00:11.600 --> 00:00:14.300
+Then look at what you get back.
+
+4
+00:00:14.550 --> 00:00:20.275
+One returns standard errors, confidence
+intervals, and tests.
+
+5
+00:00:20.525 --> 00:00:25.913
+The other returns a fitted object that
+predicts new cases,
+
+6
+00:00:25.913 --> 00:00:28.700
+and no standard errors at all.
+
+7
+00:00:29.100 --> 00:00:34.391
+They were built for different purposes:
+inference about parameters,
+
+8
+00:00:34.391 --> 00:00:35.575
+and prediction.
+
+9
+00:00:36.175 --> 00:00:42.039
+Inference asks how an outcome is related
+to a predictor in the population,
+
+10
+00:00:42.039 --> 00:00:44.575
+and how certain the estimate is.
+
+11
+00:00:44.825 --> 00:00:51.050
+The coefficient is the result, and its
+standard error is half of the answer.
+
+12
+00:00:51.650 --> 00:00:57.950
+Prediction asks what the outcome will be
+for cases the model has not seen.
+
+13
+00:00:58.200 --> 00:01:01.542
+The coefficients are a means to that end,
+
+14
+00:01:01.542 --> 00:01:05.700
+and the measure of success is accuracy on
+new data.
+
+15
+00:01:05.950 --> 00:01:12.199
+A survey organisation predicting which
+panel members will drop out needs the
+
+16
+00:01:12.199 --> 00:01:12.775
+second.
+
+17
+00:01:13.025 --> 00:01:19.725
+A researcher asking whether education goes
+with satisfaction needs the first.
+
+18
+00:01:20.125 --> 00:01:26.973
+statsmodels gives you a formula interface
+that reads like the model you would write
+
+19
+00:01:26.973 --> 00:01:31.512
+on paper, standard errors, confidence
+intervals, tests,
+
+20
+00:01:31.512 --> 00:01:37.700
+and the robust and cluster-robust
+covariance options that survey data need.
+
+21
+00:01:37.950 --> 00:01:42.244
+scikit-learn gives you predictions, cross-
+validation,
+
+22
+00:01:42.244 --> 00:01:46.375
+and pipelines that chain preparation and
+modelling.
+
+23
+00:01:46.625 --> 00:01:49.675
+One default deserves attention.
+
+24
+00:01:49.925 --> 00:01:56.145
+Its logistic regression is penalised:
+coefficients are shrunk towards zero,
+
+25
+00:01:56.145 --> 00:02:00.125
+which helps prediction and changes the
+estimate.
+
+26
+00:02:00.725 --> 00:02:02.611
+With default settings,
+
+27
+00:02:02.611 --> 00:02:09.385
+the coefficient for higher education is
+one point five five in scikit-learn and
+
+28
+00:02:09.385 --> 00:02:12.300
+one point six four in statsmodels.
+
+29
+00:02:12.550 --> 00:02:15.275
+Neither library is wrong.
+
+30
+00:02:15.525 --> 00:02:18.500
+They are estimating different things.
+
+31
+00:02:19.100 --> 00:02:23.800
+Survey research mostly asks the first kind
+of question,
+
+32
+00:02:23.800 --> 00:02:27.475
+so this course uses statsmodels by
+default.
+
+33
+00:02:27.725 --> 00:02:31.897
+Our questions concern parameters in a
+population,
+
+34
+00:02:31.897 --> 00:02:36.750
+and a parameter without its uncertainty is
+not a finding.
+
+35
+00:02:37.350 --> 00:02:42.076
+We need weights, standard errors that
+respect the design,
+
+36
+00:02:42.076 --> 00:02:47.300
+and output in which every category of
+every predictor is named.
+
+37
+00:02:47.550 --> 00:02:51.650
+statsmodels provides all three with little
+code.
+
+38
+00:02:51.900 --> 00:02:55.675
+That does not make scikit-learn a lesser
+tool.
+
+39
+00:02:55.925 --> 00:03:00.184
+It is the right one when the task is
+prediction,
+
+40
+00:03:00.184 --> 00:03:04.000
+and we use it in Lesson 2.3 for
+clustering.
+
+41
+00:03:04.400 --> 00:03:07.225
+One more tool for the lab.
+
+42
+00:03:07.475 --> 00:03:13.094
+summary_col puts several models side by
+side in a single table,
+
+43
+00:03:13.094 --> 00:03:17.375
+with the number of observations in the
+last row.
+
+44
+00:03:17.625 --> 00:03:23.700
+You will use it to show the same model
+with two kinds of standard errors.
+
+45
+00:03:24.700 --> 00:03:27.825
+Choose the library by the question.
+
+46
+00:03:28.425 --> 00:03:33.884
+For a claim about how two variables are
+related in a population,
+
+47
+00:03:33.884 --> 00:03:37.125
+with its uncertainty, use statsmodels.
+
+48
+00:03:37.375 --> 00:03:42.925
+We return to scikit-learn in Lesson 2.3
+for clustering.
+
+49
+00:03:43.175 --> 00:03:46.038
+One issue remains before the lab,
+
+50
+00:03:46.038 --> 00:03:50.375
+and it concerns the structure of
+comparative data.
