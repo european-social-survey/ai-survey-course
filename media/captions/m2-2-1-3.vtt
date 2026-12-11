@@ -1,0 +1,318 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.500
+The software will estimate any model you
+give it and print a table.
+
+2
+00:00:05.750 --> 00:00:10.275
+A table is evidence that the algorithm
+converged.
+
+3
+00:00:10.525 --> 00:00:15.262
+Whether the model describes the data is a
+separate question,
+
+4
+00:00:15.262 --> 00:00:18.025
+and you answer it with diagnostics.
+
+5
+00:00:18.625 --> 00:00:24.452
+We will use four checks: residual plots,
+variance inflation factors,
+
+6
+00:00:24.452 --> 00:00:31.050
+a look at influential cases and large
+weights, and a test of functional form.
+
+7
+00:00:31.450 --> 00:00:37.144
+They take a few lines of code and they
+belong in every analysis,
+
+8
+00:00:37.144 --> 00:00:41.325
+including the ones where you expect no
+problem.
+
+9
+00:00:41.925 --> 00:00:47.375
+The first is a plot of residuals against
+fitted values.
+
+10
+00:00:47.625 --> 00:00:53.275
+What you hope to see is a cloud with no
+structure around zero.
+
+11
+00:00:53.525 --> 00:00:56.375
+Two patterns are warnings.
+
+12
+00:00:56.625 --> 00:01:02.300
+A curve means the model has the wrong
+shape for some predictor.
+
+13
+00:01:02.550 --> 00:01:08.916
+A funnel means the spread of the residuals
+changes with the fitted value,
+
+14
+00:01:08.916 --> 00:01:13.450
+which is one more reason for robust
+standard errors.
+
+15
+00:01:13.700 --> 00:01:18.150
+Here the plot shows parallel diagonal
+bands.
+
+16
+00:01:18.400 --> 00:01:25.760
+That is not a fault: the outcome takes
+only eleven values, from zero to ten,
+
+17
+00:01:25.760 --> 00:01:28.375
+so each band is one answer.
+
+18
+00:01:28.625 --> 00:01:33.500
+Near the ends of the scale the residuals
+are cut off,
+
+19
+00:01:33.500 --> 00:01:38.100
+because nobody can answer above ten or
+below zero.
+
+20
+00:01:38.500 --> 00:01:43.625
+The second check concerns predictors that
+move together.
+
+21
+00:01:43.875 --> 00:01:50.796
+The variance inflation factor tells you
+how much the variance of a coefficient is
+
+22
+00:01:50.796 --> 00:01:56.350
+inflated because that predictor can be
+predicted from the others.
+
+23
+00:01:56.600 --> 00:02:00.325
+A value of one means no inflation.
+
+24
+00:02:00.575 --> 00:02:06.600
+Values above about five deserve a look,
+above ten a decision.
+
+25
+00:02:06.850 --> 00:02:11.082
+In this model the largest value is about
+two,
+
+26
+00:02:11.082 --> 00:02:14.750
+for the indicator for higher education.
+
+27
+00:02:15.000 --> 00:02:18.425
+Be precise about the consequence.
+
+28
+00:02:18.675 --> 00:02:23.150
+Collinearity does not bias the
+coefficients.
+
+29
+00:02:23.750 --> 00:02:25.897
+It makes them imprecise,
+
+30
+00:02:25.897 --> 00:02:32.248
+because the data contain little
+information to separate predictors that
+
+31
+00:02:32.248 --> 00:02:33.500
+move together.
+
+32
+00:02:33.750 --> 00:02:38.883
+The remedy is a decision about what you
+want to estimate,
+
+33
+00:02:38.883 --> 00:02:41.225
+not a mechanical deletion.
+
+34
+00:02:41.625 --> 00:02:45.475
+The third check is specific to weighted
+data.
+
+35
+00:02:45.725 --> 00:02:52.125
+A respondent with a weight of five counts
+as five respondents with a weight of one.
+
+36
+00:02:52.375 --> 00:02:58.643
+In this file the largest one per cent of
+weights carry about eleven per cent of the
+
+37
+00:02:58.643 --> 00:02:59.625
+total weight.
+
+38
+00:02:59.875 --> 00:03:04.225
+A handful of people can therefore move an
+estimate.
+
+39
+00:03:04.475 --> 00:03:11.650
+The check is a sensitivity analysis, not a
+repair: cap the largest weights, refit,
+
+40
+00:03:11.650 --> 00:03:12.700
+and compare.
+
+41
+00:03:12.950 --> 00:03:19.500
+Here trust in other people barely moves,
+by about a tenth of its standard error.
+
+42
+00:03:19.750 --> 00:03:25.494
+The age coefficient moves by about three
+quarters of its standard error:
+
+43
+00:03:25.494 --> 00:03:26.690
+its sign holds,
+
+44
+00:03:26.690 --> 00:03:32.594
+but its size depends partly on a few
+hundred heavily weighted respondents,
+
+45
+00:03:32.594 --> 00:03:35.625
+most of them in the largest countries.
+
+46
+00:03:35.875 --> 00:03:38.625
+Report the check either way.
+
+47
+00:03:38.875 --> 00:03:44.980
+Do not keep the trimmed weights as your
+main analysis without a reason you can
+
+48
+00:03:44.980 --> 00:03:45.450
+state.
+
+49
+00:03:46.050 --> 00:03:49.450
+The fourth check is functional form.
+
+50
+00:03:49.700 --> 00:03:56.883
+A linear term assumes that each additional
+year of age makes the same difference,
+
+51
+00:03:56.883 --> 00:03:59.100
+at twenty and at seventy.
+
+52
+00:03:59.350 --> 00:04:06.838
+Ramsey's RESET test asks whether powers of
+the fitted values add anything to the
+
+53
+00:04:06.838 --> 00:04:07.400
+model.
+
+54
+00:04:07.650 --> 00:04:12.344
+Here it gives an F statistic of about
+thirty-two,
+
+55
+00:04:12.344 --> 00:04:16.750
+with a p-value below zero point zero zero
+one.
+
+56
+00:04:17.000 --> 00:04:21.562
+With a sample of this size the test
+rejects easily,
+
+57
+00:04:21.562 --> 00:04:26.750
+so treat the result as a prompt to look,
+not as a verdict.
+
+58
+00:04:27.350 --> 00:04:30.625
+Age is the usual suspect.
+
+59
+00:04:30.875 --> 00:04:34.825
+Add a squared term and plot the
+predictions.
+
+60
+00:04:35.075 --> 00:04:37.149
+The profile is curved:
+
+61
+00:04:37.149 --> 00:04:43.275
+satisfaction is higher among the youngest
+and oldest respondents.
+
+62
+00:04:43.525 --> 00:04:48.750
+The plot tells you whether the curve
+matters for what you want to say.
+
+63
+00:04:49.750 --> 00:04:55.449
+Run the four checks for every model and
+report the outcome in a sentence,
+
+64
+00:04:55.449 --> 00:04:58.025
+including when nothing was found.
+
+65
+00:04:58.275 --> 00:05:04.385
+A reader who sees no mention of
+diagnostics has to assume that none were
+
+66
+00:05:04.385 --> 00:05:04.725
+run.
+
+67
+00:05:05.325 --> 00:05:11.293
+Next, the choice between two Python
+libraries that both fit regressions,
+
+68
+00:05:11.293 --> 00:05:13.200
+for different purposes.
