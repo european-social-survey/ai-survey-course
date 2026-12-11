@@ -1,0 +1,261 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.575
+You pool the samples of thirty countries
+and obtain fifty thousand respondents.
+
+2
+00:00:06.825 --> 00:00:10.749
+For a question about individuals within
+countries,
+
+3
+00:00:10.749 --> 00:00:13.575
+that is a great deal of information.
+
+4
+00:00:13.825 --> 00:00:20.200
+For a question about differences between
+countries, you have thirty observations.
+
+5
+00:00:20.800 --> 00:00:26.145
+Respondents in the same country share a
+government, an economy,
+
+6
+00:00:26.145 --> 00:00:31.150
+a fieldwork agency, and a translation of
+the questionnaire.
+
+7
+00:00:31.400 --> 00:00:33.802
+They are not independent draws,
+
+8
+00:00:33.802 --> 00:00:39.460
+and a model that treats them as such
+reports standard errors that are too
+
+9
+00:00:39.460 --> 00:00:39.925
+small.
+
+10
+00:00:40.525 --> 00:00:42.775
+How much do they share?
+
+11
+00:00:43.025 --> 00:00:45.658
+For satisfaction with democracy,
+
+12
+00:00:45.658 --> 00:00:52.651
+about eleven per cent of all the variation
+in this file lies between countries rather
+
+13
+00:00:52.651 --> 00:00:54.050
+than within them.
+
+14
+00:00:54.300 --> 00:00:56.400
+That may look small.
+
+15
+00:00:56.650 --> 00:01:00.738
+But it is common to every respondent in a
+country,
+
+16
+00:01:00.738 --> 00:01:04.499
+and with thousands of respondents per
+country,
+
+17
+00:01:04.499 --> 00:01:10.876
+a shared component that size is enough to
+make default standard errors far too
+
+18
+00:01:10.876 --> 00:01:11.775
+optimistic.
+
+19
+00:01:12.175 --> 00:01:16.800
+The course solution for pooled models has
+two parts.
+
+20
+00:01:17.050 --> 00:01:23.827
+Country indicators absorb everything that
+differs between countries on average,
+
+21
+00:01:23.827 --> 00:01:30.175
+so the remaining coefficients compare
+respondents within the same country.
+
+22
+00:01:30.425 --> 00:01:34.404
+And standard errors are clustered by
+country,
+
+23
+00:01:34.404 --> 00:01:41.125
+which allows the errors of respondents in
+the same country to be correlated.
+
+24
+00:01:41.375 --> 00:01:45.875
+The coefficients in the two columns are
+identical.
+
+25
+00:01:46.125 --> 00:01:49.300
+Only the uncertainty changes.
+
+26
+00:01:49.900 --> 00:01:50.625
+For age,
+
+27
+00:01:50.625 --> 00:01:57.425
+the clustered standard error is about two
+point three times the robust one.
+
+28
+00:01:57.675 --> 00:02:04.029
+The association between age and
+satisfaction differs between countries,
+
+29
+00:02:04.029 --> 00:02:08.325
+and the clustered error takes that into
+account.
+
+30
+00:02:08.725 --> 00:02:12.700
+Now the limit, stated before you run into
+it.
+
+31
+00:02:12.950 --> 00:02:19.379
+Cluster-robust standard errors are
+justified by an argument that needs many
+
+32
+00:02:19.379 --> 00:02:20.150
+clusters.
+
+33
+00:02:20.750 --> 00:02:23.525
+There is no sharp threshold.
+
+34
+00:02:23.775 --> 00:02:29.703
+Below about thirty to forty clusters,
+caution is needed; below ten,
+
+35
+00:02:29.703 --> 00:02:31.650
+the problem is severe.
+
+36
+00:02:31.900 --> 00:02:37.107
+With few clusters these standard errors
+are usually too small,
+
+37
+00:02:37.107 --> 00:02:39.375
+and tests reject too often.
+
+38
+00:02:39.625 --> 00:02:42.925
+Three countries are three clusters.
+
+39
+00:02:43.175 --> 00:02:49.500
+Clustering by country is then not a
+cautious choice; it is an invalid one.
+
+40
+00:02:50.100 --> 00:02:53.965
+Estimate the model separately in each
+country,
+
+41
+00:02:53.965 --> 00:02:59.595
+or include country indicators and cluster
+by primary sampling unit,
+
+42
+00:02:59.595 --> 00:03:02.200
+of which each country has many.
+
+43
+00:03:02.600 --> 00:03:06.150
+A different question needs a different
+tool.
+
+44
+00:03:06.750 --> 00:03:13.040
+If you ask whether a characteristic of
+countries goes with an individual outcome,
+
+45
+00:03:13.040 --> 00:03:17.000
+the units that carry the information are
+countries.
+
+46
+00:03:17.250 --> 00:03:23.671
+A multilevel model separates variation
+within countries from variation between
+
+47
+00:03:23.671 --> 00:03:29.762
+them and weighs the country-level
+relationship against the right amount of
+
+48
+00:03:29.762 --> 00:03:30.750
+information.
+
+49
+00:03:31.000 --> 00:03:33.925
+It, too, needs enough countries.
+
+50
+00:03:34.925 --> 00:03:40.429
+In this course, pooled models use standard
+errors clustered by country,
+
+51
+00:03:40.429 --> 00:03:46.475
+and that correction is trustworthy only
+when the number of countries is large.
+
+52
+00:03:47.075 --> 00:03:52.900
+With few countries, analyse them
+separately or use country indicators.
+
+53
+00:03:53.150 --> 00:04:00.348
+For questions about country-level context,
+multilevel models are the right framework;
+
+54
+00:04:00.348 --> 00:04:03.650
+the optional deep dive introduces them.
+
+55
+00:04:03.900 --> 00:04:09.296
+In the lab you will see how much the
+choice of standard error changes your
+
+56
+00:04:09.296 --> 00:04:10.025
+intervals.
