@@ -1,0 +1,220 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.419
+You will often read that alpha was above
+point seven and the scale is therefore
+
+2
+00:00:06.419 --> 00:00:07.150
+reliable.
+
+3
+00:00:07.400 --> 00:00:10.600
+Two things are wrong with that sentence.
+
+4
+00:00:10.850 --> 00:00:17.156
+Alpha assumes that every item is an
+equally good indicator of the construct,
+
+5
+00:00:17.156 --> 00:00:22.300
+which rarely holds, and it grows simply
+because you add items.
+
+6
+00:00:22.550 --> 00:00:26.675
+And reliability does not belong to a
+scale.
+
+7
+00:00:26.925 --> 00:00:32.825
+It belongs to the scores a scale produces
+in a particular sample.
+
+8
+00:00:33.425 --> 00:00:40.112
+Cronbach's alpha estimates how much of the
+variance of a sum score is consistent
+
+9
+00:00:40.112 --> 00:00:41.700
+rather than random.
+
+10
+00:00:41.950 --> 00:00:45.670
+It is a good estimate under three
+conditions:
+
+11
+00:00:45.670 --> 00:00:51.787
+the items measure one dimension, they are
+equally strong indicators of it,
+
+12
+00:00:51.787 --> 00:00:54.350
+and their errors are unrelated.
+
+13
+00:00:54.950 --> 00:01:00.309
+When loadings differ, alpha tends to
+underestimate reliability;
+
+14
+00:01:00.309 --> 00:01:06.519
+when errors are correlated, for instance
+because two items share wording,
+
+15
+00:01:06.519 --> 00:01:08.475
+it can overestimate it.
+
+16
+00:01:08.725 --> 00:01:12.325
+And alpha rises with the number of items.
+
+17
+00:01:12.925 --> 00:01:15.752
+Keep the quality of each item fixed,
+
+18
+00:01:15.752 --> 00:01:20.150
+with an average correlation of point three
+between them.
+
+19
+00:01:20.400 --> 00:01:24.775
+Three items give an alpha of about point
+five six.
+
+20
+00:01:25.025 --> 00:01:27.675
+Six give point seven two.
+
+21
+00:01:27.925 --> 00:01:30.500
+Twelve give point eight four.
+
+22
+00:01:30.750 --> 00:01:33.775
+Nothing improved except the length.
+
+23
+00:01:34.175 --> 00:01:39.750
+McDonald's omega drops the assumption of
+equal loadings.
+
+24
+00:01:40.350 --> 00:01:46.941
+It is computed from a one-factor model:
+the squared sum of the loadings,
+
+25
+00:01:46.941 --> 00:01:53.075
+divided by that same quantity plus the sum
+of the unique variances.
+
+26
+00:01:53.325 --> 00:01:57.975
+Strong items count for more, weak items
+for less.
+
+27
+00:01:58.575 --> 00:02:01.739
+For the five items in this country,
+
+28
+00:02:01.739 --> 00:02:07.525
+the loadings range from zero point one
+four to zero point seven.
+
+29
+00:02:07.775 --> 00:02:13.975
+Alpha is zero point five seven, omega zero
+point five seven.
+
+30
+00:02:14.225 --> 00:02:19.425
+The two coefficients barely differ here,
+and both are low.
+
+31
+00:02:19.675 --> 00:02:21.773
+The loadings tell more:
+
+32
+00:02:21.773 --> 00:02:28.251
+the questions on meeting people and on
+taking part in social activities
+
+33
+00:02:28.251 --> 00:02:31.900
+contribute almost nothing to the factor.
+
+34
+00:02:32.300 --> 00:02:38.425
+Reliability belongs to scores in a sample,
+not to a questionnaire.
+
+35
+00:02:39.025 --> 00:02:46.574
+The same items can give consistent scores
+in one country and less consistent scores
+
+36
+00:02:46.574 --> 00:02:47.575
+in another.
+
+37
+00:02:47.825 --> 00:02:51.044
+In the three countries of the lab,
+
+38
+00:02:51.044 --> 00:02:56.725
+omega ranges from zero point five seven to
+zero point seven.
+
+39
+00:02:56.975 --> 00:03:04.181
+That is why the protocol of this lesson
+asks for alpha and omega reported for each
+
+40
+00:03:04.181 --> 00:03:08.575
+country you analyse, not once for the
+pooled file.
+
+41
+00:03:09.175 --> 00:03:13.600
+Two things a reliability coefficient does
+not show.
+
+42
+00:03:13.850 --> 00:03:21.150
+A high alpha can arise from two correlated
+dimensions, so it is no evidence of one.
+
+43
+00:03:21.400 --> 00:03:26.550
+And consistent scores can consistently
+measure the wrong thing.
+
+44
+00:03:27.150 --> 00:03:33.875
+Report omega alongside alpha, and report
+both for each country you analyse.
+
+45
+00:03:34.125 --> 00:03:40.775
+A reliable scale gives consistent scores;
+that is all the coefficient says.
+
+46
+00:03:41.375 --> 00:03:48.304
+Whether the items form the structure you
+assume is a question for confirmatory
+
+47
+00:03:48.304 --> 00:03:49.725
+factor analysis.
