@@ -25,6 +25,16 @@ Two properties of `samplics.categorical.Ttest` (two-sample, independent groups) 
 - **Group standard errors.** The standard errors that `Ttest` reports for each group are slightly smaller than those from `TaylorEstimator` with the group as a domain (`domain=`). For `trstplt` by gender in Poland: 0.092 and 0.099 from `Ttest`, 0.096 and 0.101 from `TaylorEstimator`. Domain estimation is the standard approach for subgroups of a survey sample, so report group means, standard errors and confidence intervals from `TaylorEstimator` with `domain=`, and use `Ttest` for the test of the difference.
 - **Degrees of freedom.** `Ttest` uses n − 2 degrees of freedom (1,411 in the Polish example). The usual design-based choice is the number of PSUs minus the number of strata (646 in the same example). With several hundred degrees of freedom the p-value hardly changes; in a small design, or in a subgroup that covers few PSUs, the difference can matter. Then compute the p-value from the reported t statistic with design degrees of freedom, for example `2 * scipy.stats.t.sf(abs(t), df)`, and state which degrees of freedom you used.
 
+## Measurement equivalence in the ESS
+
+Lesson 2.2 (Reading R2.2a and video 2.2.5) refers to ESS work on the comparability of its measures. Entry points on the ESS website (`europeansocialsurvey.org`), checked on 2026-12-13:
+
+- **Methodology → Source Questionnaire Development.** How ESS questions are designed and pre-tested across countries before fieldwork, with references to the ESS team's publications on cross-national questionnaire testing.
+- **Methodology → Translation.** The translation procedure (TRAPD) and its guidelines and quality checklist for each round; the ESS aims for equivalence in its translations.
+- **Findings → ESS Impact → ESS Bibliography (APA citations).** A bibliography of publications that use ESS data, issued as a PDF with a separate part for methodological publications. The website has no topic filter: search the PDF for "invariance" or "measurement equivalence" to find studies that test ESS scales across countries, for example the human values scale and attitudes towards immigration.
+
+These pages establish that equivalence is designed into ESS questions and has been tested for many ESS scales. They do not tell you whether invariance holds for the items, countries and round you analyse: that is what the test in Lab M2L2 is for. Page names and locations on the ESS website may change; this section is checked at each course release.
+
 ## Change log
 
 | Date | Change | Verified by |
@@ -32,3 +42,4 @@ Two properties of `samplics.categorical.Ttest` (two-sample, independent groups) 
 | 2026-11-22 | Note on the scaling of `anweight` in the synthetic data | course team |
 | 2026-12-09 | Handling of strata with a single PSU (`single_psu=SinglePSUEst.skip`) | course team |
 | 2026-12-10 | Group standard errors and degrees of freedom in `samplics` `Ttest` | course team |
+| 2026-12-13 | Entry points to ESS work on measurement equivalence (Lesson 2.2) | course team |
