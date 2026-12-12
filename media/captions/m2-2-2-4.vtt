@@ -1,0 +1,292 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.325
+Exploratory factor analysis asks what
+structure the data suggest.
+
+2
+00:00:06.575 --> 00:00:11.750
+Confirmatory factor analysis reverses the
+direction.
+
+3
+00:00:12.000 --> 00:00:17.705
+You state the structure in advance, which
+items belong to which factor,
+
+4
+00:00:17.705 --> 00:00:21.000
+and the model is tested against the data.
+
+5
+00:00:21.600 --> 00:00:27.834
+In exploratory factor analysis every item
+may load on every factor,
+
+6
+00:00:27.834 --> 00:00:30.625
+and the data decide the sizes.
+
+7
+00:00:30.875 --> 00:00:36.975
+In confirmatory factor analysis you decide
+which loadings exist.
+
+8
+00:00:37.225 --> 00:00:40.050
+All others are fixed at zero.
+
+9
+00:00:40.300 --> 00:00:43.174
+Each arrow you remove is a claim,
+
+10
+00:00:43.174 --> 00:00:49.881
+for example that sclact has nothing to do
+with trust once the trust factor is
+
+11
+00:00:49.881 --> 00:00:51.100
+accounted for.
+
+12
+00:00:51.700 --> 00:00:58.416
+The model then reproduces the correlations
+between the items as well as it can under
+
+13
+00:00:58.416 --> 00:00:59.775
+your constraints.
+
+14
+00:01:00.025 --> 00:01:01.878
+If the claims are wrong,
+
+15
+00:01:01.878 --> 00:01:06.742
+the reproduced correlations will differ
+from the observed ones,
+
+16
+00:01:06.742 --> 00:01:08.750
+and the model fits poorly.
+
+17
+00:01:09.000 --> 00:01:12.925
+The specification takes one line of text.
+
+18
+00:01:13.175 --> 00:01:20.267
+The benefit is that your measurement model
+becomes an explicit hypothesis that can
+
+19
+00:01:20.267 --> 00:01:20.700
+fail.
+
+20
+00:01:21.300 --> 00:01:25.750
+In semopy, the model is a line of text.
+
+21
+00:01:26.000 --> 00:01:32.048
+The factor name, the symbol "equals
+tilde", meaning "is measured by",
+
+22
+00:01:32.048 --> 00:01:33.275
+and the items.
+
+23
+00:01:33.525 --> 00:01:40.000
+Fit it to the data of one country and read
+the standardised loadings first.
+
+24
+00:01:40.250 --> 00:01:43.472
+The three trust items load clearly,
+
+25
+00:01:43.472 --> 00:01:48.075
+between zero point five four and zero
+point seven.
+
+26
+00:01:48.325 --> 00:01:52.689
+The two items on social activity load
+weakly,
+
+27
+00:01:52.689 --> 00:01:57.150
+at zero point one four and zero point two
+one.
+
+28
+00:01:57.400 --> 00:01:59.575
+Then the fit.
+
+29
+00:01:59.825 --> 00:02:05.836
+Five items give fifteen variances and
+covariances to reproduce;
+
+30
+00:02:05.836 --> 00:02:09.175
+the model estimates ten parameters,
+
+31
+00:02:09.175 --> 00:02:13.850
+so five degrees of freedom are left for
+the test.
+
+32
+00:02:14.450 --> 00:02:21.016
+Fit indices summarise how far the
+reproduced correlations depart from the
+
+33
+00:02:21.016 --> 00:02:22.275
+observed ones.
+
+34
+00:02:22.525 --> 00:02:28.000
+The chi-square test asks whether the
+departure is exactly zero.
+
+35
+00:02:28.250 --> 00:02:33.340
+With a sample of thousands, it rejects
+nearly every model,
+
+36
+00:02:33.340 --> 00:02:36.675
+so it is reported and rarely decisive.
+
+37
+00:02:37.275 --> 00:02:44.091
+CFI and TLI compare your model with one in
+which the items are unrelated;
+
+38
+00:02:44.091 --> 00:02:51.748
+values of about point nine to point nine
+five or higher are conventionally read as
+
+39
+00:02:51.748 --> 00:02:52.775
+acceptable.
+
+40
+00:02:53.025 --> 00:02:57.214
+RMSEA measures misfit per degree of
+freedom;
+
+41
+00:02:57.214 --> 00:03:01.975
+about point zero six to point zero eight
+or lower.
+
+42
+00:03:02.225 --> 00:03:09.125
+Here CFI is zero point seven eight and
+RMSEA zero point one six.
+
+43
+00:03:09.375 --> 00:03:15.825
+By the usual guidance, the five items do
+not form one factor in this country.
+
+44
+00:03:16.075 --> 00:03:22.134
+These cut-offs come from simulation
+studies and depend on the model and the
+
+45
+00:03:22.134 --> 00:03:22.700
+sample.
+
+46
+00:03:22.950 --> 00:03:27.875
+Report several indices and say which
+guidance you applied.
+
+47
+00:03:28.475 --> 00:03:34.525
+Now drop the two weak items and fit the
+three trust items alone.
+
+48
+00:03:34.775 --> 00:03:38.950
+The fit looks perfect: CFI is one.
+
+49
+00:03:39.200 --> 00:03:47.250
+RMSEA, which divides by the degrees of
+freedom, cannot even be computed.
+
+50
+00:03:47.500 --> 00:03:51.075
+It would be perfect for any three items.
+
+51
+00:03:51.325 --> 00:03:56.038
+Three items give six variances and
+covariances,
+
+52
+00:03:56.038 --> 00:03:59.950
+and the model estimates six parameters.
+
+53
+00:04:00.200 --> 00:04:05.575
+With zero degrees of freedom there is
+nothing left to test.
+
+54
+00:04:06.175 --> 00:04:11.639
+Fit becomes testable with a fourth item,
+or with constraints,
+
+55
+00:04:11.639 --> 00:04:15.580
+for example equal loadings across
+countries,
+
+56
+00:04:15.580 --> 00:04:18.625
+which is exactly where we go next.
+
+57
+00:04:19.625 --> 00:04:25.637
+Confirmatory factor analysis is the
+measurement part of structural equation
+
+58
+00:04:25.637 --> 00:04:29.325
+models, and the instrument for the next
+video.
+
+59
+00:04:29.575 --> 00:04:36.427
+Fit indices are conventions that summarise
+how far the model departs from the data;
+
+60
+00:04:36.427 --> 00:04:40.225
+report several and treat cut-offs as
+guidance.
+
+61
+00:04:40.825 --> 00:04:43.307
+Remember the three-item trap:
+
+62
+00:04:43.307 --> 00:04:48.700
+a model with no degrees of freedom cannot
+be judged by its fit.
+
+63
+00:04:49.300 --> 00:04:55.525
+With the measurement model in place, we
+reach the central question of this course.
