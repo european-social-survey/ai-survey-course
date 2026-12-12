@@ -1,0 +1,277 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.304
+Principal component analysis and factor
+analysis produce tables that look alike:
+
+2
+00:00:07.304 --> 00:00:10.500
+items in rows, loadings in columns.
+
+3
+00:00:11.100 --> 00:00:13.925
+They answer different questions.
+
+4
+00:00:14.325 --> 00:00:21.664
+Principal components summarise the total
+variance of the items in as few dimensions
+
+5
+00:00:21.664 --> 00:00:22.725
+as possible.
+
+6
+00:00:23.325 --> 00:00:27.275
+With two items, picture the cloud of
+answers.
+
+7
+00:00:27.525 --> 00:00:32.973
+The first component is the direction in
+which the cloud is longest;
+
+8
+00:00:32.973 --> 00:00:35.900
+the second is at right angles to it.
+
+9
+00:00:36.150 --> 00:00:39.958
+Each component is a weighted sum of the
+items,
+
+10
+00:00:39.958 --> 00:00:46.248
+with weights chosen so that the first
+captures as much variance as possible,
+
+11
+00:00:46.248 --> 00:00:49.725
+the second as much of the rest, and so on.
+
+12
+00:00:49.975 --> 00:00:53.100
+Notice the direction of the arrows.
+
+13
+00:00:53.350 --> 00:00:56.900
+They run from the items to the component.
+
+14
+00:00:57.150 --> 00:01:00.650
+The component is built from the answers.
+
+15
+00:01:01.250 --> 00:01:07.625
+Nothing in the method separates what the
+items share from what is specific to each,
+
+16
+00:01:07.625 --> 00:01:09.775
+including measurement error.
+
+17
+00:01:10.025 --> 00:01:14.175
+All variance is treated as worth
+summarising.
+
+18
+00:01:14.575 --> 00:01:21.266
+Factor analysis models the variance that
+the items have in common and treats the
+
+19
+00:01:21.266 --> 00:01:26.200
+rest as specific to each item, including
+measurement error.
+
+20
+00:01:26.800 --> 00:01:33.350
+The arrows point the other way: an
+unobserved factor produces the answers.
+
+21
+00:01:33.600 --> 00:01:37.450
+Each item's variance splits into two
+parts.
+
+22
+00:01:37.700 --> 00:01:43.300
+The common part, called the communality,
+is what the factor explains.
+
+23
+00:01:43.550 --> 00:01:47.425
+The unique part belongs to that item
+alone.
+
+24
+00:01:48.025 --> 00:01:52.780
+If you want to claim that a construct lies
+behind the answers,
+
+25
+00:01:52.780 --> 00:01:56.155
+you are making the second kind of
+statement,
+
+26
+00:01:56.155 --> 00:01:59.300
+and factor analysis is the matching tool.
+
+27
+00:01:59.700 --> 00:02:05.925
+Both methods leave one decision to you:
+how many dimensions to keep.
+
+28
+00:02:06.175 --> 00:02:12.475
+The oldest rule keeps every factor with an
+eigenvalue above one.
+
+29
+00:02:12.725 --> 00:02:16.775
+It is easy and it tends to keep too many.
+
+30
+00:02:17.025 --> 00:02:22.621
+The scree plot looks for the elbow where
+the eigenvalues level off,
+
+31
+00:02:22.621 --> 00:02:24.375
+which is a judgement.
+
+32
+00:02:24.625 --> 00:02:28.608
+Parallel analysis asks a sharper question:
+
+33
+00:02:28.608 --> 00:02:36.100
+is this eigenvalue larger than what random
+data of the same size would produce?
+
+34
+00:02:36.350 --> 00:02:42.420
+Generate uncorrelated data with as many
+respondents and items,
+
+35
+00:02:42.420 --> 00:02:46.825
+compute its eigenvalues, repeat, and
+average.
+
+36
+00:02:47.425 --> 00:02:50.617
+For the five items in this country,
+
+37
+00:02:50.617 --> 00:02:55.725
+two observed eigenvalues lie above the
+random benchmark.
+
+38
+00:02:55.975 --> 00:03:02.042
+The first is far above it, and the second
+is above its benchmark too,
+
+39
+00:03:02.042 --> 00:03:03.800
+though by much less.
+
+40
+00:03:04.400 --> 00:03:10.950
+Keep the factors that beat random data,
+and use the scree plot as a check.
+
+41
+00:03:11.350 --> 00:03:13.363
+With two or more factors,
+
+42
+00:03:13.363 --> 00:03:18.275
+the solution can be turned without
+changing how well it fits.
+
+43
+00:03:18.525 --> 00:03:23.827
+Rotation chooses the position that is
+easiest to interpret,
+
+44
+00:03:23.827 --> 00:03:28.500
+ideally with each item loading mainly on
+one factor.
+
+45
+00:03:29.100 --> 00:03:35.150
+Varimax keeps the factors at right angles,
+which means uncorrelated.
+
+46
+00:03:35.400 --> 00:03:40.350
+Oblimin lets them correlate and estimates
+the correlation.
+
+47
+00:03:40.950 --> 00:03:45.133
+Attitudes rarely come in uncorrelated
+packages:
+
+48
+00:03:45.133 --> 00:03:51.275
+two dimensions of the same domain usually
+go together to some degree.
+
+49
+00:03:51.525 --> 00:03:57.482
+So for attitudinal data an oblique
+rotation is the sensible default;
+
+50
+00:03:57.482 --> 00:04:02.825
+if the factors are in fact uncorrelated,
+it will tell you so.
+
+51
+00:04:03.075 --> 00:04:07.200
+A single factor needs no rotation at all.
+
+52
+00:04:08.200 --> 00:04:13.911
+Principal components remain useful when
+you only need fewer variables,
+
+53
+00:04:13.911 --> 00:04:20.275
+for example as inputs to a prediction, and
+make no claim about what they mean.
+
+54
+00:04:20.525 --> 00:04:25.165
+Use factor analysis when the claim
+concerns a construct,
+
+55
+00:04:25.165 --> 00:04:29.805
+and decide the number of factors with
+parallel analysis,
+
+56
+00:04:29.805 --> 00:04:32.125
+supported by the scree plot.
+
+57
+00:04:32.725 --> 00:04:37.750
+Loadings tell you how strongly each item
+is tied to the factor.
+
+58
+00:04:38.000 --> 00:04:42.906
+They do not yet tell you how consistent
+the resulting scale is,
+
+59
+00:04:42.906 --> 00:04:44.775
+which is the next topic.
