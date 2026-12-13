@@ -1,0 +1,324 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.261
+Give K-Means a table of random numbers,
+ask for four clusters,
+
+2
+00:00:05.261 --> 00:00:11.625
+and it will return four clusters, each
+with a centre and a list of members.
+
+3
+00:00:11.875 --> 00:00:16.275
+The algorithm does not test whether groups
+exist.
+
+4
+00:00:16.525 --> 00:00:19.725
+It partitions whatever it receives.
+
+5
+00:00:20.325 --> 00:00:25.527
+So the work in a segmentation is
+everything around the algorithm:
+
+6
+00:00:25.527 --> 00:00:29.928
+which variables define similarity, how
+they are scaled,
+
+7
+00:00:29.928 --> 00:00:36.250
+how many groups are requested, and whether
+the result survives being run again.
+
+8
+00:00:36.500 --> 00:00:42.050
+This lesson treats clustering as a
+procedure with quality control.
+
+9
+00:00:42.450 --> 00:00:48.752
+Clustering groups cases so that members of
+a group are close to each other on the
+
+10
+00:00:48.752 --> 00:00:50.075
+chosen variables.
+
+11
+00:00:50.325 --> 00:00:55.450
+"Close" has to be defined, and the
+definition is a decision.
+
+12
+00:00:56.050 --> 00:01:02.925
+Distance is computed only on the variables
+you include, on the scales you give them.
+
+13
+00:01:03.175 --> 00:01:06.975
+Add or remove an item and the groups
+change.
+
+14
+00:01:07.225 --> 00:01:13.701
+Four decisions shape every typology before
+any algorithm runs: the variables,
+
+15
+00:01:13.701 --> 00:01:19.000
+their scaling and coding, the method, and
+the number of groups.
+
+16
+00:01:19.250 --> 00:01:22.175
+None of them is wrong in itself.
+
+17
+00:01:22.425 --> 00:01:24.704
+Each is a degree of freedom,
+
+18
+00:01:24.704 --> 00:01:30.075
+and the typology is a joint product of the
+data and these choices.
+
+19
+00:01:30.675 --> 00:01:35.850
+K-Means is the most common method and the
+default in the lab.
+
+20
+00:01:36.100 --> 00:01:40.075
+It starts with a number of centres placed
+at random.
+
+21
+00:01:40.325 --> 00:01:45.262
+Each case is assigned to the nearest
+centre, in straight-line,
+
+22
+00:01:45.262 --> 00:01:46.775
+Euclidean distance.
+
+23
+00:01:47.025 --> 00:01:50.979
+Each centre then moves to the mean of its
+cases,
+
+24
+00:01:50.979 --> 00:01:54.850
+and the two steps repeat until nothing
+changes.
+
+25
+00:01:55.100 --> 00:01:57.600
+Three properties follow.
+
+26
+00:01:57.850 --> 00:02:02.225
+The number of clusters is an input, not a
+finding.
+
+27
+00:02:02.825 --> 00:02:06.956
+The method favours compact groups of
+similar size,
+
+28
+00:02:06.956 --> 00:02:12.575
+so a large diffuse group may be split
+while a small one is absorbed.
+
+29
+00:02:12.825 --> 00:02:16.925
+And the result depends on where the
+centres started.
+
+30
+00:02:17.525 --> 00:02:21.300
+Two alternatives make different
+assumptions.
+
+31
+00:02:21.550 --> 00:02:29.280
+Hierarchical clustering merges the closest
+cases step by step and records the merges
+
+32
+00:02:29.280 --> 00:02:30.200
+as a tree.
+
+33
+00:02:30.450 --> 00:02:35.350
+You choose the number of groups
+afterwards, by cutting the tree.
+
+34
+00:02:35.600 --> 00:02:39.969
+It needs the distances between all pairs
+of cases,
+
+35
+00:02:39.969 --> 00:02:44.425
+which becomes costly with thousands of
+respondents.
+
+36
+00:02:44.675 --> 00:02:48.025
+DBSCAN looks for dense regions.
+
+37
+00:02:48.275 --> 00:02:55.606
+It can find groups of irregular shape and
+labels isolated cases as noise rather than
+
+38
+00:02:55.606 --> 00:02:57.875
+forcing them into a group.
+
+39
+00:02:58.125 --> 00:03:01.916
+Its results depend heavily on its two
+parameters:
+
+40
+00:03:01.916 --> 00:03:07.100
+the radius of a neighbourhood and the
+minimum number of neighbours.
+
+41
+00:03:07.700 --> 00:03:12.300
+Now a problem that affects every
+distance-based method.
+
+42
+00:03:12.550 --> 00:03:19.314
+The immigration items in the lab come on
+two scales: zero to ten for the economic,
+
+43
+00:03:19.314 --> 00:03:25.500
+cultural, and general assessments, one to
+four for the admission questions.
+
+44
+00:03:25.750 --> 00:03:29.775
+Distances are computed on the raw numbers.
+
+45
+00:03:30.025 --> 00:03:31.115
+On raw values,
+
+46
+00:03:31.115 --> 00:03:36.801
+a difference of six points on the
+eleven-point item outweighs the largest
+
+47
+00:03:36.801 --> 00:03:40.150
+possible difference on the four-point
+item.
+
+48
+00:03:40.400 --> 00:03:42.639
+Here, without standardising,
+
+49
+00:03:42.639 --> 00:03:48.636
+the eleven-point item accounts for
+ninety-eight point seven per cent of the
+
+50
+00:03:48.636 --> 00:03:50.875
+separation between clusters.
+
+51
+00:03:51.125 --> 00:03:57.134
+After standardising each variable to mean
+zero and standard deviation one,
+
+52
+00:03:57.134 --> 00:04:01.275
+its share falls to forty-eight point five
+per cent.
+
+53
+00:04:01.525 --> 00:04:05.725
+Standardise variables that are on
+different scales.
+
+54
+00:04:06.325 --> 00:04:10.575
+One more assumption hides in Euclidean
+distance.
+
+55
+00:04:10.825 --> 00:04:16.678
+The admission items are ordered
+categories: allow many, allow some,
+
+56
+00:04:16.678 --> 00:04:18.775
+allow a few, allow none.
+
+57
+00:04:19.025 --> 00:04:23.875
+Coded one to four, they become numbers
+with equal steps.
+
+58
+00:04:24.125 --> 00:04:30.526
+The distance between "many" and "some" is
+then exactly the distance between "a few"
+
+59
+00:04:30.526 --> 00:04:31.375
+and "none".
+
+60
+00:04:31.625 --> 00:04:35.200
+Nothing in the questionnaire guarantees
+that.
+
+61
+00:04:35.450 --> 00:04:40.900
+With eleven points, small inequalities in
+spacing matter little.
+
+62
+00:04:41.150 --> 00:04:44.900
+With four, each step is a quarter of the
+scale.
+
+63
+00:04:45.150 --> 00:04:49.378
+Standardise variables that are on
+different scales,
+
+64
+00:04:49.378 --> 00:04:55.431
+and be aware that Euclidean distance
+treats ordinal categories as equally
+
+65
+00:04:55.431 --> 00:04:56.675
+spaced numbers.
+
+66
+00:04:57.275 --> 00:05:03.297
+That assumption is tolerable for
+eleven-point scales and questionable for
+
+67
+00:05:03.297 --> 00:05:04.700
+four-point items.
+
+68
+00:05:05.300 --> 00:05:11.500
+The next video presents methods designed
+for categorical survey data.
