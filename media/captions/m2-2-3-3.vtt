@@ -1,0 +1,222 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.675
+You run the elbow method and it suggests
+three clusters, more or less.
+
+2
+00:00:05.925 --> 00:00:08.900
+The silhouette score peaks at two.
+
+3
+00:00:09.150 --> 00:00:12.775
+An information criterion prefers five.
+
+4
+00:00:13.025 --> 00:00:16.175
+This is the normal situation.
+
+5
+00:00:16.425 --> 00:00:22.415
+Attitudes in a population rarely fall into
+well-separated groups,
+
+6
+00:00:22.415 --> 00:00:25.825
+so no criterion finds a sharp answer.
+
+7
+00:00:26.425 --> 00:00:33.600
+The elbow method plots the within-cluster
+variance against the number of clusters.
+
+8
+00:00:33.850 --> 00:00:40.950
+More clusters always reduce it, because
+each case gets closer to some centre.
+
+9
+00:00:41.550 --> 00:00:47.915
+The idea is to look for the point where
+adding a cluster stops paying off:
+
+10
+00:00:47.915 --> 00:00:50.925
+a bend in the curve, like an elbow.
+
+11
+00:00:51.175 --> 00:00:58.125
+Here the curve flattens a little after
+four clusters, but there is no sharp bend.
+
+12
+00:00:58.375 --> 00:01:01.825
+That is typical for attitude data.
+
+13
+00:01:02.425 --> 00:01:05.701
+The silhouette score asks, for each case,
+
+14
+00:01:05.701 --> 00:01:11.375
+how much closer it is to its own cluster
+than to the nearest other one.
+
+15
+00:01:11.625 --> 00:01:17.300
+If the case sits deep inside its cluster,
+the score approaches one.
+
+16
+00:01:17.550 --> 00:01:21.675
+If it lies on the border, the score is
+near zero.
+
+17
+00:01:21.925 --> 00:01:26.225
+Negative values mean it would fit better
+elsewhere.
+
+18
+00:01:26.475 --> 00:01:31.600
+The mean over all cases summarises the
+whole partition.
+
+19
+00:01:32.200 --> 00:01:38.236
+For the immigration items, the mean
+silhouette is highest at two clusters,
+
+20
+00:01:38.236 --> 00:01:40.275
+at zero point three five.
+
+21
+00:01:40.525 --> 00:01:44.735
+Values this low mean the clusters overlap
+heavily:
+
+22
+00:01:44.735 --> 00:01:50.125
+the partition divides a continuum more
+than it separates groups.
+
+23
+00:01:50.725 --> 00:01:57.850
+Model-based methods, such as latent class
+analysis, offer a third criterion.
+
+24
+00:01:58.100 --> 00:02:04.520
+The Bayesian information criterion rewards
+fit and penalises the number of
+
+25
+00:02:04.520 --> 00:02:05.475
+parameters.
+
+26
+00:02:05.725 --> 00:02:11.175
+Fit improves with every added class; the
+penalty grows too.
+
+27
+00:02:11.425 --> 00:02:15.900
+The preferred number is the one with the
+lowest value.
+
+28
+00:02:16.500 --> 00:02:22.535
+With large samples, the penalty is small
+compared with the gain in fit,
+
+29
+00:02:22.535 --> 00:02:27.550
+and BIC often prefers more classes than
+the other criteria.
+
+30
+00:02:28.150 --> 00:02:30.950
+The criteria narrow the range.
+
+31
+00:02:31.200 --> 00:02:37.080
+The choice within that range rests on
+whether the groups can be interpreted and
+
+32
+00:02:37.080 --> 00:02:40.950
+whether they reappear when the analysis is
+repeated.
+
+33
+00:02:41.200 --> 00:02:43.550
+Say so in the report.
+
+34
+00:02:43.800 --> 00:02:48.432
+A choice justified by interpretability is
+legitimate,
+
+35
+00:02:48.432 --> 00:02:54.550
+provided the reader is told that the
+criteria alone did not decide it.
+
+36
+00:02:55.150 --> 00:03:00.350
+Clustering describes the sample unless
+told otherwise.
+
+37
+00:03:00.950 --> 00:03:06.600
+Over-represented groups pull the centres
+towards their own answers.
+
+38
+00:03:06.850 --> 00:03:13.136
+Passing the sampling weight to the
+algorithm makes the centroids estimates
+
+39
+00:03:13.136 --> 00:03:14.750
+for the population.
+
+40
+00:03:15.000 --> 00:03:22.200
+And whatever the algorithm did, segment
+sizes are reported as weighted shares.
+
+41
+00:03:22.800 --> 00:03:30.223
+In this country one segment is thirty per
+cent of respondents and thirty-five point
+
+42
+00:03:30.223 --> 00:03:33.175
+three per cent of the population.
+
+43
+00:03:33.425 --> 00:03:39.259
+Report the criteria you examined,
+including their disagreement,
+
+44
+00:03:39.259 --> 00:03:45.000
+and report segment sizes as weighted
+shares of the population.
+
+45
+00:03:45.600 --> 00:03:52.447
+A segment that makes up thirty per cent of
+respondents may be a different share of
+
+46
+00:03:52.447 --> 00:03:53.700
+the population.
+
+47
+00:03:54.300 --> 00:04:00.700
+One test remains before a typology
+deserves a name: stability.
