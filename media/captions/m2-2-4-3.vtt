@@ -1,0 +1,294 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.800
+You now have five completed datasets and
+you fit the same regression to each.
+
+2
+00:00:07.050 --> 00:00:13.501
+You obtain five slightly different
+coefficients for education and five
+
+3
+00:00:13.501 --> 00:00:14.975
+standard errors.
+
+4
+00:00:15.225 --> 00:00:19.550
+You report one coefficient: their average.
+
+5
+00:00:19.800 --> 00:00:23.200
+The standard error needs more care.
+
+6
+00:00:23.800 --> 00:00:29.929
+It has two sources: the ordinary sampling
+uncertainty within each dataset,
+
+7
+00:00:29.929 --> 00:00:35.975
+and the disagreement between datasets,
+which reflects the missing values.
+
+8
+00:00:36.225 --> 00:00:38.950
+Rubin's rules add the two.
+
+9
+00:00:39.550 --> 00:00:45.175
+The within part is the average of the five
+squared standard errors.
+
+10
+00:00:45.425 --> 00:00:50.307
+The between part is the variance of the
+five estimates,
+
+11
+00:00:50.307 --> 00:00:56.875
+multiplied by one plus one over m, a small
+correction because m is finite.
+
+12
+00:00:57.125 --> 00:01:03.825
+Their sum is the total variance, and its
+square root is the pooled standard error.
+
+13
+00:01:04.425 --> 00:01:10.792
+The function in the reading does exactly
+this, for every coefficient at once,
+
+14
+00:01:10.792 --> 00:01:11.950
+in five lines.
+
+15
+00:01:12.350 --> 00:01:19.250
+The last column is the share of the total
+variance that comes from missing data.
+
+16
+00:01:19.500 --> 00:01:23.100
+For education it is three per cent.
+
+17
+00:01:23.350 --> 00:01:29.175
+For income, the variable with most gaps,
+it is nine per cent.
+
+18
+00:01:29.425 --> 00:01:36.512
+A large share means that conclusions about
+that coefficient depend heavily on the
+
+19
+00:01:36.512 --> 00:01:40.625
+imputation model, and the report should
+say so.
+
+20
+00:01:41.225 --> 00:01:48.426
+Averaging the five standard errors would
+give zero point zero two nine five for
+
+21
+00:01:48.426 --> 00:01:53.075
+income instead of zero point zero three
+zero eight.
+
+22
+00:01:53.325 --> 00:01:56.466
+It would leave out the second source,
+
+23
+00:01:56.466 --> 00:02:01.900
+the very uncertainty that multiple
+imputation was meant to keep.
+
+24
+00:02:02.500 --> 00:02:06.800
+Now the weights, which the imputed
+datasets still need.
+
+25
+00:02:07.050 --> 00:02:11.950
+You met the four ESS weight variables in
+Module 1.
+
+26
+00:02:12.200 --> 00:02:17.300
+The design weight corrects for unequal
+selection probabilities.
+
+27
+00:02:17.550 --> 00:02:23.755
+The post-stratification weight adds a
+correction towards known population
+
+28
+00:02:23.755 --> 00:02:24.350
+totals.
+
+29
+00:02:24.600 --> 00:02:29.250
+The population size weight scales
+countries to their size.
+
+30
+00:02:29.500 --> 00:02:32.603
+And the analysis weight combines them,
+
+31
+00:02:32.603 --> 00:02:37.175
+which is why it is the default for
+population estimates.
+
+32
+00:02:37.775 --> 00:02:41.975
+For several countries there are two
+different questions.
+
+33
+00:02:42.225 --> 00:02:47.630
+An estimate for the countries as a whole
+uses the analysis weight,
+
+34
+00:02:47.630 --> 00:02:50.250
+and large countries dominate it.
+
+35
+00:02:50.500 --> 00:02:55.650
+An estimate for the average country counts
+each country once.
+
+36
+00:02:55.900 --> 00:02:58.300
+Both are legitimate.
+
+37
+00:02:58.550 --> 00:03:03.475
+They can differ a lot, and the report must
+say which one it gives.
+
+38
+00:03:04.075 --> 00:03:07.250
+The reading has the complete table.
+
+39
+00:03:07.650 --> 00:03:14.985
+A sampling weight says how many people in
+the population a respondent represents,
+
+40
+00:03:14.985 --> 00:03:16.525
+up to a constant.
+
+41
+00:03:16.775 --> 00:03:20.251
+A frequency weight says something else:
+
+42
+00:03:20.251 --> 00:03:25.600
+that this row stands for that many
+identical observed cases.
+
+43
+00:03:25.850 --> 00:03:31.599
+Pass the analysis weight to a function
+that reads it as a frequency,
+
+44
+00:03:31.599 --> 00:03:34.050
+with default standard errors,
+
+45
+00:03:34.050 --> 00:03:40.729
+and the software believes the sample has
+four thousand five hundred respondents
+
+46
+00:03:40.729 --> 00:03:45.125
+instead of two thousand five hundred and
+forty-four.
+
+47
+00:03:45.375 --> 00:03:48.350
+The coefficient is the same.
+
+48
+00:03:48.600 --> 00:03:55.450
+The standard error is zero point one one
+instead of zero point one seven.
+
+49
+00:03:55.700 --> 00:03:59.483
+The repair is the one from Lesson 2.1:
+
+50
+00:03:59.483 --> 00:04:06.750
+rescale the weight to mean one and use
+robust or cluster-robust variance.
+
+51
+00:04:07.000 --> 00:04:13.600
+The difference between the two lines of
+code is entirely in the uncertainty.
+
+52
+00:04:14.200 --> 00:04:19.000
+Imputation and weighting fit together in a
+fixed order.
+
+53
+00:04:19.250 --> 00:04:24.058
+Recode the missing-value codes first,
+keeping the reason,
+
+54
+00:04:24.058 --> 00:04:28.275
+so that answers missing by design are not
+imputed.
+
+55
+00:04:28.525 --> 00:04:34.200
+ESS weights have no missing values in the
+integrated file.
+
+56
+00:04:34.450 --> 00:04:39.753
+A case without a weight could not
+contribute to a population estimate;
+
+57
+00:04:39.753 --> 00:04:44.450
+it would be excluded with a note, not
+given an imputed weight.
+
+58
+00:04:45.050 --> 00:04:50.256
+Put the weight into the imputation model
+as a predictor, impute,
+
+59
+00:04:50.256 --> 00:04:55.950
+and then analyse each dataset with weights
+and robust standard errors.
+
+60
+00:04:56.200 --> 00:05:01.700
+Pool estimates by averaging and variances
+by Rubin's rules.
+
+61
+00:05:02.300 --> 00:05:07.725
+The reading that follows gives the
+complete decision table for weights.
+
+62
+00:05:07.975 --> 00:05:12.500
+The last video turns all of this into one
+pipeline.

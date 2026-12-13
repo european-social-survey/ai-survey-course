@@ -128,7 +128,7 @@ A pooled estimate with `anweight` describes the combined population of the count
 | Type | Meaning | Effect on standard errors if ESS weights are passed as this type |
 |---|---|---|
 | Sampling (probability) weight | The number of population members a respondent represents, up to a constant | Correct, with robust or design-based variance estimation |
-| Frequency weight | The row stands for that many identical observed cases | Too small, sometimes drastically: the software believes the sample is as large as the sum of the weights |
+| Frequency weight | The row stands for that many identical observed cases | Wrong: the software believes the sample is as large as the sum of the weights. The sum of `anweight` in a country is proportional to its population, so standard errors are too small in large countries, sometimes drastically, and can be too large in small ones |
 | Precision (analytic) weight | The observation has smaller error variance | Wrong in an unpredictable direction: the model-based formula does not describe sampling |
 
 Point estimates are the same under all three. The differences are entirely in the standard errors. In `statsmodels`, weighted estimation with a robust or cluster-robust covariance gives standard errors appropriate for sampling weights (Lesson 2.1). Rescaling the weights to mean 1 guards against the frequency-weight error when a function interprets weights as counts.
