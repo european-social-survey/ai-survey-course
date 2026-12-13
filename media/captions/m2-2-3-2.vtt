@@ -1,0 +1,240 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.800
+K-Means needs a mean for every variable.
+
+2
+00:00:04.050 --> 00:00:07.782
+For many survey items a mean is not
+defined:
+
+3
+00:00:07.782 --> 00:00:11.175
+you cannot average agree and don't know.
+
+4
+00:00:11.775 --> 00:00:16.600
+Two alternatives are built for categorical
+answers.
+
+5
+00:00:17.000 --> 00:00:20.450
+K-Modes replaces means with modes.
+
+6
+00:00:20.700 --> 00:00:27.525
+The centre of a cluster is a profile made
+of the most frequent answer on each item.
+
+7
+00:00:27.775 --> 00:00:34.188
+The distance between a respondent and that
+centre is simply the number of items on
+
+8
+00:00:34.188 --> 00:00:36.300
+which their answers differ.
+
+9
+00:00:36.900 --> 00:00:41.075
+Two mismatches out of three, a distance of
+two.
+
+10
+00:00:41.325 --> 00:00:44.595
+The algorithm then works like K-Means:
+
+11
+00:00:44.595 --> 00:00:51.050
+assign each respondent to the nearest
+profile, update the profiles, repeat.
+
+12
+00:00:51.300 --> 00:00:57.525
+It suits nominal answers, including "don't
+know" as a category of its own.
+
+13
+00:00:57.775 --> 00:01:03.296
+It shares the limits of K-Means: the
+number of clusters is an input,
+
+14
+00:01:03.296 --> 00:01:06.950
+and the result depends on the starting
+point.
+
+15
+00:01:07.550 --> 00:01:13.367
+Latent class analysis goes further and
+specifies a probability model:
+
+16
+00:01:13.367 --> 00:01:17.076
+there are unobserved classes of
+respondents,
+
+17
+00:01:17.076 --> 00:01:22.050
+and each class has its own pattern of
+answer probabilities.
+
+18
+00:01:22.650 --> 00:01:27.575
+Read the model as a story of how the data
+were generated.
+
+19
+00:01:27.825 --> 00:01:33.775
+Each respondent belongs to one of a few
+classes, which we do not observe.
+
+20
+00:01:34.025 --> 00:01:40.828
+Within a class, answers follow that
+class's probabilities: in this example,
+
+21
+00:01:40.828 --> 00:01:46.905
+one class mostly answers "allow many",
+another mostly "allow none",
+
+22
+00:01:46.905 --> 00:01:48.175
+a third mixes.
+
+23
+00:01:48.425 --> 00:01:53.100
+Within a class, the items are assumed to
+be unrelated.
+
+24
+00:01:53.350 --> 00:02:00.422
+All the association between items in the
+whole sample is explained by the existence
+
+25
+00:02:00.422 --> 00:02:01.700
+of the classes.
+
+26
+00:02:02.300 --> 00:02:08.884
+The model estimates the size of each class
+and its answer probabilities from the
+
+27
+00:02:08.884 --> 00:02:11.600
+observed combinations of answers.
+
+28
+00:02:12.000 --> 00:02:17.459
+For survey data, the model-based approach
+has clear advantages,
+
+29
+00:02:17.459 --> 00:02:19.625
+and some practical costs.
+
+30
+00:02:19.875 --> 00:02:22.375
+The advantages first.
+
+31
+00:02:22.625 --> 00:02:28.073
+Each respondent receives a probability of
+belonging to each class,
+
+32
+00:02:28.073 --> 00:02:30.550
+rather than a hard assignment.
+
+33
+00:02:30.800 --> 00:02:36.742
+One respondent sits firmly in the first
+class, with ninety per cent;
+
+34
+00:02:36.742 --> 00:02:40.500
+another is split almost evenly between
+two.
+
+35
+00:02:40.750 --> 00:02:46.275
+A hard assignment would put both in the
+same box with the same confidence.
+
+36
+00:02:46.875 --> 00:02:49.668
+Because it is a statistical model,
+
+37
+00:02:49.668 --> 00:02:54.925
+the number of classes can be compared with
+information criteria.
+
+38
+00:02:55.175 --> 00:02:59.587
+And categorical answers are treated as
+categories,
+
+39
+00:02:59.587 --> 00:03:04.000
+with no distances and no assumption about
+spacing.
+
+40
+00:03:04.400 --> 00:03:06.300
+The costs.
+
+41
+00:03:06.550 --> 00:03:12.400
+The model has many parameters, so it needs
+many respondents per class.
+
+42
+00:03:12.650 --> 00:03:16.137
+Estimation can stop at a local optimum,
+
+43
+00:03:16.137 --> 00:03:20.250
+so it has to be run from many starting
+points.
+
+44
+00:03:20.500 --> 00:03:26.686
+With many items or categories, some
+combinations of answers are rare,
+
+45
+00:03:26.686 --> 00:03:29.375
+and estimates become unstable.
+
+46
+00:03:29.625 --> 00:03:35.850
+And in Python the libraries are
+specialised and of varying maturity.
+
+47
+00:03:36.100 --> 00:03:42.068
+Latent class analysis gives each
+respondent a probability of belonging to
+
+48
+00:03:42.068 --> 00:03:48.200
+each class, which is an honest description
+of people who sit between types.
+
+49
+00:03:48.800 --> 00:03:55.439
+The lab uses K-Means on standardised
+attitude scales as the core path and
+
+50
+00:03:55.439 --> 00:04:00.350
+offers latent class analysis as an
+optional extension.
+
+51
+00:04:00.950 --> 00:04:04.900
+Next: deciding how many groups to request.
