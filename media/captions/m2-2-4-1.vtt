@@ -1,0 +1,273 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.825
+A regression table reports nine hundred
+and sixty-nine observations.
+
+2
+00:00:07.075 --> 00:00:13.100
+The country sample contains one thousand
+four hundred and forty-two.
+
+3
+00:00:13.350 --> 00:00:20.000
+About a third of the respondents are gone,
+and no one decided to remove them.
+
+4
+00:00:20.250 --> 00:00:27.115
+The software dropped every person with a
+missing value on any variable in the
+
+5
+00:00:27.115 --> 00:00:27.650
+model.
+
+6
+00:00:27.900 --> 00:00:34.186
+That default carries an assumption: that
+the people who disappeared are,
+
+7
+00:00:34.186 --> 00:00:39.425
+for the purposes of this model, a random
+subset of everyone.
+
+8
+00:00:40.025 --> 00:00:44.575
+In Module 1 you learned to check that
+assumption.
+
+9
+00:00:44.825 --> 00:00:47.325
+It usually fails.
+
+10
+00:00:47.925 --> 00:00:55.538
+Every model function in statsmodels does
+the same thing by default: before fitting,
+
+11
+00:00:55.538 --> 00:01:02.325
+it drops each row that has a missing value
+on any variable in the formula.
+
+12
+00:01:02.575 --> 00:01:05.650
+dropna does it explicitly.
+
+13
+00:01:05.900 --> 00:01:09.675
+The losses add up across variables.
+
+14
+00:01:09.925 --> 00:01:12.575
+Count them before you fit.
+
+15
+00:01:12.825 --> 00:01:14.203
+In this country,
+
+16
+00:01:14.203 --> 00:01:20.062
+household income is missing for
+twenty-nine per cent of respondents,
+
+17
+00:01:20.062 --> 00:01:24.025
+far more than any other variable in the
+model.
+
+18
+00:01:24.275 --> 00:01:29.175
+One variable decides who stays in the
+analysis.
+
+19
+00:01:29.775 --> 00:01:36.500
+The rows disappear from the whole model,
+not only from the income coefficient.
+
+20
+00:01:37.100 --> 00:01:44.119
+Every estimate in the table now describes
+the respondents who answered every
+
+21
+00:01:44.119 --> 00:01:44.950
+question.
+
+22
+00:01:45.350 --> 00:01:52.291
+Deleting incomplete rows is harmless only
+if the people deleted do not differ from
+
+23
+00:01:52.291 --> 00:01:56.100
+those kept in ways that matter for the
+model.
+
+24
+00:01:56.350 --> 00:02:02.125
+That is the assumption that values are
+missing completely at random.
+
+25
+00:02:02.725 --> 00:02:05.150
+It can be checked in part.
+
+26
+00:02:05.400 --> 00:02:10.180
+Compare the respondents who were dropped
+with those who were kept,
+
+27
+00:02:10.180 --> 00:02:12.425
+on variables observed for both.
+
+28
+00:02:12.675 --> 00:02:18.442
+Here the dropped respondents are, on
+average, about six years younger,
+
+29
+00:02:18.442 --> 00:02:24.539
+forty-seven against fifty-three, and less
+likely to have higher education:
+
+30
+00:02:24.539 --> 00:02:28.000
+twenty-seven per cent against thirty-five.
+
+31
+00:02:28.250 --> 00:02:33.675
+If they differ on what we can see, the
+assumption is already in doubt.
+
+32
+00:02:34.275 --> 00:02:40.075
+Module 1 showed how rarely it is credible
+for items such as income.
+
+33
+00:02:40.475 --> 00:02:45.650
+Now the three mechanisms from Module 1,
+applied to the model.
+
+34
+00:02:45.900 --> 00:02:49.843
+If income is missing completely at random,
+
+35
+00:02:49.843 --> 00:02:54.350
+deletion costs precision but introduces no
+bias.
+
+36
+00:02:54.600 --> 00:02:59.502
+If it is missing at random given age, and
+age is in the model,
+
+37
+00:02:59.502 --> 00:03:01.478
+deletion is less harmful,
+
+38
+00:03:01.478 --> 00:03:06.775
+though it still discards everything else
+those respondents told us.
+
+39
+00:03:07.025 --> 00:03:09.290
+If age is not in the model,
+
+40
+00:03:09.290 --> 00:03:14.575
+the remaining sample is skewed in a way
+the model does not see.
+
+41
+00:03:14.825 --> 00:03:19.126
+And if income is missing because of income
+itself,
+
+42
+00:03:19.126 --> 00:03:22.825
+no choice of variables removes the
+problem.
+
+43
+00:03:23.425 --> 00:03:30.068
+The harm done by deletion depends on what
+drives the gaps and on what the model
+
+44
+00:03:30.068 --> 00:03:30.825
+contains.
+
+45
+00:03:31.425 --> 00:03:35.375
+There is a formal test of the first
+assumption.
+
+46
+00:03:35.625 --> 00:03:42.576
+Little's test asks whether the means of
+observed variables differ between patterns
+
+47
+00:03:42.576 --> 00:03:46.475
+of missingness, as they should not under
+MCAR.
+
+48
+00:03:46.725 --> 00:03:49.225
+Its limits are serious.
+
+49
+00:03:49.825 --> 00:03:53.350
+In small samples it rarely rejects.
+
+50
+00:03:53.600 --> 00:04:00.400
+In samples of ESS size it rejects for
+departures too small to matter.
+
+51
+00:04:00.650 --> 00:04:04.083
+And it can never distinguish MAR from
+MNAR,
+
+52
+00:04:04.083 --> 00:04:08.475
+because that would require the values that
+are missing.
+
+53
+00:04:09.675 --> 00:04:16.300
+Complete-case analysis is a decision about
+missing data, taken silently.
+
+54
+00:04:16.550 --> 00:04:20.463
+Make it visible: report the number of
+cases lost,
+
+55
+00:04:20.463 --> 00:04:23.018
+which variables caused the loss,
+
+56
+00:04:23.018 --> 00:04:27.250
+and what you assume about why the values
+are missing.
+
+57
+00:04:27.850 --> 00:04:34.145
+The next video presents the alternative
+that keeps those respondents in the
+
+58
+00:04:34.145 --> 00:04:34.900
+analysis.
