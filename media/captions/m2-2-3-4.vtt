@@ -1,0 +1,279 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.850
+I have a four-cluster solution with tidy
+profiles.
+
+2
+00:00:05.100 --> 00:00:11.040
+I change one number, the random seed, from
+forty-two to forty-three,
+
+3
+00:00:11.040 --> 00:00:12.525
+and run it again.
+
+4
+00:00:12.775 --> 00:00:18.925
+Forty-three per cent of the respondents
+are now in a different cluster.
+
+5
+00:00:19.175 --> 00:00:26.100
+Most pairs of seeds agree; this one does
+not, and nothing warns you in advance.
+
+6
+00:00:26.350 --> 00:00:29.725
+Which solution describes society?
+
+7
+00:00:29.975 --> 00:00:32.625
+Neither can claim to.
+
+8
+00:00:32.875 --> 00:00:39.962
+A cluster that appears under one seed and
+dissolves under another is a product of
+
+9
+00:00:39.962 --> 00:00:41.625
+the starting point.
+
+10
+00:00:42.225 --> 00:00:48.400
+Before a typology is interpreted, it has
+to be shown to be stable,
+
+11
+00:00:48.400 --> 00:00:51.675
+across seeds and across subsamples.
+
+12
+00:00:52.275 --> 00:00:57.375
+The first test repeats the analysis with
+different seeds.
+
+13
+00:00:57.625 --> 00:01:04.016
+To compare two partitions we need a
+measure that ignores the arbitrary
+
+14
+00:01:04.016 --> 00:01:06.025
+numbering of clusters.
+
+15
+00:01:06.275 --> 00:01:09.900
+The adjusted Rand index does that.
+
+16
+00:01:10.150 --> 00:01:16.833
+It equals one when two partitions are
+identical and is close to zero when they
+
+17
+00:01:16.833 --> 00:01:19.575
+agree no more than chance would.
+
+18
+00:01:20.175 --> 00:01:27.175
+Ten runs, each with ten starting points,
+give forty-five pairs to compare.
+
+19
+00:01:27.425 --> 00:01:34.336
+For the chosen number of clusters the mean
+index is zero point nine nine and the
+
+20
+00:01:34.336 --> 00:01:37.100
+lowest is zero point nine eight.
+
+21
+00:01:37.350 --> 00:01:39.486
+As a rough orientation,
+
+22
+00:01:39.486 --> 00:01:46.081
+values above about point eight mean that
+the partition largely returns;
+
+23
+00:01:46.081 --> 00:01:49.425
+below about point five, it does not.
+
+24
+00:01:50.025 --> 00:01:55.760
+A partition that is stable across seeds
+may still depend on the particular
+
+25
+00:01:55.760 --> 00:01:57.775
+respondents in the sample.
+
+26
+00:01:58.025 --> 00:02:04.391
+The second test splits the sample into
+random halves and clusters each half
+
+27
+00:02:04.391 --> 00:02:05.325
+separately.
+
+28
+00:02:05.575 --> 00:02:11.243
+Then the centres found in one half are
+used to assign the respondents of the
+
+29
+00:02:11.243 --> 00:02:14.525
+other, and the two assignments are
+compared.
+
+30
+00:02:14.775 --> 00:02:19.918
+If the structure belongs to the population
+rather than to this sample,
+
+31
+00:02:19.918 --> 00:02:21.975
+the two halves should agree.
+
+32
+00:02:22.575 --> 00:02:24.913
+Across ten pairs of halves,
+
+33
+00:02:24.913 --> 00:02:30.975
+agreement ranges from zero point eight
+three to zero point nine seven.
+
+34
+00:02:31.225 --> 00:02:37.575
+All ten are above point eight: the
+partition largely returns in both halves.
+
+35
+00:02:38.175 --> 00:02:43.150
+The third test looks outside the
+clustering variables.
+
+36
+00:02:43.400 --> 00:02:46.444
+If the segments reflect something real,
+
+37
+00:02:46.444 --> 00:02:51.439
+they should differ on variables that were
+not used to form them,
+
+38
+00:02:51.439 --> 00:02:53.625
+and in ways that make sense.
+
+39
+00:02:54.225 --> 00:02:58.775
+Here we compare their age and education,
+weighted.
+
+40
+00:02:59.025 --> 00:03:04.685
+The most open segment has the largest
+share with higher education,
+
+41
+00:03:04.685 --> 00:03:11.375
+fifty-eight per cent, against twenty-eight
+per cent in the least open segment.
+
+42
+00:03:11.625 --> 00:03:16.150
+That is support for the typology, not
+proof of it.
+
+43
+00:03:16.400 --> 00:03:23.531
+A segmentation of any continuous attitude
+would show some such differences,
+
+44
+00:03:23.531 --> 00:03:28.475
+because the attitude itself is related to
+education.
+
+45
+00:03:29.075 --> 00:03:33.250
+What, then, is a typology found by
+clustering?
+
+46
+00:03:33.500 --> 00:03:36.700
+It is a way of describing the data.
+
+47
+00:03:36.950 --> 00:03:44.097
+Even a stable partition may be a division
+of a continuous distribution into regions
+
+48
+00:03:44.097 --> 00:03:47.025
+that are convenient to talk about.
+
+49
+00:03:47.275 --> 00:03:53.150
+The method returns a partition whether or
+not distinct groups exist.
+
+50
+00:03:53.750 --> 00:03:59.000
+Names matter more than any table, because
+readers remember them.
+
+51
+00:03:59.250 --> 00:04:05.336
+Calling a cluster "the anxious
+traditionalists" suggests a group that
+
+52
+00:04:05.336 --> 00:04:10.275
+exists in society, with motives the data
+do not contain.
+
+53
+00:04:10.525 --> 00:04:12.939
+A description of the profile,
+
+54
+00:04:12.939 --> 00:04:19.850
+such as "favours few admissions and sees
+an economic cost", says what was measured.
+
+55
+00:04:20.100 --> 00:04:25.039
+Test stability, validate against variables
+you did not use,
+
+56
+00:04:25.039 --> 00:04:31.819
+and choose names that describe the profile
+without suggesting a social group that
+
+57
+00:04:31.819 --> 00:04:35.000
+exists independently of your analysis.
+
+58
+00:04:35.600 --> 00:04:42.461
+In the lab you will segment respondents by
+their attitudes towards immigration and
+
+59
+00:04:42.461 --> 00:04:43.800
+save the result.
+
+60
+00:04:44.400 --> 00:04:50.450
+It returns in Module 3, as the basis for a
+synthetic persona.
