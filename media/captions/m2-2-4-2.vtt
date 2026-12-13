@@ -1,0 +1,272 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.650
+The simplest repair for a missing value is
+to fill in the mean.
+
+2
+00:00:05.900 --> 00:00:12.586
+Do that for household income, missing here
+for thirty-four per cent of respondents,
+
+3
+00:00:12.586 --> 00:00:14.600
+and look at what happens.
+
+4
+00:00:14.850 --> 00:00:18.400
+The mean of the variable is unchanged.
+
+5
+00:00:18.650 --> 00:00:24.680
+Its standard deviation falls, from two
+point four to one point nine,
+
+6
+00:00:24.680 --> 00:00:30.000
+because all those respondents now sit
+exactly at the centre.
+
+7
+00:00:30.600 --> 00:00:35.000
+Its correlations with other variables
+weaken.
+
+8
+00:00:35.250 --> 00:00:42.039
+The correlation between income and
+satisfaction with democracy is zero point
+
+9
+00:00:42.039 --> 00:00:49.364
+one six among those who answered and zero
+point one two after filling in the mean,
+
+10
+00:00:49.364 --> 00:00:55.975
+because a block of respondents now has an
+income that varies with nothing.
+
+11
+00:00:56.225 --> 00:01:03.011
+And every later calculation treats the
+filled-in values as if they had been
+
+12
+00:01:03.011 --> 00:01:03.825
+observed.
+
+13
+00:01:04.075 --> 00:01:10.775
+The model counts all respondents as
+complete, so the standard errors shrink.
+
+14
+00:01:11.025 --> 00:01:16.525
+The analysis looks more precise exactly
+where it knows least.
+
+15
+00:01:17.125 --> 00:01:20.725
+A better guess uses other variables.
+
+16
+00:01:20.975 --> 00:01:28.150
+Predict income from age, education, and
+the rest, and fill in the predicted value.
+
+17
+00:01:28.400 --> 00:01:32.000
+The values are more sensible than the
+mean.
+
+18
+00:01:32.250 --> 00:01:37.025
+They differ between people who differ in
+age and education.
+
+19
+00:01:37.275 --> 00:01:41.647
+But each of them sits exactly on the
+regression line,
+
+20
+00:01:41.647 --> 00:01:45.525
+as if the model predicted income without
+error.
+
+21
+00:01:45.775 --> 00:01:50.192
+Relationships with the predictors are now
+too strong,
+
+22
+00:01:50.192 --> 00:01:56.025
+and the analysis still treats every
+imputed value as an observed fact.
+
+23
+00:01:56.625 --> 00:02:00.350
+The problem is not the quality of the
+guess.
+
+24
+00:02:00.600 --> 00:02:06.750
+It is that one guess, used once, leaves no
+trace of how uncertain it was.
+
+25
+00:02:07.000 --> 00:02:10.025
+An imputed value is a guess.
+
+26
+00:02:10.625 --> 00:02:16.772
+Multiple imputation is a way of making
+several guesses and letting their
+
+27
+00:02:16.772 --> 00:02:19.675
+disagreement count as uncertainty.
+
+28
+00:02:19.925 --> 00:02:24.100
+The imputation model is run several times.
+
+29
+00:02:24.350 --> 00:02:30.562
+Each time, every missing value is drawn
+from its predicted distribution,
+
+30
+00:02:30.562 --> 00:02:35.825
+with random variation, not set to its
+single best prediction.
+
+31
+00:02:36.075 --> 00:02:39.925
+The result is several completed datasets.
+
+32
+00:02:40.175 --> 00:02:44.050
+Observed values are the same in all of
+them.
+
+33
+00:02:44.300 --> 00:02:47.075
+Imputed values differ.
+
+34
+00:02:47.325 --> 00:02:51.575
+Fit the same analysis model to each
+dataset.
+
+35
+00:02:51.825 --> 00:02:57.050
+Where the missing values matter little,
+the results barely differ.
+
+36
+00:02:57.300 --> 00:03:00.875
+Where they matter a lot, the results
+spread out.
+
+37
+00:03:01.475 --> 00:03:04.275
+That spread is information.
+
+38
+00:03:04.525 --> 00:03:10.488
+It measures how much the conclusions
+depend on values we never observed,
+
+39
+00:03:10.488 --> 00:03:15.375
+and the next video shows how it enters the
+standard errors.
+
+40
+00:03:15.975 --> 00:03:18.800
+Three Python tools do this.
+
+41
+00:03:19.050 --> 00:03:25.616
+miceforest, used in the lab, imputes one
+variable at a time from all the others,
+
+42
+00:03:25.616 --> 00:03:32.100
+cycling through them, with tree-based
+models that pick up non-linear relations.
+
+43
+00:03:32.350 --> 00:03:39.050
+statsmodels has its own implementation of
+the same chained-equations idea.
+
+44
+00:03:39.300 --> 00:03:46.366
+And scikit-learn's iterative imputer does
+it when told to draw values rather than
+
+45
+00:03:46.366 --> 00:03:47.500
+predict them.
+
+46
+00:03:48.100 --> 00:03:54.582
+Whatever the tool, the imputation model
+needs every variable of the analysis,
+
+47
+00:03:54.582 --> 00:03:56.350
+the outcome included.
+
+48
+00:03:56.600 --> 00:04:02.237
+Leaving the outcome out would impute
+income as if it were unrelated to
+
+49
+00:04:02.237 --> 00:04:06.425
+satisfaction, and pull the coefficient
+towards zero.
+
+50
+00:04:06.675 --> 00:04:13.000
+Add the weight, the country, and variables
+that predict missingness, such as age.
+
+51
+00:04:13.250 --> 00:04:19.700
+And do not impute answers that are missing
+by design, such as "not applicable".
+
+52
+00:04:20.900 --> 00:04:26.175
+Multiple imputation does not recover the
+missing answers.
+
+53
+00:04:26.425 --> 00:04:30.550
+It produces several plausible versions of
+the data,
+
+54
+00:04:30.550 --> 00:04:34.675
+so that the analysis reflects what you do
+not know.
+
+55
+00:04:34.925 --> 00:04:40.256
+The imputation model should include every
+variable in the analysis,
+
+56
+00:04:40.256 --> 00:04:43.200
+including the outcome and the weight.
+
+57
+00:04:43.800 --> 00:04:48.525
+Next: how results from the several
+datasets are combined.
