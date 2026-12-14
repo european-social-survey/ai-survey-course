@@ -1,0 +1,271 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.072
+A survey researcher would not report that
+forty per cent of respondents agreed
+
+2
+00:00:06.072 --> 00:00:08.875
+without saying what they were asked.
+
+3
+00:00:09.125 --> 00:00:14.200
+Question wording shapes the answer, so the
+wording is published.
+
+4
+00:00:14.450 --> 00:00:17.942
+A prompt is the question you put to a
+model,
+
+5
+00:00:17.942 --> 00:00:21.275
+and small changes in it change the output.
+
+6
+00:00:21.525 --> 00:00:27.775
+If a model contributes to your analysis,
+the prompt belongs to your instrument.
+
+7
+00:00:28.025 --> 00:00:34.100
+It is written carefully, kept under
+version control, and reported in full.
+
+8
+00:00:34.700 --> 00:00:38.950
+Two basic forms of prompt are worth
+naming.
+
+9
+00:00:39.200 --> 00:00:44.509
+A zero-shot prompt gives the instruction
+and nothing else:
+
+10
+00:00:44.509 --> 00:00:50.275
+here are five categories, here is an
+answer, return a category.
+
+11
+00:00:50.525 --> 00:00:56.750
+The model relies on what it has learned
+about the words in your instruction.
+
+12
+00:00:57.000 --> 00:01:04.250
+A few-shot prompt adds a handful of worked
+examples before the real task.
+
+13
+00:01:04.500 --> 00:01:07.700
+Examples are a strong signal.
+
+14
+00:01:07.950 --> 00:01:10.750
+They fix the format of the output,
+
+15
+00:01:10.750 --> 00:01:15.775
+and they show where you draw the boundary
+between categories.
+
+16
+00:01:16.025 --> 00:01:22.250
+Should complaints about taxes count as the
+economy or as governance?
+
+17
+00:01:22.500 --> 00:01:27.575
+A definition can say so, and an example
+shows it.
+
+18
+00:01:27.825 --> 00:01:31.000
+That strength cuts both ways.
+
+19
+00:01:31.250 --> 00:01:37.650
+If your examples are unrepresentative, the
+model follows them anyway.
+
+20
+00:01:37.900 --> 00:01:45.400
+The choice of examples is a methodological
+decision and is reported with the prompt.
+
+21
+00:01:46.000 --> 00:01:53.225
+You can also ask the model to explain its
+reasoning step by step before it answers.
+
+22
+00:01:53.475 --> 00:01:55.776
+On tasks with several steps,
+
+23
+00:01:55.776 --> 00:02:00.130
+such as a small calculation or a chain of
+conditions,
+
+24
+00:02:00.130 --> 00:02:02.677
+this often improves the answer,
+
+25
+00:02:02.677 --> 00:02:07.525
+because each step becomes part of the
+context for the next.
+
+26
+00:02:07.775 --> 00:02:11.200
+Be precise about what you receive, though.
+
+27
+00:02:11.450 --> 00:02:17.700
+The written reasoning is output, produced
+by the same process as everything else.
+
+28
+00:02:17.950 --> 00:02:21.811
+It is not a record of how the answer was
+reached,
+
+29
+00:02:21.811 --> 00:02:27.800
+and an answer can be right after flawed
+steps or wrong after plausible ones.
+
+30
+00:02:28.050 --> 00:02:32.525
+Its value is that it can be checked one
+step at a time.
+
+31
+00:02:32.775 --> 00:02:36.025
+Where a step is wrong, you can see where.
+
+32
+00:02:36.275 --> 00:02:41.050
+Its presence is not evidence that the
+answer is right.
+
+33
+00:02:41.650 --> 00:02:46.725
+Many tools separate the instruction into
+two parts.
+
+34
+00:02:46.975 --> 00:02:51.700
+The system prompt sets the frame for a
+whole exchange;
+
+35
+00:02:51.700 --> 00:02:55.375
+the user prompt carries the specific task.
+
+36
+00:02:55.625 --> 00:02:59.725
+A useful system prompt has three elements.
+
+37
+00:02:59.975 --> 00:03:05.350
+A role, which tells the model what kind of
+text is expected.
+
+38
+00:03:05.600 --> 00:03:10.524
+Constraints, which rule out what you do
+not want: here,
+
+39
+00:03:10.524 --> 00:03:17.150
+explanations the table cannot support and
+causal verbs for an association.
+
+40
+00:03:17.400 --> 00:03:22.015
+And a format, which makes the output easy
+to check,
+
+41
+00:03:22.015 --> 00:03:25.725
+for example one sentence per coefficient.
+
+42
+00:03:25.975 --> 00:03:29.650
+Constraints reduce typical errors.
+
+43
+00:03:29.900 --> 00:03:34.675
+They do not prevent them, and the output
+is still checked.
+
+44
+00:03:35.275 --> 00:03:39.525
+So treat the prompt as part of the
+research instrument.
+
+45
+00:03:39.775 --> 00:03:43.450
+Keep it in a file, not only in a notebook
+cell,
+
+46
+00:03:43.450 --> 00:03:47.750
+and keep that file under version control
+with the code.
+
+47
+00:03:48.000 --> 00:03:51.278
+When you change a word, save a new
+version,
+
+48
+00:03:51.278 --> 00:03:54.175
+because the output may change with it.
+
+49
+00:03:54.425 --> 00:03:59.700
+Record the date, the model and its exact
+version, and the settings.
+
+50
+00:03:59.950 --> 00:04:04.750
+And report the full wording, in an
+appendix if it is long.
+
+51
+00:04:05.000 --> 00:04:10.066
+A reader cannot assess a classification
+without the coding frame,
+
+52
+00:04:10.066 --> 00:04:15.600
+and cannot assess a model's output without
+the prompt that produced it.
+
+53
+00:04:16.800 --> 00:04:23.371
+Treat prompts as you treat syntax files:
+exact wording, a version, a date,
+
+54
+00:04:23.371 --> 00:04:25.325
+and the settings used.
+
+55
+00:04:25.575 --> 00:04:30.325
+A prompt described only in outline cannot
+be rerun.
+
+56
+00:04:30.925 --> 00:04:36.627
+The last video of this lesson sets two
+norms for the rest of the course:
+
+57
+00:04:36.627 --> 00:04:41.300
+what may be sent to a model, and how its
+use is documented.
