@@ -1,0 +1,302 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.504
+Ask a language model to support a claim
+about survey non-response with a
+
+2
+00:00:05.504 --> 00:00:09.250
+reference, and it may return something
+like this.
+
+3
+00:00:09.500 --> 00:00:15.586
+The answer has authors, a year, a journal,
+a volume, and page numbers,
+
+4
+00:00:15.586 --> 00:00:17.325
+formatted correctly.
+
+5
+00:00:17.575 --> 00:00:20.500
+The article does not exist.
+
+6
+00:00:21.100 --> 00:00:24.375
+The model was not malfunctioning.
+
+7
+00:00:24.625 --> 00:00:30.826
+A language model produces text that is
+probable given the text before it,
+
+8
+00:00:30.826 --> 00:00:32.525
+one token at a time.
+
+9
+00:00:32.775 --> 00:00:38.420
+A reference that looks right and a
+reference that is real come out of the
+
+10
+00:00:38.420 --> 00:00:39.425
+same process.
+
+11
+00:00:39.675 --> 00:00:45.391
+This video gives you the amount of
+mechanics you need to supervise such a
+
+12
+00:00:45.391 --> 00:00:46.800
+tool, and no more.
+
+13
+00:00:47.400 --> 00:00:53.400
+Text is cut into tokens: words, parts of
+words, punctuation.
+
+14
+00:00:53.650 --> 00:00:55.597
+Given the tokens so far,
+
+15
+00:00:55.597 --> 00:01:01.275
+the model computes a probability for every
+token that could come next.
+
+16
+00:01:01.525 --> 00:01:07.425
+One token is drawn from these
+probabilities and appended to the text.
+
+17
+00:01:07.675 --> 00:01:12.567
+Then the whole calculation runs again for
+the next position,
+
+18
+00:01:12.567 --> 00:01:14.850
+with the new token included.
+
+19
+00:01:15.100 --> 00:01:21.350
+An answer of three hundred words is this
+step, repeated a few hundred times.
+
+20
+00:01:21.950 --> 00:01:24.979
+The probabilities come from training:
+
+21
+00:01:24.979 --> 00:01:31.200
+the model was fitted to predict the next
+token in a very large body of text.
+
+22
+00:01:31.450 --> 00:01:34.975
+It has learned what usually follows what.
+
+23
+00:01:35.225 --> 00:01:37.372
+That is a powerful ability,
+
+24
+00:01:37.372 --> 00:01:41.825
+and it is a different ability from looking
+something up.
+
+25
+00:01:42.425 --> 00:01:47.750
+Because a token is drawn, two runs of the
+same prompt can differ.
+
+26
+00:01:48.000 --> 00:01:50.850
+Two settings control the draw.
+
+27
+00:01:51.100 --> 00:01:57.150
+The temperature changes how strongly the
+draw favours the likely tokens.
+
+28
+00:01:57.400 --> 00:02:03.275
+At a low temperature the most probable
+token wins almost every time.
+
+29
+00:02:03.525 --> 00:02:08.536
+At a high temperature the less probable
+ones get more chances,
+
+30
+00:02:08.536 --> 00:02:12.900
+and the text becomes more varied and less
+predictable.
+
+31
+00:02:13.150 --> 00:02:19.381
+At a temperature of zero the model simply
+takes the most probable token at each
+
+32
+00:02:19.381 --> 00:02:19.775
+step.
+
+33
+00:02:20.375 --> 00:02:24.175
+The seed fixes the random draws
+themselves.
+
+34
+00:02:24.425 --> 00:02:30.866
+With the same model, the same software,
+the same settings, and the same seed,
+
+35
+00:02:30.866 --> 00:02:33.375
+a run can be repeated exactly.
+
+36
+00:02:33.625 --> 00:02:40.375
+That is why the settings belong in the
+record of any analysis that uses a model.
+
+37
+00:02:40.975 --> 00:02:46.875
+The model works only with the text in
+front of it, which is called the context.
+
+38
+00:02:47.125 --> 00:02:52.653
+That includes your instructions, your
+question, anything you paste in,
+
+39
+00:02:52.653 --> 00:02:55.575
+and the answer it has written so far.
+
+40
+00:02:55.825 --> 00:02:59.200
+It does not remember an earlier session.
+
+41
+00:02:59.450 --> 00:03:03.350
+And the context has a fixed maximum
+length.
+
+42
+00:03:03.600 --> 00:03:08.434
+A long document, or a long conversation,
+can exceed it,
+
+43
+00:03:08.434 --> 00:03:12.125
+and what falls outside is simply not seen.
+
+44
+00:03:12.375 --> 00:03:18.212
+If the model ignores a table you pasted at
+the start of a long exchange,
+
+45
+00:03:18.212 --> 00:03:21.050
+this is the first thing to suspect.
+
+46
+00:03:21.650 --> 00:03:25.300
+The model has seen a great many
+references.
+
+47
+00:03:25.550 --> 00:03:28.000
+It has learned their form.
+
+48
+00:03:28.250 --> 00:03:31.444
+Asked for a reference on non-response,
+
+49
+00:03:31.444 --> 00:03:37.075
+it produces a sequence of tokens that is
+probable for that request.
+
+50
+00:03:37.325 --> 00:03:41.664
+Sometimes the probable sequence is a real
+article;
+
+51
+00:03:41.664 --> 00:03:47.825
+sometimes it is a plausible combination of
+names, journal, and numbers.
+
+52
+00:03:48.075 --> 00:03:51.750
+The process is the same in both cases.
+
+53
+00:03:52.000 --> 00:03:54.694
+Nothing in it looks the article up,
+
+54
+00:03:54.694 --> 00:03:58.850
+and nothing compares the finished text
+with the world.
+
+55
+00:03:59.450 --> 00:04:04.225
+A more careful prompt can make fabrication
+less frequent.
+
+56
+00:04:04.475 --> 00:04:06.028
+It cannot remove it,
+
+57
+00:04:06.028 --> 00:04:11.075
+because it cannot add a checking step to a
+process that has none.
+
+58
+00:04:11.325 --> 00:04:14.802
+Checking happens outside the model: by
+you,
+
+59
+00:04:14.802 --> 00:04:20.300
+or by a tool that retrieves the source and
+puts it into the context.
+
+60
+00:04:21.500 --> 00:04:24.650
+Three facts follow from the mechanics.
+
+61
+00:04:24.900 --> 00:04:29.825
+Output varies between runs unless you fix
+the settings.
+
+62
+00:04:30.075 --> 00:04:35.100
+The model knows only what is in its
+context and its training.
+
+63
+00:04:35.350 --> 00:04:39.375
+And fluent text carries no guarantee of
+truth.
+
+64
+00:04:39.975 --> 00:04:46.200
+Checking the output is your job, and you
+can do it only where you know the subject.
+
+65
+00:04:46.800 --> 00:04:51.500
+Next: which kinds of model a researcher
+can choose from.
