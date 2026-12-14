@@ -1,0 +1,281 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.490
+A researcher runs a classification with a
+commercial language model in March and
+
+2
+00:00:06.490 --> 00:00:08.275
+writes up the results.
+
+3
+00:00:08.525 --> 00:00:13.775
+In September a reviewer asks for one
+additional analysis.
+
+4
+00:00:14.025 --> 00:00:17.700
+The same prompts now give different
+answers.
+
+5
+00:00:17.950 --> 00:00:24.025
+The service still carries the same name;
+the model behind it has been updated.
+
+6
+00:00:24.275 --> 00:00:27.600
+For a product, that is an improvement.
+
+7
+00:00:27.850 --> 00:00:29.733
+For a piece of research,
+
+8
+00:00:29.733 --> 00:00:35.225
+it means the method section describes
+something that no longer exists.
+
+9
+00:00:35.825 --> 00:00:42.613
+Choosing a model for research involves
+criteria that product comparisons do not
+
+10
+00:00:42.613 --> 00:00:43.300
+mention.
+
+11
+00:00:43.700 --> 00:00:47.125
+There are three ways to put a model to
+work.
+
+12
+00:00:47.375 --> 00:00:53.550
+The first is open weights, run on your own
+machine or in your Colab session.
+
+13
+00:00:53.800 --> 00:00:56.650
+The weights are a file you download.
+
+14
+00:00:56.900 --> 00:01:01.925
+The model runs where your data are, and
+nothing is sent anywhere.
+
+15
+00:01:02.525 --> 00:01:06.142
+The second uses the same kind of open
+model,
+
+16
+00:01:06.142 --> 00:01:11.320
+but someone else runs it and you send
+requests to their server,
+
+17
+00:01:11.320 --> 00:01:12.800
+a hosted endpoint.
+
+18
+00:01:13.050 --> 00:01:18.100
+You know which model it is, and your
+requests leave your environment.
+
+19
+00:01:18.350 --> 00:01:22.000
+The third is a closed commercial service.
+
+20
+00:01:22.250 --> 00:01:25.350
+You send text and receive text.
+
+21
+00:01:25.600 --> 00:01:27.732
+You do not have the weights,
+
+22
+00:01:27.732 --> 00:01:32.300
+and the provider decides which version
+answers your request.
+
+23
+00:01:32.900 --> 00:01:37.275
+Product comparisons ask which model writes
+best.
+
+24
+00:01:37.525 --> 00:01:41.425
+A researcher needs to ask five other
+questions.
+
+25
+00:01:42.025 --> 00:01:44.325
+First, the version.
+
+26
+00:01:44.575 --> 00:01:48.538
+Can you state exactly which model produced
+your output,
+
+27
+00:01:48.538 --> 00:01:51.925
+so that someone else could obtain the same
+one?
+
+28
+00:01:52.175 --> 00:01:54.825
+Second, repeatability.
+
+29
+00:01:55.075 --> 00:02:00.210
+With the same input and settings, do you
+get the same output again,
+
+30
+00:02:00.210 --> 00:02:02.050
+next week and next year?
+
+31
+00:02:02.300 --> 00:02:04.525
+Third, the data.
+
+32
+00:02:04.775 --> 00:02:09.075
+Who receives what you send, and what may
+they do with it?
+
+33
+00:02:09.325 --> 00:02:14.349
+For survey data this question has a fixed
+answer in this course,
+
+34
+00:02:14.349 --> 00:02:17.725
+and the last video of this lesson gives
+it.
+
+35
+00:02:17.975 --> 00:02:22.852
+Fourth, the cost, per request and over the
+life of a project,
+
+36
+00:02:22.852 --> 00:02:26.450
+including what happens when a free tier
+ends.
+
+37
+00:02:26.700 --> 00:02:29.250
+And fifth, durability.
+
+38
+00:02:29.500 --> 00:02:35.525
+Will access to this model still exist when
+the reviewer's question arrives?
+
+39
+00:02:35.925 --> 00:02:38.600
+Put the three side by side.
+
+40
+00:02:38.850 --> 00:02:43.975
+Open weights run locally do best on the
+first three criteria.
+
+41
+00:02:44.225 --> 00:02:48.875
+The weights are a fixed file whose version
+you can record.
+
+42
+00:02:49.125 --> 00:02:53.125
+With fixed settings and a seed, a run
+repeats.
+
+43
+00:02:53.375 --> 00:02:56.725
+And the data never leave your session.
+
+44
+00:02:56.975 --> 00:03:00.900
+They are also free, and the file stays
+with you.
+
+45
+00:03:01.150 --> 00:03:04.250
+Their weakness is capability.
+
+46
+00:03:04.500 --> 00:03:12.116
+A model that fits on a free GPU is smaller
+and less capable than the largest hosted
+
+47
+00:03:12.116 --> 00:03:12.575
+ones.
+
+48
+00:03:12.825 --> 00:03:18.515
+A hosted open model sits in the middle: a
+known model, more capacity,
+
+49
+00:03:18.515 --> 00:03:24.700
+but your requests leave your environment
+and the host may change its terms.
+
+50
+00:03:24.950 --> 00:03:31.514
+A closed service is usually the most
+capable and the weakest on everything else
+
+51
+00:03:31.514 --> 00:03:33.425
+a method section needs.
+
+52
+00:03:34.025 --> 00:03:37.475
+That is why the course prefers open
+weights.
+
+53
+00:03:37.725 --> 00:03:44.249
+A hosted commercial model can be changed
+by its provider between the submission of
+
+54
+00:03:44.249 --> 00:03:47.750
+a paper and its review, under the same
+name.
+
+55
+00:03:48.000 --> 00:03:50.575
+A fixed set of weights cannot.
+
+56
+00:03:51.175 --> 00:03:57.414
+Ask five questions of any model you intend
+to use in research: version,
+
+57
+00:03:57.414 --> 00:04:03.125
+repeatability, where the data go, cost,
+and durability of access.
+
+58
+00:04:03.375 --> 00:04:08.650
+Open weights with a recorded version
+answer the first three best.
+
+59
+00:04:09.250 --> 00:04:15.350
+The current recommendations are in the
+Model Registry, not in these videos.
+
+60
+00:04:15.600 --> 00:04:19.975
+Next: what the free tier of Colab can
+actually run.
