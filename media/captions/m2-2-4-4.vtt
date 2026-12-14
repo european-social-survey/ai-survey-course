@@ -1,0 +1,252 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.926
+By now your analysis has many steps:
+loading, recoding missing values,
+
+2
+00:00:05.926 --> 00:00:12.275
+deriving variables, imputing, fitting
+models, pooling, and building tables.
+
+3
+00:00:12.525 --> 00:00:15.425
+Each step involved decisions.
+
+4
+00:00:15.675 --> 00:00:22.574
+A reproducible pipeline is an arrangement
+of code in which all of those decisions
+
+5
+00:00:22.574 --> 00:00:27.600
+are executed, in order, from the raw file,
+by a single run.
+
+6
+00:00:27.850 --> 00:00:34.400
+Nothing depends on a cell you ran last
+week or on a file you edited by hand.
+
+7
+00:00:35.000 --> 00:00:38.931
+If the run completes and the table
+appears,
+
+8
+00:00:38.931 --> 00:00:44.050
+the analysis is documented by the code
+that produced it.
+
+9
+00:00:44.300 --> 00:00:48.500
+The first rule is about where decisions
+live.
+
+10
+00:00:49.100 --> 00:00:55.516
+Every value that someone might want to
+change goes into one cell at the top:
+
+11
+00:00:55.516 --> 00:01:01.257
+the file name, the country, the list of
+model variables, the weight,
+
+12
+00:01:01.257 --> 00:01:05.225
+the number of imputations, and the random
+seed.
+
+13
+00:01:05.475 --> 00:01:12.250
+The rest of the notebook refers to these
+names and never repeats the values.
+
+14
+00:01:12.500 --> 00:01:16.362
+Changing the country means editing one
+line,
+
+15
+00:01:16.362 --> 00:01:20.400
+not searching twenty cells for a country
+code.
+
+16
+00:01:20.650 --> 00:01:25.950
+And a reader sees at once what the
+analysis depends on.
+
+17
+00:01:26.550 --> 00:01:31.600
+The second rule replaces copied cells with
+functions.
+
+18
+00:01:31.850 --> 00:01:38.688
+Each step of the analysis becomes a
+function with a name that says what it
+
+19
+00:01:38.688 --> 00:01:42.200
+does: load, recode, impute, fit, pool.
+
+20
+00:01:42.450 --> 00:01:44.950
+Each does one thing.
+
+21
+00:01:45.550 --> 00:01:48.589
+When the same step is needed twice,
+
+22
+00:01:48.589 --> 00:01:55.449
+you call the function twice instead of
+copying a block of code and changing two
+
+23
+00:01:55.449 --> 00:01:58.575
+lines in one copy but not the other.
+
+24
+00:01:58.825 --> 00:02:03.525
+A function can also be tested on a small
+case.
+
+25
+00:02:03.775 --> 00:02:10.062
+Give the pooling function two results
+whose combination you can work out by
+
+26
+00:02:10.062 --> 00:02:13.750
+hand, and check that it returns that
+answer.
+
+27
+00:02:14.000 --> 00:02:19.872
+This is the habit from Module 1,
+verification on a known result,
+
+28
+00:02:19.872 --> 00:02:22.625
+applied to the whole pipeline.
+
+29
+00:02:23.225 --> 00:02:26.725
+Some steps are random by design.
+
+30
+00:02:26.975 --> 00:02:32.627
+Imputation draws values, K-Means chooses
+starting points,
+
+31
+00:02:32.627 --> 00:02:35.900
+stability checks draw subsamples.
+
+32
+00:02:36.150 --> 00:02:43.497
+Run the pipeline twice without fixing the
+seed and the pooled income coefficient
+
+33
+00:02:43.497 --> 00:02:49.925
+comes out as zero point one two four and
+then zero point one two zero.
+
+34
+00:02:50.175 --> 00:02:56.925
+The difference is small, and it is enough
+to make a result impossible to check.
+
+35
+00:02:57.525 --> 00:03:03.966
+Fix one seed in the configuration and pass
+it to every random step,
+
+36
+00:03:03.966 --> 00:03:06.850
+and the runs become identical.
+
+37
+00:03:07.100 --> 00:03:12.165
+Then record the library versions at the
+top of the notebook,
+
+38
+00:03:12.165 --> 00:03:18.750
+because a new version of a library can
+change results even with the same seed.
+
+39
+00:03:19.350 --> 00:03:22.875
+The third rule protects the starting
+point.
+
+40
+00:03:23.125 --> 00:03:28.425
+The raw file from the ESS portal is read
+and never written.
+
+41
+00:03:28.675 --> 00:03:34.941
+Every intermediate file, the cleaned data,
+the imputed datasets, the tables,
+
+42
+00:03:34.941 --> 00:03:40.300
+is produced by the pipeline and could be
+deleted and regenerated.
+
+43
+00:03:40.550 --> 00:03:44.450
+Nothing is corrected by hand in a
+spreadsheet.
+
+44
+00:03:44.700 --> 00:03:49.796
+A correction made by hand is a decision
+that no code records,
+
+45
+00:03:49.796 --> 00:03:54.725
+and it disappears the next time someone
+downloads the data.
+
+46
+00:03:55.925 --> 00:04:01.700
+Finished means that *Restart and run all*
+passes in a fresh runtime.
+
+47
+00:04:02.300 --> 00:04:08.835
+Configuration in one place, functions in
+place of copied cells, fixed seeds,
+
+48
+00:04:08.835 --> 00:04:13.650
+recorded versions, and raw data that are
+never modified.
+
+49
+00:04:13.900 --> 00:04:17.713
+This is the standard for the capstone
+project,
+
+50
+00:04:17.713 --> 00:04:21.775
+where reproducibility is an assessment
+criterion.
+
+51
+00:04:22.375 --> 00:04:28.200
+In the lab you build such a pipeline
+around multiple imputation.
+
+52
+00:04:28.450 --> 00:04:32.700
+Module 3 then adds a new kind of tool to
+it.
