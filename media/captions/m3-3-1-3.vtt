@@ -1,0 +1,279 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.468
+The free tier of Colab offers a GPU with
+about sixteen gigabytes of memory,
+
+2
+00:00:06.468 --> 00:00:11.125
+for sessions of limited length, when one
+is available.
+
+3
+00:00:11.375 --> 00:00:14.600
+That budget decides what you can run.
+
+4
+00:00:14.850 --> 00:00:20.312
+A model with seven or eight billion
+parameters fits if its weights are
+
+5
+00:00:20.312 --> 00:00:22.575
+compressed to four bits each.
+
+6
+00:00:22.825 --> 00:00:26.538
+A model three times that size does not
+fit,
+
+7
+00:00:26.538 --> 00:00:30.250
+once room is left for the text it works
+on.
+
+8
+00:00:30.500 --> 00:00:36.192
+Every exercise in this module is designed
+inside that budget,
+
+9
+00:00:36.192 --> 00:00:40.950
+and every exercise has a version that
+needs no GPU.
+
+10
+00:00:41.550 --> 00:00:44.150
+The arithmetic is simple.
+
+11
+00:00:44.400 --> 00:00:49.271
+A model is a very large set of numbers,
+its parameters,
+
+12
+00:00:49.271 --> 00:00:54.850
+and each must be held in the GPU's memory
+while the model runs.
+
+13
+00:00:55.100 --> 00:01:01.650
+Memory needed is roughly the number of
+parameters times the space each one takes.
+
+14
+00:01:01.900 --> 00:01:08.025
+Stored at the usual sixteen-bit precision,
+each parameter takes two bytes.
+
+15
+00:01:08.275 --> 00:01:14.462
+Eight billion parameters then need about
+sixteen gigabytes, the whole budget,
+
+16
+00:01:14.462 --> 00:01:16.150
+before anything else.
+
+17
+00:01:16.400 --> 00:01:19.303
+And something else is always needed:
+
+18
+00:01:19.303 --> 00:01:25.675
+working memory for the context and the
+intermediate results of the calculation.
+
+19
+00:01:25.925 --> 00:01:28.950
+Longer inputs need more of it.
+
+20
+00:01:29.200 --> 00:01:35.525
+So on free hardware a model of this size
+runs only in compressed form.
+
+21
+00:01:36.125 --> 00:01:40.400
+Compression of this kind is called
+quantisation.
+
+22
+00:01:40.650 --> 00:01:45.925
+Each weight is stored with fewer bits:
+four instead of sixteen.
+
+23
+00:01:46.175 --> 00:01:51.900
+In effect, every number is rounded to one
+of a small set of values.
+
+24
+00:01:52.150 --> 00:01:58.450
+The model needs a quarter of the memory,
+and it usually generates text faster.
+
+25
+00:01:58.700 --> 00:02:01.900
+The cost is some loss of quality.
+
+26
+00:02:02.150 --> 00:02:04.957
+On simple, well-specified tasks,
+
+27
+00:02:04.957 --> 00:02:12.150
+such as assigning an answer to one of five
+categories, the loss is usually modest.
+
+28
+00:02:12.400 --> 00:02:19.750
+On demanding tasks, such as long reasoning
+or less common languages, it is larger.
+
+29
+00:02:20.000 --> 00:02:23.443
+Quantisation does not make a model random,
+
+30
+00:02:23.443 --> 00:02:27.050
+and it does not change what the settings
+do.
+
+31
+00:02:27.650 --> 00:02:33.375
+It makes a slightly less exact copy of the
+model, small enough to run.
+
+32
+00:02:33.775 --> 00:02:38.659
+Larger models, from about twenty billion
+parameters upwards,
+
+33
+00:02:38.659 --> 00:02:42.241
+leave little or no room in the free
+session,
+
+34
+00:02:42.241 --> 00:02:46.800
+so this course uses them only through a
+hosted endpoint.
+
+35
+00:02:47.050 --> 00:02:49.775
+That brings three conditions.
+
+36
+00:02:50.025 --> 00:02:54.450
+Free endpoints limit how many requests you
+may send.
+
+37
+00:02:54.700 --> 00:03:00.425
+They may be unavailable on the day you
+need them, or closed without notice.
+
+38
+00:03:00.675 --> 00:03:04.275
+And whatever you send leaves your
+environment.
+
+39
+00:03:04.525 --> 00:03:11.052
+In this course a hosted model is therefore
+never the only way to complete an
+
+40
+00:03:11.052 --> 00:03:11.825
+exercise.
+
+41
+00:03:12.425 --> 00:03:16.825
+So every exercise in this module has three
+paths.
+
+42
+00:03:17.075 --> 00:03:23.550
+Path A runs a compressed open model in
+your own session, on the free GPU.
+
+43
+00:03:23.800 --> 00:03:28.225
+Path B sends the request to a free hosted
+service.
+
+44
+00:03:28.475 --> 00:03:30.126
+Path C needs neither:
+
+45
+00:03:30.126 --> 00:03:36.339
+the course team has generated the outputs
+in advance and supplies them with the
+
+46
+00:03:36.339 --> 00:03:40.900
+prompt that produced them, the model
+record, and the date.
+
+47
+00:03:41.150 --> 00:03:45.925
+If no GPU is allocated, use Path B or C.
+
+48
+00:03:46.175 --> 00:03:51.750
+If the hosted service is down or refuses
+your request, use Path C.
+
+49
+00:03:52.000 --> 00:03:59.442
+Binder and a local installation have no
+guaranteed GPU, so there Path C, or B,
+
+50
+00:03:59.442 --> 00:04:01.350
+is the normal route.
+
+51
+00:04:02.550 --> 00:04:06.750
+Path C is a full path, not a lesser
+fallback.
+
+52
+00:04:07.000 --> 00:04:11.750
+Path A runs a compressed open model in
+your own session.
+
+53
+00:04:12.000 --> 00:04:16.300
+Path B sends a request to a free hosted
+service.
+
+54
+00:04:16.550 --> 00:04:20.898
+Path C gives you outputs that the course
+team generated,
+
+55
+00:04:20.898 --> 00:04:23.150
+with the prompt and the date.
+
+56
+00:04:23.400 --> 00:04:27.587
+The task in each lab is to evaluate an
+output,
+
+57
+00:04:27.587 --> 00:04:31.775
+and that task is identical on all three
+paths.
+
+58
+00:04:32.375 --> 00:04:35.875
+Use whichever is available to you.
+
+59
+00:04:36.125 --> 00:04:39.375
+Next: prompts as part of your method.
