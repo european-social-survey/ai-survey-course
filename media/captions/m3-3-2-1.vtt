@@ -1,0 +1,265 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.350
+Two researchers ask a model for code to
+compare trust between countries.
+
+2
+00:00:06.600 --> 00:00:09.150
+The first writes one line.
+
+3
+00:00:09.400 --> 00:00:15.479
+The second states the file structure, the
+variable name and its missing codes,
+
+4
+00:00:15.479 --> 00:00:20.700
+the weight to use, the estimate wanted,
+and the form of the output.
+
+5
+00:00:20.950 --> 00:00:26.450
+The first receives code that runs and
+answers a different question.
+
+6
+00:00:26.700 --> 00:00:30.675
+The second receives something close to
+usable.
+
+7
+00:00:30.925 --> 00:00:36.625
+The model fills every gap in a request
+with whatever is most typical.
+
+8
+00:00:36.875 --> 00:00:42.726
+Your specification is where your
+methodological knowledge enters the
+
+9
+00:00:42.726 --> 00:00:43.500
+exchange.
+
+10
+00:00:44.100 --> 00:00:48.025
+Look at what each line of the second
+request does.
+
+11
+00:00:48.275 --> 00:00:54.575
+Naming the variable and its missing codes
+prevents the model from averaging
+
+12
+00:00:54.575 --> 00:00:58.775
+seventy-sevens and ninety-nines with real
+answers.
+
+13
+00:00:59.025 --> 00:01:04.150
+Naming the weight prevents the most common
+default of all, no weight.
+
+14
+00:01:04.400 --> 00:01:11.375
+Naming the design variables tells it that
+the sample is not a simple random one.
+
+15
+00:01:11.625 --> 00:01:17.049
+Defining the estimate, a weighted mean
+with a confidence interval,
+
+16
+00:01:17.049 --> 00:01:18.775
+prevents a bare mean.
+
+17
+00:01:19.025 --> 00:01:24.475
+And specifying the output gives you
+something you can check at a glance.
+
+18
+00:01:24.725 --> 00:01:29.250
+None of this is information the model
+could infer.
+
+19
+00:01:29.500 --> 00:01:33.975
+It does not know your file, your survey,
+or your question.
+
+20
+00:01:34.225 --> 00:01:40.324
+Everything you leave out, it fills in with
+what is typical for code it has seen,
+
+21
+00:01:40.324 --> 00:01:45.050
+and typical code is written for data that
+are not survey data.
+
+22
+00:01:45.300 --> 00:01:51.175
+Writing the specification is the part of
+the work that only you can do.
+
+23
+00:01:51.775 --> 00:01:55.575
+The first answer is rarely the last.
+
+24
+00:01:55.825 --> 00:01:58.050
+Work in a loop.
+
+25
+00:01:58.300 --> 00:02:02.800
+Generate the code, run it, and read what
+happens.
+
+26
+00:02:03.050 --> 00:02:08.940
+If it fails, return the code together with
+the exact error message,
+
+27
+00:02:08.940 --> 00:02:11.050
+not a description of it.
+
+28
+00:02:11.300 --> 00:02:18.200
+Error messages are specific: they name the
+line, the object, and what went wrong.
+
+29
+00:02:18.450 --> 00:02:23.825
+That is why debugging is one of the things
+models do best.
+
+30
+00:02:24.075 --> 00:02:27.425
+Then run it again and check again.
+
+31
+00:02:27.675 --> 00:02:30.250
+Keep each step small.
+
+32
+00:02:30.500 --> 00:02:37.474
+A request for a whole analysis at once
+gives you a long block of code in which an
+
+33
+00:02:37.474 --> 00:02:44.275
+error is hard to find; one function at a
+time gives you something you can test.
+
+34
+00:02:44.875 --> 00:02:49.075
+A model is also useful for widening your
+view.
+
+35
+00:02:49.325 --> 00:02:53.544
+Ask it for a second way to compute the
+same estimate,
+
+36
+00:02:53.544 --> 00:02:57.525
+and ask it to list the assumptions of each
+method.
+
+37
+00:02:57.775 --> 00:03:01.089
+You may meet an approach you had not
+considered,
+
+38
+00:03:01.089 --> 00:03:05.300
+or see more clearly what your first choice
+takes for granted.
+
+39
+00:03:05.550 --> 00:03:09.000
+The list of assumptions is output too.
+
+40
+00:03:09.250 --> 00:03:15.008
+Check it against what you know, and
+against the readings of Modules 1 and 2,
+
+41
+00:03:15.008 --> 00:03:16.675
+before you rely on it.
+
+42
+00:03:16.925 --> 00:03:21.157
+The value lies in the questions it prompts
+you to ask,
+
+43
+00:03:21.157 --> 00:03:23.900
+not in the authority of the answer.
+
+44
+00:03:24.500 --> 00:03:26.675
+The roles are clear.
+
+45
+00:03:26.925 --> 00:03:29.300
+The model proposes.
+
+46
+00:03:29.550 --> 00:03:32.975
+You specify, verify, and decide.
+
+47
+00:03:33.225 --> 00:03:38.154
+This works best on tasks you could have
+done yourself, more slowly,
+
+48
+00:03:38.154 --> 00:03:42.200
+because those are the tasks whose result
+you can check.
+
+49
+00:03:42.450 --> 00:03:48.968
+A model that writes code for a method you
+do not understand gives you something you
+
+50
+00:03:48.968 --> 00:03:50.225
+cannot evaluate.
+
+51
+00:03:50.475 --> 00:03:55.025
+Specify, generate, run, verify, and
+repeat.
+
+52
+00:03:55.275 --> 00:03:59.991
+Use the model for tasks whose result you
+are able to check:
+
+53
+00:03:59.991 --> 00:04:03.428
+you learned the methods in Modules 1 and
+2,
+
+54
+00:04:03.428 --> 00:04:07.825
+and that is what makes you a competent
+supervisor here.
+
+55
+00:04:08.425 --> 00:04:14.755
+The next video shows the most
+consequential gap a model fills on its own
+
+56
+00:04:14.755 --> 00:04:16.425
+in survey analysis.
