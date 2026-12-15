@@ -1,0 +1,328 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.722
+Ask a model for code that computes mean
+trust in parliament by country from an ESS
+
+2
+00:00:07.722 --> 00:00:12.525
+file, and this is the kind of code that
+comes back.
+
+3
+00:00:12.775 --> 00:00:14.800
+It runs.
+
+4
+00:00:15.050 --> 00:00:20.625
+The table is neatly formatted and the
+numbers are believable.
+
+5
+00:00:20.875 --> 00:00:25.400
+Read the code and you will not find a
+weight anywhere.
+
+6
+00:00:25.650 --> 00:00:29.100
+This is the expected behaviour.
+
+7
+00:00:29.350 --> 00:00:36.283
+A model writes what is typical, and
+typical analysis code for survey data,
+
+8
+00:00:36.283 --> 00:00:40.125
+in tutorials and forums, ignores weights.
+
+9
+00:00:40.375 --> 00:00:47.506
+So the default output of a language model
+for a survey task is an unweighted
+
+10
+00:00:47.506 --> 00:00:48.350
+analysis.
+
+11
+00:00:48.600 --> 00:00:53.600
+The error is systematic and its direction
+is known.
+
+12
+00:00:54.200 --> 00:00:57.325
+Why is the error so predictable?
+
+13
+00:00:57.575 --> 00:00:59.891
+Recall how the model works:
+
+14
+00:00:59.891 --> 00:01:05.125
+it produces the text that is most probable
+given the request.
+
+15
+00:01:05.375 --> 00:01:07.067
+For "mean by country",
+
+16
+00:01:07.067 --> 00:01:12.990
+the most probable code is the code that
+appears most often in what it learned
+
+17
+00:01:12.990 --> 00:01:13.375
+from.
+
+18
+00:01:13.625 --> 00:01:20.142
+Most analysis code written for tables of
+survey-like data, in tutorials,
+
+19
+00:01:20.142 --> 00:01:23.763
+answers on forums, and course exercises,
+
+20
+00:01:23.763 --> 00:01:29.375
+treats the data as a simple random sample
+and ignores weights.
+
+21
+00:01:29.625 --> 00:01:32.425
+So the model is not careless.
+
+22
+00:01:32.675 --> 00:01:35.850
+It is accurate about what is common.
+
+23
+00:01:36.100 --> 00:01:41.200
+The trouble is that what is common is
+wrong for survey data.
+
+24
+00:01:41.450 --> 00:01:47.600
+And because the cause is the same every
+time, you know in advance where to look.
+
+25
+00:01:48.200 --> 00:01:53.775
+The same mechanism produces the rest of
+the list in your checklist.
+
+26
+00:01:54.025 --> 00:01:56.487
+A dropna() with no comment,
+
+27
+00:01:56.487 --> 00:02:01.775
+which removes cases silently and never
+tells you how many.
+
+28
+00:02:02.025 --> 00:02:08.875
+A regression with default standard errors,
+which treat the sample as simple random.
+
+29
+00:02:09.125 --> 00:02:13.049
+A t-test from a general statistics
+library,
+
+30
+00:02:13.049 --> 00:02:18.525
+the procedure that Module 1 showed to be
+wrong for ESS data.
+
+31
+00:02:18.775 --> 00:02:22.200
+And missing codes treated as values.
+
+32
+00:02:22.450 --> 00:02:26.978
+In many ESS variables, seventy-seven,
+eighty-eight,
+
+33
+00:02:26.978 --> 00:02:31.950
+and ninety-nine mean refusal, don't know,
+and no answer.
+
+34
+00:02:32.200 --> 00:02:36.314
+Averaged with answers on a scale from zero
+to ten,
+
+35
+00:02:36.314 --> 00:02:42.650
+they produce a mean that is plausible in
+some countries and absurd in others.
+
+36
+00:02:42.900 --> 00:02:46.875
+None of these errors stops the code from
+running.
+
+37
+00:02:47.475 --> 00:02:51.600
+How do you catch this before it reaches
+your results?
+
+38
+00:02:51.850 --> 00:02:55.525
+Not by running the code on the real file.
+
+39
+00:02:55.775 --> 00:03:00.525
+The output there will be plausible
+whatever the code does.
+
+40
+00:03:00.775 --> 00:03:05.350
+Build a test case small enough to compute
+by hand.
+
+41
+00:03:05.600 --> 00:03:08.650
+Five rows, two countries.
+
+42
+00:03:08.900 --> 00:03:12.185
+In country A, the weights are unequal,
+
+43
+00:03:12.185 --> 00:03:18.928
+so the weighted mean differs from the
+plain one: two plus four plus twice six,
+
+44
+00:03:18.928 --> 00:03:22.300
+divided by four, gives four and a half.
+
+45
+00:03:22.550 --> 00:03:30.450
+In country B, one value is eighty-eight, a
+missing code, so the right answer is five.
+
+46
+00:03:30.700 --> 00:03:35.250
+Now run the generated code on these five
+rows.
+
+47
+00:03:35.500 --> 00:03:40.250
+Country A comes out at four: the weights
+were ignored.
+
+48
+00:03:40.500 --> 00:03:47.450
+Country B comes out at forty-six and a
+half: the missing code was averaged in.
+
+49
+00:03:47.700 --> 00:03:54.347
+The test works because it was built to
+separate the right answer from the typical
+
+50
+00:03:54.347 --> 00:03:55.250
+wrong ones.
+
+51
+00:03:55.500 --> 00:03:59.750
+Each wrong number tells you which error
+produced it.
+
+52
+00:04:00.350 --> 00:04:05.025
+Now correct it, in the prompt, in the
+code, or both.
+
+53
+00:04:05.275 --> 00:04:09.544
+Say which weight to use, which codes are
+missing,
+
+54
+00:04:09.544 --> 00:04:14.250
+and that the number of removed cases must
+be reported.
+
+55
+00:04:14.500 --> 00:04:17.550
+Then run the same test again.
+
+56
+00:04:17.800 --> 00:04:22.071
+Country A is four and a half, country B is
+five,
+
+57
+00:04:22.071 --> 00:04:27.500
+and the function tells you that one case
+of five was removed.
+
+58
+00:04:27.750 --> 00:04:32.100
+Only now is it worth running on the real
+data.
+
+59
+00:04:32.350 --> 00:04:35.500
+Note what the test does not cover.
+
+60
+00:04:35.750 --> 00:04:39.525
+This function computes point estimates.
+
+61
+00:04:39.775 --> 00:04:43.001
+It says nothing about standard errors,
+
+62
+00:04:43.001 --> 00:04:47.500
+which need the design variables and a
+different tool.
+
+63
+00:04:47.750 --> 00:04:54.653
+And a run without an error message
+establishes that the syntax is valid,
+
+64
+00:04:54.653 --> 00:04:55.900
+nothing more.
+
+65
+00:04:57.100 --> 00:05:02.600
+Plausible code and correct code look the
+same until you test them.
+
+66
+00:05:02.850 --> 00:05:06.502
+Before any generated function touches real
+data,
+
+67
+00:05:06.502 --> 00:05:11.524
+run it on a few rows where you have worked
+out the answer by hand,
+
+68
+00:05:11.524 --> 00:05:15.025
+with weights that make the difference
+visible.
+
+69
+00:05:15.625 --> 00:05:19.675
+You practised this in Module 1 on your own
+code.
+
+70
+00:05:19.925 --> 00:05:26.725
+The final video of this lesson turns to
+the model as a writer of interpretations.
