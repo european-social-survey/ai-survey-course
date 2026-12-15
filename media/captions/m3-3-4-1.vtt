@@ -1,0 +1,286 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.225
+You type a question: does institutional
+trust differ between four countries?
+
+2
+00:00:06.475 --> 00:00:12.175
+Two minutes later you have a short report
+with a table and a conclusion.
+
+3
+00:00:12.425 --> 00:00:18.704
+In between, the system decided which
+variables measure institutional trust,
+
+4
+00:00:18.704 --> 00:00:25.150
+wrote code, ran it, read the results,
+wrote more code, and composed the text.
+
+5
+00:00:25.400 --> 00:00:28.125
+None of those steps was yours.
+
+6
+00:00:28.375 --> 00:00:33.675
+This is what distinguishes an agent from a
+single call to a model:
+
+7
+00:00:33.675 --> 00:00:40.100
+the model sits in a loop, with tools it
+can use, and it decides what to do next.
+
+8
+00:00:40.700 --> 00:00:47.100
+Analytical decisions are being taken where
+you cannot see them unless you look.
+
+9
+00:00:47.500 --> 00:00:50.600
+Start with a single call to a model.
+
+10
+00:00:50.850 --> 00:00:54.000
+Text goes in, text comes out.
+
+11
+00:00:54.250 --> 00:00:58.625
+On its own, the model cannot open your
+data file.
+
+12
+00:00:58.875 --> 00:01:01.700
+It cannot run a calculation.
+
+13
+00:01:01.950 --> 00:01:05.400
+It cannot check whether what it wrote is
+true.
+
+14
+00:01:05.650 --> 00:01:12.181
+Ask it for the mean trust in parliament in
+some country, and it will return a number,
+
+15
+00:01:12.181 --> 00:01:17.175
+because a number is the probable
+continuation of such a question.
+
+16
+00:01:17.425 --> 00:01:21.275
+That number was not computed from
+anything.
+
+17
+00:01:21.875 --> 00:01:27.884
+Everything you have done in this module so
+far kept that limitation in view:
+
+18
+00:01:27.884 --> 00:01:31.125
+you ran the code, you checked the output.
+
+19
+00:01:31.375 --> 00:01:34.700
+An agent changes who does those steps.
+
+20
+00:01:35.100 --> 00:01:39.825
+An agent places the model in a loop and
+gives it tools.
+
+21
+00:01:40.075 --> 00:01:46.011
+A tool is a piece of ordinary code with a
+name and a short description:
+
+22
+00:01:46.011 --> 00:01:52.700
+describe a variable, compute a mean by
+country, compute a design-based interval.
+
+23
+00:01:52.950 --> 00:01:55.975
+The model reads the descriptions.
+
+24
+00:01:56.225 --> 00:02:01.600
+At each step it writes which tool it wants
+to use and with what arguments.
+
+25
+00:02:01.850 --> 00:02:07.281
+The program around the model then runs
+that tool, outside the model,
+
+26
+00:02:07.281 --> 00:02:11.275
+and puts the result back into the model's
+context.
+
+27
+00:02:11.525 --> 00:02:16.245
+The model reads the result and chooses
+again: another tool,
+
+28
+00:02:16.245 --> 00:02:19.525
+or the same one with different arguments.
+
+29
+00:02:19.775 --> 00:02:25.599
+The loop ends when the model writes that
+it has finished and gives a final answer,
+
+30
+00:02:25.599 --> 00:02:29.150
+or when a limit on the number of steps is
+reached.
+
+31
+00:02:29.400 --> 00:02:32.825
+The model still only produces text.
+
+32
+00:02:33.075 --> 00:02:37.825
+What has changed is that some of its text
+is now executed.
+
+33
+00:02:38.425 --> 00:02:44.175
+Most agents follow a simple pattern, often
+called reason and act.
+
+34
+00:02:44.425 --> 00:02:49.825
+At each step the model writes a thought:
+what it intends to do and why.
+
+35
+00:02:50.075 --> 00:02:53.025
+Then an action: the tool call.
+
+36
+00:02:53.275 --> 00:02:58.475
+Then the program adds an observation: what
+the tool returned.
+
+37
+00:02:58.725 --> 00:03:02.475
+Thought, action, observation, repeated.
+
+38
+00:03:02.725 --> 00:03:06.200
+The record of these steps is called the
+trace.
+
+39
+00:03:06.450 --> 00:03:09.225
+Look at the first two steps here.
+
+40
+00:03:09.475 --> 00:03:10.535
+In step one,
+
+41
+00:03:10.535 --> 00:03:17.425
+the agent decides that trust in parliament
+will stand for institutional trust.
+
+42
+00:03:17.675 --> 00:03:22.725
+That is a methodological decision, taken
+in one line.
+
+43
+00:03:23.325 --> 00:03:28.375
+In step two, the tool reports that its
+means are unweighted.
+
+44
+00:03:28.625 --> 00:03:34.200
+Whether the agent reacts to that is
+something only the trace can show.
+
+45
+00:03:34.600 --> 00:03:38.300
+Where does the agent keep track of what it
+has done?
+
+46
+00:03:38.550 --> 00:03:40.750
+In the context.
+
+47
+00:03:41.000 --> 00:03:42.721
+Each thought, action,
+
+48
+00:03:42.721 --> 00:03:48.375
+and observation is added to the text the
+model sees at the next step.
+
+49
+00:03:48.625 --> 00:03:52.400
+The trace so far is its working memory.
+
+50
+00:03:52.650 --> 00:03:56.275
+When the run ends, that memory is gone.
+
+51
+00:03:56.525 --> 00:04:03.050
+A new run starts from nothing, unless the
+program stores something and puts it back.
+
+52
+00:04:03.300 --> 00:04:09.250
+So if you want a record, and you do, the
+trace has to be saved as a file.
+
+53
+00:04:10.450 --> 00:04:16.148
+For a researcher, this changes where
+decisions about method are taken:
+
+54
+00:04:16.148 --> 00:04:17.450
+inside the loop.
+
+55
+00:04:17.700 --> 00:04:20.575
+The trace is where you find them.
+
+56
+00:04:20.825 --> 00:04:25.275
+An agent is a model, a set of tools, and a
+loop.
+
+57
+00:04:25.525 --> 00:04:31.761
+Every step it takes is recorded in a
+trace: what it intended, what it ran,
+
+58
+00:04:31.761 --> 00:04:33.025
+what came back.
+
+59
+00:04:33.275 --> 00:04:37.575
+The final report tells you what the agent
+concluded.
+
+60
+00:04:37.825 --> 00:04:41.950
+The trace tells you whether the conclusion
+was earned.
+
+61
+00:04:42.200 --> 00:04:46.725
+Next: what you need to run such a system
+at no cost.
