@@ -1,0 +1,242 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.850
+Ask people what the most important problem
+facing their country is, and offer a list.
+
+2
+00:00:07.100 --> 00:00:09.550
+They will choose from the list.
+
+3
+00:00:09.800 --> 00:00:11.688
+Leave a blank line instead,
+
+4
+00:00:11.688 --> 00:00:16.025
+and some of them will write things that
+were not on your list.
+
+5
+00:00:16.275 --> 00:00:20.300
+That is the value of an open-ended
+question.
+
+6
+00:00:20.550 --> 00:00:27.542
+Its price is coding: someone has to read
+every answer and assign it to a category,
+
+7
+00:00:27.542 --> 00:00:28.650
+consistently.
+
+8
+00:00:28.900 --> 00:00:33.250
+Language models can now do that reading in
+minutes.
+
+9
+00:00:33.500 --> 00:00:37.857
+Whether they do it well enough is
+something you have to show,
+
+10
+00:00:37.857 --> 00:00:42.000
+with the same evidence you would require
+of a human coder.
+
+11
+00:00:42.600 --> 00:00:46.600
+Open answers give three things a list
+cannot.
+
+12
+00:00:46.850 --> 00:00:50.125
+They are in the respondents' own terms.
+
+13
+00:00:50.375 --> 00:00:55.250
+"Prices" and "the economic situation" may
+be coded together,
+
+14
+00:00:55.250 --> 00:01:00.450
+but the words people choose tell you how
+they frame the problem.
+
+15
+00:01:00.700 --> 00:01:05.325
+They reveal issues the researcher did not
+anticipate.
+
+16
+00:01:05.575 --> 00:01:10.018
+A list reflects what the questionnaire
+designer thought of,
+
+17
+00:01:10.018 --> 00:01:11.675
+at the time of design.
+
+18
+00:01:11.925 --> 00:01:18.579
+An open question lets a new concern show
+up before anyone has written it into a
+
+19
+00:01:18.579 --> 00:01:19.000
+list.
+
+20
+00:01:19.250 --> 00:01:22.550
+And they are a check on closed questions.
+
+21
+00:01:22.800 --> 00:01:28.122
+If many respondents who chose "the
+economy" from a list write about
+
+22
+00:01:28.122 --> 00:01:34.875
+corruption when asked openly, the list may
+be forcing a distinction they do not make.
+
+23
+00:01:35.475 --> 00:01:38.075
+The cost is in the coding.
+
+24
+00:01:38.325 --> 00:01:42.059
+First, a coding frame has to be developed:
+
+25
+00:01:42.059 --> 00:01:47.305
+categories with definitions and rules for
+borderline cases,
+
+26
+00:01:47.305 --> 00:01:51.750
+usually revised after reading a sample of
+answers.
+
+27
+00:01:52.000 --> 00:01:55.125
+Then coders are trained to apply it.
+
+28
+00:01:55.375 --> 00:01:59.654
+Then two coders code the same subsample
+independently,
+
+29
+00:01:59.654 --> 00:02:02.190
+and their agreement is measured,
+
+30
+00:02:02.190 --> 00:02:08.450
+because a coding that two careful people
+cannot reproduce is not a measurement.
+
+31
+00:02:09.050 --> 00:02:12.325
+Only then is the full set coded.
+
+32
+00:02:12.575 --> 00:02:16.825
+For a few thousand answers, that is weeks
+of work.
+
+33
+00:02:17.075 --> 00:02:23.631
+It is why many surveys ask few open
+questions, and why many open answers,
+
+34
+00:02:23.631 --> 00:02:26.775
+once collected, are never analysed.
+
+35
+00:02:27.175 --> 00:02:30.650
+That is why automation is attractive.
+
+36
+00:02:30.900 --> 00:02:34.937
+A model can read thousands of answers in
+minutes,
+
+37
+00:02:34.937 --> 00:02:38.975
+and it does not get tired at answer two
+thousand.
+
+38
+00:02:39.225 --> 00:02:42.675
+But speed is not the property that
+matters.
+
+39
+00:02:42.925 --> 00:02:49.100
+What matters is whether the model applies
+your coding frame as a trained human
+
+40
+00:02:49.100 --> 00:02:49.575
+would.
+
+41
+00:02:50.175 --> 00:02:55.655
+That is an empirical question about your
+material, your categories,
+
+42
+00:02:55.655 --> 00:02:57.209
+and your languages,
+
+43
+00:02:57.209 --> 00:03:03.671
+and it can be answered only by comparing
+its codes with hand coding of the same
+
+44
+00:03:03.671 --> 00:03:04.325
+answers.
+
+45
+00:03:04.575 --> 00:03:10.200
+How recent or how large the model is does
+not answer that question.
+
+46
+00:03:11.200 --> 00:03:14.575
+The standard for this lesson is simple.
+
+47
+00:03:14.825 --> 00:03:20.250
+An automated coder is a coder, and coders
+are validated.
+
+48
+00:03:20.850 --> 00:03:26.150
+Treat an automated coder as you would a
+new research assistant.
+
+49
+00:03:26.400 --> 00:03:32.653
+Give it the coding frame, have it code a
+sample that has also been coded by hand,
+
+50
+00:03:32.653 --> 00:03:36.050
+and measure agreement before you rely on
+it.
+
+51
+00:03:36.300 --> 00:03:42.528
+We begin with the classical text-analysis
+tools and what each assumes about
+
+52
+00:03:42.528 --> 00:03:43.275
+language.
