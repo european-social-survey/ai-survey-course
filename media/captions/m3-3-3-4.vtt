@@ -1,0 +1,309 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.660
+You code open-ended answers from two
+countries with the same model and the same
+
+2
+00:00:06.660 --> 00:00:07.250
+prompt.
+
+3
+00:00:07.500 --> 00:00:13.930
+The economy is named as the main problem
+by thirty per cent in one country and
+
+4
+00:00:13.930 --> 00:00:16.650
+twenty-two per cent in the other.
+
+5
+00:00:16.900 --> 00:00:19.094
+Before you interpret that gap,
+
+6
+00:00:19.094 --> 00:00:23.189
+consider that the answers were written in
+two languages,
+
+7
+00:00:23.189 --> 00:00:27.650
+and that the model handles one of them
+better than the other.
+
+8
+00:00:27.900 --> 00:00:32.351
+If it misses more economic answers in the
+second language,
+
+9
+00:00:32.351 --> 00:00:34.500
+you have measured the model.
+
+10
+00:00:34.750 --> 00:00:36.859
+In a multilingual survey,
+
+11
+00:00:36.859 --> 00:00:42.850
+an automated coder can create a difference
+between countries by itself.
+
+12
+00:00:43.450 --> 00:00:47.475
+Why would a model handle two languages
+differently?
+
+13
+00:00:47.725 --> 00:00:52.268
+Language models and embedding models learn
+from text,
+
+14
+00:00:52.268 --> 00:00:57.925
+and the text available for training is
+very unequally distributed.
+
+15
+00:00:58.175 --> 00:01:01.825
+A few large languages supply most of it.
+
+16
+00:01:02.075 --> 00:01:07.832
+Many European languages, including some
+with millions of speakers,
+
+17
+00:01:07.832 --> 00:01:09.925
+supply a small fraction.
+
+18
+00:01:10.175 --> 00:01:13.000
+Performance follows, roughly.
+
+19
+00:01:13.250 --> 00:01:14.613
+On the same task,
+
+20
+00:01:14.613 --> 00:01:20.787
+models are measurably less accurate in
+languages with less training material,
+
+21
+00:01:20.787 --> 00:01:26.400
+and the gap differs from language to
+language and from model to model.
+
+22
+00:01:26.650 --> 00:01:33.525
+A model that codes well in one language is
+not thereby shown to code well in another.
+
+23
+00:01:34.125 --> 00:01:37.250
+Now follow that through a comparison.
+
+24
+00:01:37.500 --> 00:01:43.860
+Suppose the true share of economic answers
+is the same in both countries,
+
+25
+00:01:43.860 --> 00:01:46.125
+about thirty-one per cent.
+
+26
+00:01:46.375 --> 00:01:51.080
+In language X the model recognises nearly
+all of them,
+
+27
+00:01:51.080 --> 00:01:55.175
+and thirty per cent come out coded as
+economic.
+
+28
+00:01:55.425 --> 00:02:00.688
+In language Y it misses more than a
+quarter of them and codes them as
+
+29
+00:02:00.688 --> 00:02:04.425
+something else, and twenty-two per cent
+come out.
+
+30
+00:02:04.675 --> 00:02:10.700
+The coded shares come out different, and
+the difference was created by the coder.
+
+31
+00:02:10.950 --> 00:02:14.075
+This is worse than ordinary noise.
+
+32
+00:02:14.325 --> 00:02:17.045
+Random error blurs a comparison;
+
+33
+00:02:17.045 --> 00:02:22.570
+this error lines up exactly with the
+comparison you want to make,
+
+34
+00:02:22.570 --> 00:02:25.800
+because language and country coincide.
+
+35
+00:02:26.400 --> 00:02:31.051
+It is the measurement problem of Lesson
+2.2 in a new form:
+
+36
+00:02:31.051 --> 00:02:33.216
+before comparing countries,
+
+37
+00:02:33.216 --> 00:02:38.750
+you have to show that the instrument
+measures the same thing in each.
+
+38
+00:02:39.150 --> 00:02:45.225
+The remedy is validation, and it works as
+it does for human coders.
+
+39
+00:02:45.475 --> 00:02:49.125
+Draw a random subsample of the answers.
+
+40
+00:02:49.375 --> 00:02:54.569
+Have it coded by hand, ideally by two
+people working independently,
+
+41
+00:02:54.569 --> 00:02:59.375
+so that their agreement with each other
+gives you a benchmark.
+
+42
+00:02:59.625 --> 00:03:03.800
+Then compare the model's codes with the
+human codes.
+
+43
+00:03:04.050 --> 00:03:07.625
+Do not use simple percentage agreement.
+
+44
+00:03:08.225 --> 00:03:12.659
+If seventy per cent of answers are about
+the economy,
+
+45
+00:03:12.659 --> 00:03:19.100
+a coder that labels everything "economy"
+agrees seventy per cent of the time.
+
+46
+00:03:19.350 --> 00:03:25.485
+Cohen's kappa and Krippendorff's alpha
+correct for the agreement expected by
+
+47
+00:03:25.485 --> 00:03:26.050
+chance.
+
+48
+00:03:26.300 --> 00:03:32.875
+Both are one for perfect agreement and
+zero for agreement no better than chance.
+
+49
+00:03:33.125 --> 00:03:39.350
+The course uses alpha, which handles more
+than two coders and missing codes.
+
+50
+00:03:39.600 --> 00:03:43.210
+By a common convention in content
+analysis,
+
+51
+00:03:43.210 --> 00:03:48.498
+alpha of about point eight is adequate for
+drawing conclusions,
+
+52
+00:03:48.498 --> 00:03:55.130
+and values between about point six seven
+and point eight support only tentative
+
+53
+00:03:55.130 --> 00:03:55.550
+ones.
+
+54
+00:03:55.950 --> 00:04:00.725
+In multilingual data, one coefficient is
+not enough.
+
+55
+00:04:00.975 --> 00:04:05.050
+Compute agreement separately for each
+language.
+
+56
+00:04:05.300 --> 00:04:11.706
+An overall alpha of point seven six can
+hide point eight four in one language and
+
+57
+00:04:11.706 --> 00:04:18.350
+point six one in the other, and it is the
+difference that threatens your comparison.
+
+58
+00:04:18.600 --> 00:04:24.775
+Then look at the confusion table: which
+human codes became which model codes.
+
+59
+00:04:25.025 --> 00:04:29.175
+That tells you where to revise the prompt
+or the frame.
+
+60
+00:04:29.425 --> 00:04:31.903
+Code a random subsample by hand,
+
+61
+00:04:31.903 --> 00:04:36.705
+measure agreement with a coefficient that
+corrects for chance,
+
+62
+00:04:36.705 --> 00:04:39.725
+and do it separately for each language.
+
+63
+00:04:39.975 --> 00:04:46.650
+Without a hand-coded subsample you do not
+know what the automated codes are worth.
+
+64
+00:04:47.250 --> 00:04:53.250
+With one, you can say how far they can be
+trusted and for which categories.
+
+65
+00:04:53.500 --> 00:04:59.493
+The reading that follows explains the
+coefficients and how to design the
+
+66
+00:04:59.493 --> 00:05:00.325
+subsample.
