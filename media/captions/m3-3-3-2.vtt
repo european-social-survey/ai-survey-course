@@ -1,0 +1,306 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.625
+Two respondents write: taxes are too high,
+and, the tax burden is excessive.
+
+2
+00:00:06.875 --> 00:00:12.375
+A method that counts words sees almost no
+overlap between them.
+
+3
+00:00:12.975 --> 00:00:20.512
+Classical text analysis represents each
+answer by its words and finds answers that
+
+4
+00:00:20.512 --> 00:00:22.075
+share vocabulary.
+
+5
+00:00:22.325 --> 00:00:25.150
+That works on long documents.
+
+6
+00:00:25.400 --> 00:00:30.401
+Open-ended survey answers are usually a
+handful of words,
+
+7
+00:00:30.401 --> 00:00:34.350
+and the same concern is phrased in many
+ways.
+
+8
+00:00:34.600 --> 00:00:40.133
+This video goes through the classical
+tools so that you know what each one
+
+9
+00:00:40.133 --> 00:00:42.900
+assumes and where each stops working.
+
+10
+00:00:43.300 --> 00:00:50.325
+The first step is to cut each answer into
+words, called tokens, and count them.
+
+11
+00:00:50.575 --> 00:00:55.469
+The result is a document-term matrix: one
+row per answer,
+
+12
+00:00:55.469 --> 00:00:59.247
+one column per word in the whole
+collection,
+
+13
+00:00:59.247 --> 00:01:05.000
+and in each cell the number of times the
+word occurs in the answer.
+
+14
+00:01:05.250 --> 00:01:07.825
+Most cells are zero.
+
+15
+00:01:08.075 --> 00:01:11.350
+Notice what has been thrown away.
+
+16
+00:01:11.600 --> 00:01:16.775
+Shuffle the words of an answer and its row
+does not change.
+
+17
+00:01:17.025 --> 00:01:21.275
+Order, and with it most of grammar, is
+gone.
+
+18
+00:01:21.525 --> 00:01:27.253
+Notice also that "corruption" and
+"corrupt" are different columns,
+
+19
+00:01:27.253 --> 00:01:33.675
+and "tax" and "taxes" too, unless you
+reduce words to a common stem first.
+
+20
+00:01:33.925 --> 00:01:41.200
+To this representation, two answers are
+similar only if they use the same words.
+
+21
+00:01:41.800 --> 00:01:46.750
+Raw counts give the same weight to "too"
+and to "corruption".
+
+22
+00:01:47.000 --> 00:01:55.275
+TF-IDF, term frequency times inverse
+document frequency, corrects this.
+
+23
+00:01:55.525 --> 00:02:02.206
+A word gets a high weight in an answer if
+it occurs there and is rare across the
+
+24
+00:02:02.206 --> 00:02:03.125
+collection.
+
+25
+00:02:03.375 --> 00:02:09.800
+Words that occur in many answers, such as
+"are" or "the", get lower weights.
+
+26
+00:02:10.050 --> 00:02:17.150
+That helps a method focus on the words
+that distinguish one answer from another.
+
+27
+00:02:17.400 --> 00:02:21.933
+It does not help with the problem we
+started from:
+
+28
+00:02:21.933 --> 00:02:26.375
+"taxes" and "burden" are still unrelated
+columns.
+
+29
+00:02:26.975 --> 00:02:30.150
+Topic models go one step further.
+
+30
+00:02:30.400 --> 00:02:34.750
+They look for groups of words that tend to
+occur together.
+
+31
+00:02:35.000 --> 00:02:39.724
+The best known, latent Dirichlet
+allocation, or LDA,
+
+32
+00:02:39.724 --> 00:02:46.991
+describes each topic as a distribution
+over words and each document as a mixture
+
+33
+00:02:46.991 --> 00:02:47.900
+of topics.
+
+34
+00:02:48.150 --> 00:02:52.869
+A long document might be sixty per cent
+about the economy,
+
+35
+00:02:52.869 --> 00:02:57.750
+thirty per cent about governance, ten per
+cent about health.
+
+36
+00:02:58.000 --> 00:03:03.525
+The model learns the topics from which
+words co-occur within documents.
+
+37
+00:03:03.775 --> 00:03:08.200
+That is exactly what short answers do not
+provide.
+
+38
+00:03:08.450 --> 00:03:14.500
+An answer of three words contains almost
+no co-occurrence information.
+
+39
+00:03:14.750 --> 00:03:18.854
+Its topic mixture is estimated from very
+little,
+
+40
+00:03:18.854 --> 00:03:22.275
+and it changes from one run to the next.
+
+41
+00:03:22.525 --> 00:03:26.323
+LDA was designed for articles and books,
+
+42
+00:03:26.323 --> 00:03:31.450
+and on most open-ended survey answers it
+works poorly.
+
+43
+00:03:32.050 --> 00:03:37.350
+A newer approach, BERTopic, is better
+suited to short texts.
+
+44
+00:03:37.600 --> 00:03:41.770
+It begins by turning each answer into an
+embedding,
+
+45
+00:03:41.770 --> 00:03:45.450
+a set of numbers that represents its
+meaning.
+
+46
+00:03:45.700 --> 00:03:48.450
+The next video explains how.
+
+47
+00:03:48.700 --> 00:03:52.783
+Answers with similar meaning get similar
+numbers,
+
+48
+00:03:52.783 --> 00:03:59.200
+so the two tax answers end up close
+together even though they share almost no
+
+49
+00:03:59.200 --> 00:03:59.700
+words.
+
+50
+00:03:59.950 --> 00:04:05.071
+The embeddings are reduced to a few
+dimensions and clustered,
+
+51
+00:04:05.071 --> 00:04:09.101
+much as you clustered respondents in
+Lesson 2.3,
+
+52
+00:04:09.101 --> 00:04:14.475
+and each cluster is described by the words
+that characterise it.
+
+53
+00:04:14.725 --> 00:04:19.925
+Some answers fit no cluster and are set
+aside as outliers.
+
+54
+00:04:20.175 --> 00:04:23.975
+What you learned about clustering applies
+here too.
+
+55
+00:04:24.225 --> 00:04:29.300
+The number of topics and their content
+depend on the settings and on the
+
+56
+00:04:29.300 --> 00:04:34.375
+embedding model, and a different choice
+gives a different set of topics.
+
+57
+00:04:35.575 --> 00:04:39.375
+All these methods find groupings in the
+text.
+
+58
+00:04:39.625 --> 00:04:42.975
+None of them applies your coding frame.
+
+59
+00:04:43.575 --> 00:04:46.825
+Topic models discover groupings.
+
+60
+00:04:47.075 --> 00:04:52.950
+That is useful for exploring answers and
+for developing a coding frame.
+
+61
+00:04:53.200 --> 00:04:58.972
+It is a different task from assigning
+answers to categories that you have
+
+62
+00:04:58.972 --> 00:05:00.475
+defined in advance.
+
+63
+00:05:00.725 --> 00:05:06.792
+For that task we need a representation of
+meaning and a way of stating the
+
+64
+00:05:06.792 --> 00:05:10.400
+categories, which the next video
+introduces.
