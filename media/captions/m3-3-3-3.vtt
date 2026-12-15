@@ -1,0 +1,319 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.750
+Take the two answers about taxes again.
+
+2
+00:00:04.000 --> 00:00:10.973
+A sentence-embedding model turns each into
+a list of numbers, a position in a space,
+
+3
+00:00:10.973 --> 00:00:16.700
+in such a way that texts with similar
+meaning end up near each other.
+
+4
+00:00:16.950 --> 00:00:22.600
+The two answers share almost no words, and
+they land side by side.
+
+5
+00:00:22.850 --> 00:00:27.850
+With that representation you can group
+answers by meaning.
+
+6
+00:00:28.100 --> 00:00:32.185
+And with a language model you can go a
+step further:
+
+7
+00:00:32.185 --> 00:00:38.233
+put your coding frame into the prompt and
+ask for a category for each answer,
+
+8
+00:00:38.233 --> 00:00:40.275
+with no training examples.
+
+9
+00:00:40.525 --> 00:00:43.750
+That is zero-shot classification.
+
+10
+00:00:44.350 --> 00:00:51.090
+An embedding model is trained so that
+texts used in similar ways get similar
+
+11
+00:00:51.090 --> 00:00:51.800
+vectors.
+
+12
+00:00:52.050 --> 00:00:56.725
+The result is a map in which distance
+reflects meaning.
+
+13
+00:00:56.975 --> 00:01:02.566
+"Prices are too high" and "my salary
+doesn't cover the rent" are close,
+
+14
+00:01:02.566 --> 00:01:04.850
+although they share no words.
+
+15
+00:01:05.100 --> 00:01:10.460
+"Prices are too high" and "waiting lists
+are too long" are far apart,
+
+16
+00:01:10.460 --> 00:01:12.325
+although they share two.
+
+17
+00:01:12.575 --> 00:01:17.100
+The real space has hundreds of dimensions,
+not two.
+
+18
+00:01:17.350 --> 00:01:20.175
+What we draw is a projection.
+
+19
+00:01:20.425 --> 00:01:27.340
+The representation no longer depends on
+the respondent choosing the same words as
+
+20
+00:01:27.340 --> 00:01:28.450
+someone else.
+
+21
+00:01:28.700 --> 00:01:32.900
+That is the problem that word counts could
+not solve.
+
+22
+00:01:33.500 --> 00:01:38.875
+The first use of embeddings is
+semi-automatic thematic coding.
+
+23
+00:01:39.125 --> 00:01:41.925
+Cluster the embedded answers.
+
+24
+00:01:42.175 --> 00:01:45.450
+Then read a sample from each cluster.
+
+25
+00:01:45.700 --> 00:01:51.220
+Name the clusters that make sense, merge
+those that are the same theme,
+
+26
+00:01:51.220 --> 00:01:53.475
+and split those that mix two.
+
+27
+00:01:53.725 --> 00:02:00.719
+Answers that sit between clusters show you
+where your categories will need boundary
+
+28
+00:02:00.719 --> 00:02:01.225
+rules.
+
+29
+00:02:01.475 --> 00:02:04.175
+The method does the sorting.
+
+30
+00:02:04.425 --> 00:02:09.636
+You keep control of the coding frame: the
+categories, their names,
+
+31
+00:02:09.636 --> 00:02:15.400
+and their definitions are your decisions,
+made after reading the answers.
+
+32
+00:02:16.000 --> 00:02:20.575
+This is a fast way to develop a frame for
+a new question.
+
+33
+00:02:20.975 --> 00:02:23.875
+The second use goes further.
+
+34
+00:02:24.125 --> 00:02:26.675
+Instead of discovering groups,
+
+35
+00:02:26.675 --> 00:02:32.200
+you state your categories and ask a
+language model to apply them.
+
+36
+00:02:32.450 --> 00:02:35.587
+The coding frame goes into the prompt,
+
+37
+00:02:35.587 --> 00:02:39.550
+written as you would write it for a human
+coder.
+
+38
+00:02:39.800 --> 00:02:43.275
+Each category gets a definition.
+
+39
+00:02:43.525 --> 00:02:48.910
+Where two categories meet, a rule says
+which one wins: here,
+
+40
+00:02:48.910 --> 00:02:55.372
+complaints about prices count as the
+economy even when the government is
+
+41
+00:02:55.372 --> 00:02:56.000
+blamed.
+
+42
+00:02:56.250 --> 00:03:04.100
+The model reads one answer and returns one
+code, in a fixed format: just the number.
+
+43
+00:03:04.350 --> 00:03:10.775
+No training examples are given, which is
+why this is called zero-shot.
+
+44
+00:03:11.025 --> 00:03:15.350
+On the four answers shown, the codes look
+right.
+
+45
+00:03:15.600 --> 00:03:17.966
+Four answers prove nothing,
+
+46
+00:03:17.966 --> 00:03:24.625
+but every code can now be compared with a
+human decision on the same answer.
+
+47
+00:03:25.225 --> 00:03:28.325
+Four decisions shape the result.
+
+48
+00:03:28.575 --> 00:03:33.375
+First, give answers that fit no category
+somewhere to go.
+
+49
+00:03:33.625 --> 00:03:39.000
+A model returns a category for every
+answer it is given.
+
+50
+00:03:39.250 --> 00:03:44.500
+Without a defined residual category,
+"don't know", "everything",
+
+51
+00:03:44.500 --> 00:03:50.405
+and off-topic answers are forced into one
+of the substantive categories,
+
+52
+00:03:50.405 --> 00:03:51.800
+and inflate them.
+
+53
+00:03:52.400 --> 00:03:57.697
+Second, decide what happens when an answer
+names several problems:
+
+54
+00:03:57.697 --> 00:04:01.950
+code the first one mentioned, or allow
+several codes.
+
+55
+00:04:02.200 --> 00:04:07.950
+Either can be defended; the choice is
+stated in the prompt and reported.
+
+56
+00:04:08.200 --> 00:04:11.100
+Third, set the temperature to zero,
+
+57
+00:04:11.100 --> 00:04:15.575
+so that the same answer always receives
+the same code.
+
+58
+00:04:15.825 --> 00:04:20.925
+And fourth, send one answer per request,
+or small batches.
+
+59
+00:04:21.175 --> 00:04:26.038
+In a long list, the model's attention to
+each answer weakens,
+
+60
+00:04:26.038 --> 00:04:30.025
+and answers start to influence each
+other's codes.
+
+61
+00:04:31.025 --> 00:04:34.775
+The coding frame in the prompt is your
+instrument.
+
+62
+00:04:35.025 --> 00:04:39.975
+It is versioned, reported, and validated,
+like any other.
+
+63
+00:04:40.575 --> 00:04:47.206
+Write the coding frame into the prompt as
+you would write instructions for a human
+
+64
+00:04:47.206 --> 00:04:52.543
+coder: a definition for each category,
+rules for borderline cases,
+
+65
+00:04:52.543 --> 00:04:56.425
+and a category for answers that cannot be
+coded.
+
+66
+00:04:56.675 --> 00:05:01.125
+Then treat the prompt as an instrument and
+validate it.
+
+67
+00:05:01.375 --> 00:05:06.127
+The last video explains why validation is
+not optional,
+
+68
+00:05:06.127 --> 00:05:10.275
+and why multilingual data make it more
+pressing.
