@@ -1,0 +1,330 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.425
+Consider two tasks.
+
+2
+00:00:02.675 --> 00:00:03.216
+First:
+
+3
+00:00:03.216 --> 00:00:10.075
+produce a table of missing-value rates for
+forty variables in six countries.
+
+4
+00:00:10.325 --> 00:00:16.300
+Second: decide whether an index is
+comparable across those six countries.
+
+5
+00:00:16.550 --> 00:00:19.225
+An agent can attempt both.
+
+6
+00:00:19.475 --> 00:00:23.268
+The first is tedious to do and quick to
+check:
+
+7
+00:00:23.268 --> 00:00:27.225
+you can recompute three cells and scan the
+rest.
+
+8
+00:00:27.475 --> 00:00:31.165
+The second requires judgement at every
+step,
+
+9
+00:00:31.165 --> 00:00:36.700
+and checking the agent's answer means
+doing the analysis yourself.
+
+10
+00:00:36.950 --> 00:00:43.348
+What separates them is the cost of
+verification relative to the cost of the
+
+11
+00:00:43.348 --> 00:00:43.775
+work.
+
+12
+00:00:44.375 --> 00:00:48.450
+Some tasks in survey research fit an agent
+well.
+
+13
+00:00:48.700 --> 00:00:55.644
+A first exploratory pass over a new file:
+which variables exist, their ranges,
+
+14
+00:00:55.644 --> 00:00:57.425
+their missing codes.
+
+15
+00:00:57.675 --> 00:01:02.709
+A data-quality audit: values outside the
+documented range,
+
+16
+00:01:02.709 --> 00:01:07.395
+missing codes that the documentation does
+not declare,
+
+17
+00:01:07.395 --> 00:01:12.950
+respondents who give the same answer to
+every item in a battery.
+
+18
+00:01:13.200 --> 00:01:15.578
+Routine comparative tables:
+
+19
+00:01:15.578 --> 00:01:20.950
+weighted frequencies for thirty variables
+in eight countries.
+
+20
+00:01:21.200 --> 00:01:26.181
+And consistency checks between a codebook
+and a data file:
+
+21
+00:01:26.181 --> 00:01:32.021
+do the labels and codes in the
+documentation match the values in the
+
+22
+00:01:32.021 --> 00:01:32.450
+file?
+
+23
+00:01:32.700 --> 00:01:38.000
+What these tasks share is that the result
+can be checked by sampling:
+
+24
+00:01:38.000 --> 00:01:41.150
+recompute a few cells with your own code.
+
+25
+00:01:41.750 --> 00:01:46.850
+Agents also have limits that a single
+model call does not.
+
+26
+00:01:47.100 --> 00:01:51.673
+They cost compute and time: each step is a
+model call,
+
+27
+00:01:51.673 --> 00:01:56.500
+and a run of twenty steps on free hardware
+takes minutes.
+
+28
+00:01:56.750 --> 00:01:59.325
+They are hard to reproduce.
+
+29
+00:01:59.575 --> 00:02:01.645
+Even with fixed settings,
+
+30
+00:02:01.645 --> 00:02:07.523
+a small difference early in a run can send
+the agent down another path,
+
+31
+00:02:07.523 --> 00:02:12.325
+so a second run may choose other variables
+or other tools.
+
+32
+00:02:12.575 --> 00:02:17.550
+The saved trace, not the ability to rerun,
+is your record.
+
+33
+00:02:18.150 --> 00:02:22.200
+Their intermediate results are hard to
+validate.
+
+34
+00:02:22.450 --> 00:02:24.482
+You see the final table;
+
+35
+00:02:24.482 --> 00:02:29.900
+the decisions behind it sit somewhere in
+step four or step nine.
+
+36
+00:02:30.150 --> 00:02:32.575
+And errors compound.
+
+37
+00:02:32.825 --> 00:02:39.298
+A wrong variable chosen in step one is
+used correctly in every step after it,
+
+38
+00:02:39.298 --> 00:02:42.325
+and the report rests on all of them.
+
+39
+00:02:42.725 --> 00:02:45.875
+The subtler risk is in the user.
+
+40
+00:02:46.125 --> 00:02:49.825
+The first reports are read with their
+traces.
+
+41
+00:02:50.075 --> 00:02:54.300
+After ten good reports, the traces are
+skimmed.
+
+42
+00:02:54.550 --> 00:02:59.300
+After twenty, the report goes into the
+draft as it is.
+
+43
+00:02:59.550 --> 00:03:01.780
+Each step is understandable,
+
+44
+00:03:01.780 --> 00:03:08.152
+and the result is that conclusions enter
+your work without anyone having checked
+
+45
+00:03:08.152 --> 00:03:08.550
+them.
+
+46
+00:03:08.800 --> 00:03:11.375
+There is a slower effect too.
+
+47
+00:03:11.625 --> 00:03:16.425
+Checking an agent requires the skills it
+is replacing.
+
+48
+00:03:17.025 --> 00:03:21.347
+If you stop computing design-based
+estimates yourself,
+
+49
+00:03:21.347 --> 00:03:26.950
+you will be less able to tell when an
+agent has computed them wrongly.
+
+50
+00:03:27.200 --> 00:03:32.141
+The point of Modules 1 and 2 was to give
+you that ability;
+
+51
+00:03:32.141 --> 00:03:36.400
+delegation that erodes it defeats its own
+purpose.
+
+52
+00:03:36.800 --> 00:03:40.100
+So the course uses one criterion.
+
+53
+00:03:40.350 --> 00:03:46.624
+An agent is suitable for tasks whose
+result you can verify more cheaply than
+
+54
+00:03:46.624 --> 00:03:49.100
+you could produce it yourself.
+
+55
+00:03:49.700 --> 00:03:55.983
+A table of missing-value rates is
+expensive to produce and cheap to check:
+
+56
+00:03:55.983 --> 00:03:59.125
+recompute a few cells, scan the rest.
+
+57
+00:03:59.375 --> 00:04:05.576
+A judgement about comparability is
+expensive to produce and just as expensive
+
+58
+00:04:05.576 --> 00:04:09.200
+to check, because checking it means doing
+it.
+
+59
+00:04:09.450 --> 00:04:14.900
+An agent saves you nothing there, and adds
+a layer you have to audit.
+
+60
+00:04:15.150 --> 00:04:22.037
+And a task whose result you cannot check
+at all is not a candidate for automation,
+
+61
+00:04:22.037 --> 00:04:24.725
+however capable the agent seems.
+
+62
+00:04:24.975 --> 00:04:27.667
+Choosing a theoretical framework,
+
+63
+00:04:27.667 --> 00:04:33.621
+or deciding whether missing data depend on
+the missing values themselves,
+
+64
+00:04:33.621 --> 00:04:34.600
+belong here.
+
+65
+00:04:35.600 --> 00:04:42.217
+Use an agent for tasks whose result you
+can verify more cheaply than you could
+
+66
+00:04:42.217 --> 00:04:43.150
+produce it.
+
+67
+00:04:43.400 --> 00:04:48.050
+If you cannot check the result, do not
+automate the task.
+
+68
+00:04:48.300 --> 00:04:54.936
+Verification is part of the price, and the
+method for it is the audit of the trace,
+
+69
+00:04:54.936 --> 00:04:57.175
+set out in the next reading.
+
+70
+00:04:57.425 --> 00:05:03.767
+In the lab you will audit an agent's
+answer to a question you already answered
+
+71
+00:05:03.767 --> 00:05:05.475
+yourself in Module 1.
