@@ -1,0 +1,294 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.642
+A model summarises a regression table as
+follows:
+
+2
+00:00:04.642 --> 00:00:10.894
+education has a strong and highly
+significant impact on democratic
+
+3
+00:00:10.894 --> 00:00:12.125
+satisfaction.
+
+4
+00:00:12.375 --> 00:00:16.675
+Three words in that sentence go beyond the
+table.
+
+5
+00:00:16.925 --> 00:00:22.875
+Strong: the coefficient is three tenths of
+a point on an eleven-point scale.
+
+6
+00:00:23.125 --> 00:00:28.625
+Impact: the data are cross-sectional and
+show an association.
+
+7
+00:00:28.875 --> 00:00:35.800
+Highly significant: with tens of thousands
+of respondents, that says almost nothing.
+
+8
+00:00:36.050 --> 00:00:42.459
+The sentence is fluent and each of its
+problems is one you learned to recognise
+
+9
+00:00:42.459 --> 00:00:44.000
+in Modules 1 and 2.
+
+10
+00:00:44.600 --> 00:00:51.350
+Models write interpretations fluently, and
+they drift in predictable directions.
+
+11
+00:00:51.600 --> 00:00:55.125
+Significance is reported as strength.
+
+12
+00:00:55.375 --> 00:01:01.400
+A small coefficient with a tiny p-value
+becomes "strong" or "important".
+
+13
+00:01:01.650 --> 00:01:08.570
+Association becomes cause: "increases",
+"leads to", "the effect of", "impact",
+
+14
+00:01:08.570 --> 00:01:11.675
+all for a cross-sectional estimate.
+
+15
+00:01:11.925 --> 00:01:16.836
+A dummy coefficient is read without its
+reference category,
+
+16
+00:01:16.836 --> 00:01:18.750
+or the wrong way round.
+
+17
+00:01:19.000 --> 00:01:22.075
+And the model adds explanations.
+
+18
+00:01:22.325 --> 00:01:28.875
+It tells you why the association exists,
+which the table cannot tell anyone.
+
+19
+00:01:29.125 --> 00:01:32.300
+These additions read like insight.
+
+20
+00:01:32.550 --> 00:01:38.225
+They are the most typical prose about such
+findings, attached to your table.
+
+21
+00:01:38.825 --> 00:01:41.125
+So where is the line?
+
+22
+00:01:41.375 --> 00:01:45.250
+A good interpretation is a translation.
+
+23
+00:01:45.500 --> 00:01:49.024
+It restates what the table contains, in
+words:
+
+24
+00:01:49.024 --> 00:01:53.084
+the size of the estimate in the units of
+the outcome,
+
+25
+00:01:53.084 --> 00:01:58.293
+the reference group where there is one,
+the conditions of the model,
+
+26
+00:01:58.293 --> 00:01:59.825
+and the uncertainty.
+
+27
+00:02:00.075 --> 00:02:06.927
+Respondents with higher education report
+satisfaction about three tenths of a point
+
+28
+00:02:06.927 --> 00:02:10.147
+higher than those with lower education,
+
+29
+00:02:10.147 --> 00:02:14.275
+holding the other variables in the model
+constant.
+
+30
+00:02:14.525 --> 00:02:20.675
+The interval goes with it: from about a
+quarter to just over a third of a point.
+
+31
+00:02:20.925 --> 00:02:26.337
+Anything beyond that, a cause, an
+explanation, a recommendation,
+
+32
+00:02:26.337 --> 00:02:30.650
+a claim about another country, is a
+separate claim.
+
+33
+00:02:30.900 --> 00:02:33.025
+It may be true.
+
+34
+00:02:33.275 --> 00:02:38.700
+It needs its own evidence, and the table
+is not that evidence.
+
+35
+00:02:39.300 --> 00:02:43.900
+Which model should draft such text, or do
+any other task?
+
+36
+00:02:44.150 --> 00:02:48.450
+The tempting answer is the largest one
+available.
+
+37
+00:02:48.700 --> 00:02:54.241
+For tasks that are well specified and
+whose output you check anyway,
+
+38
+00:02:54.241 --> 00:02:57.175
+a smaller model is often sufficient.
+
+39
+00:02:57.425 --> 00:03:01.510
+Interpreting a table restricted to its
+contents,
+
+40
+00:03:01.510 --> 00:03:05.170
+or assigning answers to defined
+categories,
+
+41
+00:03:05.170 --> 00:03:09.425
+does not need the most capable model in
+existence.
+
+42
+00:03:09.675 --> 00:03:14.343
+Larger models need more computation for
+every answer,
+
+43
+00:03:14.343 --> 00:03:19.100
+and that is measurable as time, money, and
+energy use.
+
+44
+00:03:19.350 --> 00:03:24.925
+So the choice of size is an empirical
+question with a cost side.
+
+45
+00:03:25.525 --> 00:03:27.663
+Try the smaller model first,
+
+46
+00:03:27.663 --> 00:03:33.239
+compare it with a larger one on a sample
+where you know the right answer,
+
+47
+00:03:33.239 --> 00:03:35.225
+and record what you found.
+
+48
+00:03:35.625 --> 00:03:40.025
+One last practice makes all this
+repeatable.
+
+49
+00:03:40.275 --> 00:03:44.300
+Do not retype the instruction for each
+table.
+
+50
+00:03:44.550 --> 00:03:50.969
+Write it once, as a template with
+placeholders for the parts that change:
+
+51
+00:03:50.969 --> 00:03:54.575
+the outcome, its scale, the table itself.
+
+52
+00:03:54.825 --> 00:04:00.350
+The jinja2 library fills the placeholders
+from your code.
+
+53
+00:04:00.600 --> 00:04:03.200
+The template is a file.
+
+54
+00:04:03.450 --> 00:04:10.269
+It is versioned with the analysis, it is
+applied identically to every table,
+
+55
+00:04:10.269 --> 00:04:13.050
+and it can be reported in full.
+
+56
+00:04:13.300 --> 00:04:16.706
+Use a model to draft prose from a table,
+
+57
+00:04:16.706 --> 00:04:20.454
+then check every sentence against the
+table,
+
+58
+00:04:20.454 --> 00:04:23.775
+with the checklist in the next reading.
+
+59
+00:04:24.025 --> 00:04:28.877
+Keep prompts as templates in files, filled
+in by code,
+
+60
+00:04:28.877 --> 00:04:35.616
+so that each table receives the same
+instruction and the instruction can be
+
+61
+00:04:35.616 --> 00:04:36.425
+reported.
+
+62
+00:04:37.025 --> 00:04:44.155
+In the lab you will catch a model omitting
+weights and classify the errors in its
+
+63
+00:04:44.155 --> 00:04:45.475
+interpretation.
