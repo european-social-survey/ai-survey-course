@@ -1,0 +1,277 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.750
+An agent is asked to clean a dataset.
+
+2
+00:00:04.000 --> 00:00:10.025
+It writes code that recodes missing values
+and saves the result.
+
+3
+00:00:10.275 --> 00:00:14.700
+It saves it under the name of the original
+file.
+
+4
+00:00:14.950 --> 00:00:17.575
+The raw data are gone.
+
+5
+00:00:17.825 --> 00:00:20.030
+Nothing malicious happened;
+
+6
+00:00:20.030 --> 00:00:26.400
+the agent did something reasonable-looking
+that you had not thought to forbid.
+
+7
+00:00:26.650 --> 00:00:33.936
+An agent that executes code is running
+unreviewed code in an environment that
+
+8
+00:00:33.936 --> 00:00:35.450
+holds your data.
+
+9
+00:00:36.050 --> 00:00:41.621
+That calls for the same care as running a
+script from a stranger,
+
+10
+00:00:41.621 --> 00:00:43.850
+and for specific controls.
+
+11
+00:00:44.250 --> 00:00:47.125
+State the situation plainly.
+
+12
+00:00:47.375 --> 00:00:51.925
+Code that nobody has read runs inside your
+session.
+
+13
+00:00:52.175 --> 00:00:57.550
+That session holds your data files and
+everything you have computed.
+
+14
+00:00:57.800 --> 00:01:03.862
+In Colab it may also hold a connection to
+your Google Drive, if you mounted it,
+
+15
+00:01:03.862 --> 00:01:06.625
+with everything else you keep there.
+
+16
+00:01:06.875 --> 00:01:10.862
+The code can read files, write them,
+delete them, and,
+
+17
+00:01:10.862 --> 00:01:14.850
+unless something stops it, send them over
+the network.
+
+18
+00:01:15.100 --> 00:01:20.441
+In Lesson 3.2 you read generated code
+before running it,
+
+19
+00:01:20.441 --> 00:01:23.875
+and that made running it acceptable.
+
+20
+00:01:24.125 --> 00:01:29.350
+An agent runs its code as part of the
+loop, before you have seen it.
+
+21
+00:01:29.600 --> 00:01:33.075
+So the protection cannot come from
+reading.
+
+22
+00:01:33.325 --> 00:01:38.000
+It has to come from limits on what the
+code is able to do.
+
+23
+00:01:38.600 --> 00:01:41.900
+Four controls cover most of the risk.
+
+24
+00:01:42.500 --> 00:01:45.700
+First, restrict what the code may do.
+
+25
+00:01:45.950 --> 00:01:51.655
+Allow the libraries the task needs, such
+as pandas and statsmodels,
+
+26
+00:01:51.655 --> 00:01:57.105
+and nothing that touches the file system,
+starts other programs,
+
+27
+00:01:57.105 --> 00:01:59.575
+or opens network connections.
+
+28
+00:01:59.825 --> 00:02:05.303
+Second, run it in an environment you can
+throw away: a fresh runtime,
+
+29
+00:02:05.303 --> 00:02:08.400
+with nothing in it that you would miss.
+
+30
+00:02:08.650 --> 00:02:12.750
+Third, give the code read-only access to
+data.
+
+31
+00:02:13.000 --> 00:02:19.075
+Load the data yourself, outside the agent,
+and hand it a copy in memory.
+
+32
+00:02:19.325 --> 00:02:24.475
+Keep the raw files out of any directory
+the agent can reach.
+
+33
+00:02:24.725 --> 00:02:27.500
+Fourth, cap the number of steps.
+
+34
+00:02:27.750 --> 00:02:30.761
+A loop that does not converge stops,
+
+35
+00:02:30.761 --> 00:02:36.950
+and a run that hits the limit is reported
+as incomplete, not as an answer.
+
+36
+00:02:37.350 --> 00:02:42.200
+There is a second kind of risk, and it
+concerns the data rule.
+
+37
+00:02:42.450 --> 00:02:49.061
+With a hosted model, everything a tool
+returns is put into the model's context,
+
+38
+00:02:49.061 --> 00:02:52.325
+and the context is sent to the service.
+
+39
+00:02:52.575 --> 00:02:57.900
+The tool itself runs in your session and
+may read the data file.
+
+40
+00:02:58.150 --> 00:03:01.350
+What matters is what it hands back.
+
+41
+00:03:01.600 --> 00:03:08.644
+So on Path B, tools return aggregates or
+metadata only: a table of means,
+
+42
+00:03:08.644 --> 00:03:12.600
+a variable description, a test statistic.
+
+43
+00:03:13.200 --> 00:03:17.450
+And the agent has no tool that can display
+rows.
+
+44
+00:03:17.700 --> 00:03:20.330
+Not because rows would be slow,
+
+45
+00:03:20.330 --> 00:03:27.116
+but because rows passed to a hosted model
+are individual records sent to a third
+
+46
+00:03:27.116 --> 00:03:27.625
+party.
+
+47
+00:03:27.875 --> 00:03:34.875
+In the lab, the helper refuses to register
+any tool that is not on an approved list.
+
+48
+00:03:35.275 --> 00:03:38.450
+Finally, test before you trust.
+
+49
+00:03:39.050 --> 00:03:43.282
+Run the agent first on a small artificial
+dataset,
+
+50
+00:03:43.282 --> 00:03:48.700
+with the same structure as your file and
+nothing of value in it.
+
+51
+00:03:48.950 --> 00:03:51.325
+Read the whole trace.
+
+52
+00:03:51.575 --> 00:03:55.875
+Check what it tried to do, not only what
+it reported.
+
+53
+00:03:56.125 --> 00:03:59.350
+Only then point it at the working file.
+
+54
+00:03:59.600 --> 00:04:04.721
+Four controls: a restricted set of
+permitted operations,
+
+55
+00:04:04.721 --> 00:04:10.300
+a disposable environment, read-only data,
+and a cap on steps.
+
+56
+00:04:10.550 --> 00:04:16.684
+And one rule carried over from Lesson 1.2:
+when the model is hosted,
+
+57
+00:04:16.684 --> 00:04:21.013
+whatever a tool returns leaves your
+environment,
+
+58
+00:04:21.013 --> 00:04:23.900
+so tools return aggregates only.
+
+59
+00:04:24.150 --> 00:04:25.693
+With these in place,
+
+60
+00:04:25.693 --> 00:04:30.475
+the remaining question is which tasks
+deserve an agent at all.
