@@ -1,0 +1,297 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.825
+A survey of two thousand people usually
+takes months of fieldwork.
+
+2
+00:00:06.075 --> 00:00:11.900
+A language model can produce two thousand
+answers in an afternoon.
+
+3
+00:00:12.150 --> 00:00:14.392
+You describe a respondent,
+
+4
+00:00:14.392 --> 00:00:21.031
+for instance a woman of fifty-five with
+secondary education living in a small
+
+5
+00:00:21.031 --> 00:00:27.325
+town, and ask the model to answer a survey
+question as that person would.
+
+6
+00:00:27.575 --> 00:00:31.550
+The idea goes by the name silicon samples.
+
+7
+00:00:31.800 --> 00:00:35.828
+Early studies reported that, for some
+questions,
+
+8
+00:00:35.828 --> 00:00:40.275
+such answers matched real differences
+between groups.
+
+9
+00:00:40.525 --> 00:00:45.625
+Later studies looked more closely at where
+the match breaks down.
+
+10
+00:00:45.875 --> 00:00:48.675
+Both sets of findings matter.
+
+11
+00:00:49.275 --> 00:00:51.875
+The procedure is simple.
+
+12
+00:00:52.125 --> 00:00:59.725
+Write a description of a person: age,
+gender, education, place of residence,
+
+13
+00:00:59.725 --> 00:01:04.225
+sometimes political orientation or
+attitudes.
+
+14
+00:01:04.475 --> 00:01:11.100
+Add a survey question with its answer
+scale, as it appears in the questionnaire.
+
+15
+00:01:11.350 --> 00:01:17.150
+Ask the model to answer as that person,
+and record the answer.
+
+16
+00:01:17.400 --> 00:01:20.925
+Then change the description and repeat.
+
+17
+00:01:21.175 --> 00:01:27.635
+With the profiles drawn to match the
+composition of a real population,
+
+18
+00:01:27.635 --> 00:01:33.450
+you obtain a synthetic sample: one answer
+per described person.
+
+19
+00:01:34.050 --> 00:01:42.179
+The proposal is associated with the term
+"silicon samples" and with work by Argyle
+
+20
+00:01:42.179 --> 00:01:45.450
+and colleagues published in 2023.
+
+21
+00:01:45.700 --> 00:01:50.200
+The idea is attractive for an obvious
+reason.
+
+22
+00:01:50.450 --> 00:01:56.800
+Fieldwork is slow and expensive, and
+response rates have been falling.
+
+23
+00:01:57.200 --> 00:02:00.125
+What was the supporting evidence?
+
+24
+00:02:00.375 --> 00:02:03.760
+For some populations and some questions,
+
+25
+00:02:03.760 --> 00:02:09.429
+the output of a conditioned model
+reproduces known patterns between
+
+26
+00:02:09.429 --> 00:02:10.275
+subgroups.
+
+27
+00:02:10.525 --> 00:02:16.468
+Where older respondents in a survey are
+more sceptical than younger ones,
+
+28
+00:02:16.468 --> 00:02:19.725
+the synthetic older respondents are too.
+
+29
+00:02:19.975 --> 00:02:22.770
+Where education divides opinion,
+
+30
+00:02:22.770 --> 00:02:27.225
+the synthetic sample divides in the same
+direction.
+
+31
+00:02:27.475 --> 00:02:31.142
+The property was named algorithmic
+fidelity:
+
+32
+00:02:31.142 --> 00:02:37.225
+the degree to which the model's output
+reflects the relationships between
+
+33
+00:02:37.225 --> 00:02:41.725
+characteristics and attitudes found in the
+population.
+
+34
+00:02:42.325 --> 00:02:46.600
+On those terms, the first results were
+encouraging.
+
+35
+00:02:46.850 --> 00:02:52.188
+They were obtained mostly on one large
+country, in one language,
+
+36
+00:02:52.188 --> 00:02:57.025
+and on questions that are widely discussed
+in public text.
+
+37
+00:02:57.425 --> 00:03:03.058
+Later validation studies compared
+synthetic and real answers more
+
+38
+00:03:03.058 --> 00:03:06.525
+thoroughly, and four regularities recur.
+
+39
+00:03:07.125 --> 00:03:11.350
+First, the synthetic answers are less
+dispersed.
+
+40
+00:03:11.600 --> 00:03:15.664
+The mean for a subgroup may be close to
+the real one,
+
+41
+00:03:15.664 --> 00:03:21.646
+while the answers cluster on two or three
+values where real respondents spread
+
+42
+00:03:21.646 --> 00:03:22.950
+across the scale.
+
+43
+00:03:23.200 --> 00:03:30.525
+Second, relationships between variables
+are stronger and tidier than in real data.
+
+44
+00:03:30.775 --> 00:03:37.401
+Attitudes that are loosely related among
+real people are tightly related among
+
+45
+00:03:37.401 --> 00:03:38.675
+synthetic ones.
+
+46
+00:03:38.925 --> 00:03:41.329
+Third, on political items,
+
+47
+00:03:41.329 --> 00:03:48.725
+synthetic answers deviate from survey
+benchmarks consistently in one ideological
+
+48
+00:03:48.725 --> 00:03:49.650
+direction.
+
+49
+00:03:49.900 --> 00:03:55.189
+The direction and the size of the
+deviation differ between models and
+
+50
+00:03:55.189 --> 00:04:00.325
+between versions of a model, so they have
+to be measured each time.
+
+51
+00:04:00.575 --> 00:04:05.087
+And fourth, deviations are larger for
+smaller subgroups,
+
+52
+00:04:05.087 --> 00:04:11.050
+and for populations and languages with
+less text in the training material.
+
+53
+00:04:11.450 --> 00:04:15.350
+There is an account that fits these
+regularities.
+
+54
+00:04:15.600 --> 00:04:20.775
+The model reproduces the distribution of
+texts about a group.
+
+55
+00:04:21.025 --> 00:04:26.379
+That is a different object from the
+distribution of attitudes within the
+
+56
+00:04:26.379 --> 00:04:26.825
+group.
+
+57
+00:04:27.425 --> 00:04:33.150
+It is an interpretation, open to revision,
+and it runs like this.
+
+58
+00:04:33.400 --> 00:04:39.237
+A language model has learned from what was
+written about groups of people,
+
+59
+00:04:39.237 --> 00:04:41.525
+by a selected set of writers.
+
+60
+00:04:41.775 --> 00:04:45.150
+It reproduces that body of text.
+
+61
+00:04:45.400 --> 00:04:51.783
+Attitudes inside a group are more varied
+than the texts about the group suggest,
+
+62
+00:04:51.783 --> 00:04:56.650
+and a model has no access to them except
+through those texts.
+
+63
+00:04:56.900 --> 00:05:03.350
+The next video asks what synthetic answers
+can legitimately be used for.
