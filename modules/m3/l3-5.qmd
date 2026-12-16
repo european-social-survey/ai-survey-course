@@ -120,6 +120,8 @@ Stated cautiously, as patterns that recur across studies and that you can test y
 
 These are measured deviations between two distributions, synthetic and observed. The explanation offered in Lesson 3.5 is that a model reproduces the distribution of texts about groups; that explanation is an interpretation of the regularities, open to revision.
 
+**A related finding about training: model collapse.** When generative models are trained on output from earlier models, generation after generation, the learned distribution narrows and its tails, the rare and unusual cases, disappear (Shumailov et al., 2024, *Nature* 631, 755–759, doi:10.1038/s41586-024-07566-y). The finding concerns model training, not survey research directly. It matters here because synthetic answers that are published and reused can become training material, so the compressed variance described above would be passed on to later models. Video 3.5.3 discusses this risk.
+
 **4. Uses, sorted by what rests on them**
 
 | Use | What rests on the synthetic output | Position of this course |
